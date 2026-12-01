@@ -1,0 +1,26 @@
+# SYNTHETIC TEST PACK — not a real country, not real statistics.
+id: XTL
+name: {en: "Testland (synthetic)", fr: "Testland (synthétique)"}
+synthetic: true
+m49: null
+levels: [ADM0, ADM1]
+default_language: en
+languages: [en, fr]
+boundary_versions:
+  - {id: "xtl-adm1-2020", description: "Invented ADM1 units for testing", valid_from: "2020-01-01", valid_to: null}
+allowed_flags: [A, E, P]      # A official, E estimated, P provisional (pack-specific meanings below)
+flag_meanings:
+  A: {en: Official figure, fr: Chiffre officiel}
+  E: {en: Estimated, fr: Estimé}
+  P: {en: Provisional, fr: Provisoire}
+disclosure_policy:
+  max_cv_publish: 0.30          # survey estimates with CV above 30% must be suppressed or not published
+  check_differencing: true      # refuse packs where a suppressed cell is derivable from totals
+  min_holdings_per_cell: 3      # documented rule applied upstream by the NSO before export
+publication_approval:
+  data_owner_approved: false
+  boundaries_approved: false
+  disclosure_review_completed: false
+contacts:
+  data_owner: "National statistical office (placeholder)"
+licence_file: LICENCE.md

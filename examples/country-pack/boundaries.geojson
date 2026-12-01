@@ -1,0 +1,142 @@
+{
+ "type": "FeatureCollection",
+ "name": "SYNTHETIC Testland ADM1",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "geo_id": "XTL-N",
+    "boundary_version": "xtl-adm1-2020"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -20,
+       -38
+      ],
+      [
+       -18,
+       -38
+      ],
+      [
+       -18,
+       -37
+      ],
+      [
+       -20,
+       -37
+      ],
+      [
+       -20,
+       -38
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "geo_id": "XTL-E",
+    "boundary_version": "xtl-adm1-2020"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -18,
+       -39
+      ],
+      [
+       -17,
+       -39
+      ],
+      [
+       -17,
+       -37
+      ],
+      [
+       -18,
+       -37
+      ],
+      [
+       -18,
+       -39
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "geo_id": "XTL-S",
+    "boundary_version": "xtl-adm1-2020"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -20,
+       -40
+      ],
+      [
+       -18,
+       -40
+      ],
+      [
+       -18,
+       -39
+      ],
+      [
+       -20,
+       -39
+      ],
+      [
+       -20,
+       -40
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "geo_id": "XTL-W",
+    "boundary_version": "xtl-adm1-2020"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -21,
+       -39
+      ],
+      [
+       -20,
+       -39
+      ],
+      [
+       -20,
+       -37
+      ],
+      [
+       -21,
+       -37
+      ],
+      [
+       -21,
+       -39
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

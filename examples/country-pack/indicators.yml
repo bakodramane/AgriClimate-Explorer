@@ -1,0 +1,5 @@
+indicators:
+  - {id: crop_area_harvested, unit: ha, kind: extensive, valid_range: [0, 1.0e8], title: {en: Area harvested, fr: Superficie récoltée}}
+  - {id: crop_production, unit: t, kind: extensive, valid_range: [0, 1.0e9], title: {en: Crop production, fr: Production}}
+  - {id: crop_yield, unit: t/ha, kind: intensive, valid_range: [0, 50], title: {en: Crop yield, fr: Rendement}}
+  - {id: irrigated_holdings_share, unit: "%", kind: share, valid_range: [0, 100], title: {en: Holdings using irrigation, fr: Exploitations irriguées}}

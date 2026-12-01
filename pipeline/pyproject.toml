@@ -42,3 +42,5 @@ ignore = ["S101", "S311"]
 # SQL text is assembled from repository configuration only, after _check_codes() validation.
 "pipeline/build.py" = ["S608"]
 "pipeline/release.py" = ["S608"]
+# Tests embed verbatim CSV rows from fixtures.
+"tests/*" = ["E501"]

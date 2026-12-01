@@ -1,0 +1,12 @@
+geo_id,geo_level,boundary_version,period_start,period_end,year,indicator_id,crop_id,value,unit,source_id,source_flag,estimate_type,standard_error,ci_lower,ci_upper,cv,suppression_status,release_version
+XTL,ADM0,xtl-adm1-2020,2020-01-01,2020-12-31,2020,crop_area_harvested,maize,10000,ha,xtl-census-2020,A,census,,,,,published,2020.1
+XTL-N,ADM1,xtl-adm1-2020,2020-01-01,2020-12-31,2020,crop_area_harvested,maize,4000,ha,xtl-census-2020,A,census,,,,,published,2020.1
+XTL-E,ADM1,xtl-adm1-2020,2020-01-01,2020-12-31,2020,crop_area_harvested,maize,3500,ha,xtl-census-2020,A,census,,,,,published,2020.1
+XTL-S,ADM1,xtl-adm1-2020,2020-01-01,2020-12-31,2020,crop_area_harvested,maize,,ha,xtl-census-2020,A,census,,,,,suppressed,2020.1
+XTL-W,ADM1,xtl-adm1-2020,2020-01-01,2020-12-31,2020,crop_area_harvested,maize,,ha,xtl-census-2020,A,census,,,,,suppressed,2020.1
+XTL-N,ADM1,xtl-adm1-2020,2022-01-01,2022-12-31,2022,crop_yield,maize,1.8,t/ha,xtl-survey-2022,E,survey,0.15,1.51,2.09,0.083,published,2022.1
+XTL-E,ADM1,xtl-adm1-2020,2022-01-01,2022-12-31,2022,crop_yield,maize,1.4,t/ha,xtl-survey-2022,E,survey,0.21,0.99,1.81,0.15,published,2022.1
+XTL-S,ADM1,xtl-adm1-2020,2022-01-01,2022-12-31,2022,crop_yield,maize,,t/ha,xtl-survey-2022,E,survey,,,,,suppressed,2022.1
+XTL-W,ADM1,xtl-adm1-2020,2022-01-01,2022-12-31,2022,crop_yield,maize,,t/ha,xtl-survey-2022,,survey,,,,,not_available,2022.1
+XTL-N,ADM1,xtl-adm1-2020,2020-01-01,2020-12-31,2020,irrigated_holdings_share,,12.5,%,xtl-census-2020,A,census,,,,,published,2020.1
+XTL-E,ADM1,xtl-adm1-2020,2020-01-01,2020-12-31,2020,irrigated_holdings_share,,8.0,%,xtl-census-2020,A,census,,,,,published,2020.1
