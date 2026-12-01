@@ -70,6 +70,6 @@ Country names in this excerpt are added for readability from the FAOSTAT area li
 | Frontend E2E | `npx playwright test` against `vite preview` (Chromium 1243, SwiftShader WebGL) | 16 passed (15 desktop, 1 mobile) |
 | Accessibility | axe-core via Playwright (map canvas excluded) | 0 violations reported |
 | Dependency audit | `npm audit`, `pip-audit` | 0 known vulnerabilities |
-| Secret scan | `python3 scripts/secret_scan.py` | 0 findings in 181 tracked files |
+| Secret scan | `python3 scripts/secret_scan.py` | 0 findings in 237 tracked files |
 
 GitHub Actions workflows were written but have **not** been executed in GitHub during this session.
