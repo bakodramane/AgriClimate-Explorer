@@ -29,3 +29,5 @@ frontend/coverage/
 .DS_Store
 .idea/
 .vscode/
+*.tsbuildinfo
+frontend/test-results/

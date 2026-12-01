@@ -171,11 +171,16 @@ export function MapView({ view, label, selected, region, projection, linkCamera,
     map.getCanvas().setAttribute('aria-label', label);
     const unregister = cameraSync.register(map);
     mapRef.current = map;
+    // Read-only test hook used by the Playwright suite to check camera synchronisation.
+    const w = window as unknown as { __acxMaps?: Record<string, MlMap> };
+    w.__acxMaps = { ...(w.__acxMaps ?? {}), [handlers.current.side]: map };
     const ro = new ResizeObserver(() => map.resize());
     ro.observe(container.current);
     return () => {
       ro.disconnect();
       unregister();
+      const w2 = window as unknown as { __acxMaps?: Record<string, MlMap> };
+      if (w2.__acxMaps?.[handlers.current.side] === map) delete w2.__acxMaps[handlers.current.side];
       map.remove();
       mapRef.current = null;
     };

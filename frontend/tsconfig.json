@@ -16,5 +16,5 @@
     "types": ["vite/client", "vitest/globals"],
     "noEmit": true
   },
-  "include": ["src", "tests/unit", "vite.config.ts", "playwright.config.ts", "tests/e2e"]
+  "include": ["src", "tests/unit", "vite.config.ts"]
 }
