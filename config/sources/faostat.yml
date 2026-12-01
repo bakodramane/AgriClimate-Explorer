@@ -1,0 +1,78 @@
+# FAOSTAT source registry.
+# Every value below was verified against the live bulk catalogue
+# (https://bulks-faostat.fao.org/production/datasets_E.json) on 2026-12-01.
+# File names are NOT guessed at run time: `fetch --mode bulk` re-reads the catalogue and
+# refuses to download if the catalogue's FileLocation differs from `expected_file`.
+source_id: faostat
+title: FAOSTAT
+publisher: Food and Agriculture Organization of the United Nations (FAO)
+catalogue_url: https://bulks-faostat.fao.org/production/datasets_E.json
+allowed_download_hosts: [bulks-faostat.fao.org]
+portal_url: https://www.fao.org/faostat/en/
+licence:
+  id: CC-BY-4.0
+  terms_url: https://www.fao.org/contact-us/terms/db-terms-of-use/en
+  redistribution: permitted with attribution under CC BY 4.0, subject to FAO Statistical Database Terms of Use
+  citation_template: "FAO. {year_of_update}. FAOSTAT: {dataset_name}. Accessed on {accessed}. {url} Licence: CC-BY-4.0."
+  disclaimer: >-
+    AgriClimate Explorer is an independent prototype. It is not an FAO product and FAO has not
+    participated in, sponsored, approved or endorsed it.
+api:
+  # Observed 2026-12-01: GET https://faostatservices.fao.org/api/v1/en/definitions/domain -> HTTP 401
+  # without credentials. The authentication scheme has not been verified, so `--mode api` is
+  # deliberately disabled until it is (see docs/DATA_SOURCES.md).
+  base_url: https://faostatservices.fao.org/api/v1
+  status: blocked-auth-scheme-unverified
+domains:
+  QCL:
+    title: "Production: Crops and livestock products"
+    expected_file: Production_Crops_Livestock_E_All_Data_(Normalized).zip
+    data_csv: Production_Crops_Livestock_E_All_Data_(Normalized).csv
+    flags_csv: Production_Crops_Livestock_E_Flags.csv
+    priority: P0
+  RL:
+    title: "Land, Inputs and Sustainability: Land Use"
+    expected_file: Inputs_LandUse_E_All_Data_(Normalized).zip
+    data_csv: Inputs_LandUse_E_All_Data_(Normalized).csv
+    flags_csv: Inputs_LandUse_E_Flags.csv
+    priority: P0
+  ET:
+    title: "Land, Inputs and Sustainability: Temperature change on land"
+    expected_file: Environment_Temperature_change_E_All_Data_(Normalized).zip
+    data_csv: Environment_Temperature_change_E_All_Data_(Normalized).csv
+    flags_csv: Environment_Temperature_change_E_Flags.csv
+    priority: P0
+  GT:
+    title: "Climate Change: Agrifood systems emissions: Emissions totals"
+    expected_file: Emissions_Totals_E_All_Data_(Normalized).zip
+    data_csv: Emissions_Totals_E_All_Data_(Normalized).csv
+    flags_csv: Emissions_Totals_E_Flags.csv
+    priority: P0
+  SDGB:
+    title: "SDG Indicators: SDG Indicators"
+    expected_file: SDG_BulkDownloads_E_All_Data_(Normalized).zip
+    data_csv: SDG_BulkDownloads_E_All_Data_(Normalized).csv
+    flags_csv: SDG_BulkDownloads_E_Flags.csv
+    priority: P1
+  LC:
+    title: "Land, Inputs and Sustainability: Land Cover"
+    expected_file: Environment_LandCover_E_All_Data_(Normalized).zip
+    data_csv: Environment_LandCover_E_All_Data_(Normalized).csv
+    flags_csv: Environment_LandCover_E_Flags.csv
+    priority: P2
+
+# Documented flag semantics -> status category used by the app.
+# The raw flag and the provider's own description (read from each domain's *_Flags.csv) are
+# always preserved alongside; this mapping only groups them for colour/legend purposes.
+flag_status:
+  A: official
+  X: external          # figure from external organisation
+  E: estimated
+  I: imputed
+  U: low_reliability
+  F: forecast          # projections: excluded from observation views
+  M: missing           # data cannot exist
+  O: missing
+  L: missing           # data exist but were not collected
+  Q: suppressed
+  "": unflagged

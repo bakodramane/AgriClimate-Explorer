@@ -1,0 +1,31 @@
+# Data (never commit raw/interim/processed data or secrets)
+data/raw/
+data/interim/
+data/processed/
+data/releases/
+*.zip
+*.parquet
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/coverage/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

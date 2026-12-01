@@ -1,0 +1,45 @@
+# Explicit geography rules. Joins are made on codes (FAOSTAT area code -> UN M49 -> boundary id),
+# never on names. Anything not covered here and not matched by M49 appears in the unmatched report.
+schema_version: 1
+geography_version: "faostat-m49__ne50m-v4.1.0__2026-12"
+boundary:
+  id: ne50m-v4.1.0
+  name: "Natural Earth 1:50m Admin 0 – Countries, v4.1.0 (via world-atlas 2.0.2 TopoJSON)"
+  licence: "Natural Earth: public domain; world-atlas packaging: ISC"
+  url: https://www.naturalearthdata.com/
+  level: ADM0
+  disclaimer:
+    en: >-
+      Boundaries are Natural Earth de facto representations used for display only. The boundaries,
+      names and designations shown do not imply the expression of any opinion whatsoever on the part
+      of the authors concerning the legal status of any country, territory, city or area or of its
+      authorities, or concerning the delimitation of its frontiers or boundaries.
+    fr: >-
+      Les frontières proviennent de Natural Earth et sont utilisées uniquement pour l'affichage. Les
+      frontières, noms et désignations n'impliquent de la part des auteurs aucune prise de position
+      quant au statut juridique des pays, territoires, villes ou zones, ou de leurs autorités, ni
+      quant au tracé de leurs frontières ou limites.
+
+# FAOSTAT area codes >= 5000 are aggregates (World, regions, special groups). In addition:
+aggregate_area_codes:
+  "351": "China (aggregate of mainland, Hong Kong SAR, Macao SAR and Taiwan Province). Mapped via its components to avoid double counting."
+  "420": "Sub-Saharan Africa (regional aggregate used in the SDG domain; code below 5000)."
+
+# Historical entities have no current boundary. Their rows are kept in the canonical tables and
+# exports but never painted onto present-day boundaries.
+historical_area_codes:
+  "15": "Belgium-Luxembourg (until 1999)"
+  "51": "Czechoslovakia (until 1992)"
+  "62": "Ethiopia PDR (until 1992)"
+  "186": "Serbia and Montenegro (2006 and earlier)"
+  "206": "Sudan (former) (until 2011)"
+  "228": "USSR (until 1991)"
+  "248": "Yugoslav SFR (until 1991)"
+  "151": "Netherlands Antilles (former) (until 2010)"
+  "164": "Pacific Islands Trust Territory (until 1990)"
+
+# Boundary polygons whose boundary id equals a FAOSTAT M49 code but which need a caution note.
+boundary_notes:
+  "250": "Natural Earth's France polygon includes French Guiana; FAOSTAT reports French Guiana separately (M49 254), which therefore has no own polygon at this scale."
+  "578": "Natural Earth 4.1.0 lacks an ISO numeric code for Norway; world-atlas assigns 578."
+  "036": "Two Natural Earth features share code 036 (Australia; Ashmore and Cartier Islands)."
