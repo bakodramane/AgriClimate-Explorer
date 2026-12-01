@@ -1,6 +1,6 @@
 # Validation report — faostat-20261201-e61345f1
 
-Validated at 2026-12-01T23:19:18Z (production mode: True).
+Validated at 2026-12-01T23:32:18Z (production mode: True).
 
 **Result: PASSED** — 0 critical, 9 warnings, 77 informational.
 
@@ -18,58 +18,130 @@ Validated at 2026-12-01T23:19:18Z (production mode: True).
 
 ## Reconciliation sample
 
-Deterministic stratified sample (seed 20261201): per indicator × item, one ordinary value, one estimated/imputed/external value, one zero and one missing value where present. Release values are compared with an independent standard-library read of the official bulk ZIP.
+Deterministic stratified sample (seed 20261201): per indicator × item, two ordinary values, one estimated/imputed/external value, one zero and one missing value where present. Release values are compared with an independent standard-library read of the official bulk ZIP.
 
 | Indicator | Item | Area code | Year | Raw value | Raw unit | Flag | Expected | Release | Result |
 |---|---|---|---|---|---|---|---|---|---|
-| cropland_share | total | 157 | 2023 |  | % | L | None | None | match |
-| crop_yield | millet | 223 | 1990 | 1377.800000 | kg/ha | A | 1.3778 | 1.3778 | match |
-| irrigation_equipped_share_cropland | total | 157 | 2024 |  | % | L | None | None | match |
-| crop_production | maize | 131 | 2011 |  | t | M | None | None | match |
-| water_use_efficiency_agriculture | total | 166 | 2007 |  | USD/m3 | O | None | None | match |
-| water_use_efficiency_agriculture | total | 203 | 2009 | 0.32 | USD/m3 | A | 0.32 | 0.32 | match |
-| crop_yield | potatoes | 226 | 1961 | 9090.900000 | kg/ha | E | 9.0909 | 9.0909 | match |
-| crop_production | cassava | 86 | 2015 | 0.000000 | t | E | 0.0 | 0 | match |
-| crop_yield | cassava | 55 | 2000 | 9534.400000 | kg/ha | E | 9.5344 | 9.5344 | match |
-| crop_production | potatoes | 107 | 1974 | 0.000000 | t | A | 0.0 | 0 | match |
-| pasture_area | total | 39 | 2009 | 45000.000000 | 1000 ha | I | 45000000.0 | 45000000 | match |
-| water_use_efficiency | total | 134 | 2012 | 199.41 | USD/m3 | A | 199.41 | 199.41 | match |
-| crop_area_harvested | sorghum | 212 | 1964 | 0.000000 | ha | A | 0.0 | 0 | match |
-| cropland_area | total | 110 | 1982 | 5426.000000 | 1000 ha | A | 5426000.0 | 5426000 | match |
-| irrigation_actual_share_agland | total | 162 | 2013 | 1.970000 | % | E | 1.97 | 1.97 | match |
-| emissions_farm_gate | total | 190 | 2020 | 0.000000 | kt | E | 0.0 | 0 | match |
-| agricultural_land_share | total | 65 | 2013 | 92.010000 | % | E | 92.01 | 92.01 | match |
-| pasture_area | total | 212 | 2018 | 8189.365000 | 1000 ha | A | 8189365.0 | 8189365 | match |
-| crop_area_harvested | cassava | 44 | 2011 | 174768.000000 | ha | A | 174768.0 | 174768 | match |
-| crop_production | cassava | 23 | 1986 |  | t | M | None | None | match |
-| irrigation_equipped_area | total | 157 | 2024 |  | 1000 ha | L | None | None | match |
-| crop_yield | sorghum | 299 | 1999 | 0.000000 | kg/ha | A | 0.0 | 0 | match |
+| crop_production | millet | 133 | 1976 | 477000.000000 | t | A | 477000.0 | 477000 | match |
+| irrigation_equipped_area | total | 27 | 1987 | 1257.000000 | 1000 ha | A | 1257000.0 | 1257000 | match |
+| pasture_area | total | 157 | 2024 |  | 1000 ha | L | None | None | match |
+| pasture_area | total | 106 | 2003 | 4368.000000 | 1000 ha | A | 4368000.0 | 4368000 | match |
+| crop_production | soybeans | 195 | 2015 |  | t | M | None | None | match |
+| crop_area_harvested | cassava | 91 | 1968 |  | ha | M | None | None | match |
+| crop_area_harvested | wheat | 10 | 1972 | 7604082.000000 | ha | A | 7604082.0 | 7604082 | match |
+| cropland_share | total | 97 | 2004 | 53.600000 | % | E | 53.6 | 53.6 | match |
+| water_use_efficiency_agriculture | total | 158 | 2017 | 0 | USD/m3 | A | 0.0 | 0 | match |
+| crop_area_harvested | rice | 81 | 2024 | 472900.000000 | ha | E | 472900.0 | 472900 | match |
+| crop_yield | soybeans | 81 | 2023 | 1857.100000 | kg/ha | X | 1.8571 | 1.8571 | match |
+| crop_production | soybeans | 38 | 1962 | 30.000000 | t | E | 30.0 | 30 | match |
+| crop_yield | cassava | 35 | 2018 | 14901.900000 | kg/ha | A | 14.9019 | 14.9019 | match |
+| water_use_efficiency_agriculture | total | 109 | 2014 | 0.64 | USD/m3 | A | 0.64 | 0.64 | match |
+| crop_yield | cassava | 101 | 1961 | 7570.700000 | kg/ha | A | 7.5706999999999995 | 7.5707 | match |
+| crop_area_harvested | rice | 208 | 2020 | 12900.000000 | ha | A | 12900.0 | 12900 | match |
+| crop_yield | cassava | 86 | 2004 | 6558.900000 | kg/ha | E | 6.5588999999999995 | 6.5589 | match |
+| crop_production | cassava | 132 | 1967 | 0.000000 | t | A | 0.0 | 0 | match |
 | agricultural_land_area | total | 214 | 2016 | 794.000000 | 1000 ha | A | 794000.0 | 794000 | match |
-| crop_area_harvested | rice | 107 | 2018 | 734848.000000 | ha | I | 734848.0 | 734848 | match |
-| cropland_area | total | 157 | 2024 |  | 1000 ha | L | None | None | match |
-| crop_yield | rice | 176 | 2022 | 2169.800000 | kg/ha | E | 2.1698000000000004 | 2.1698 | match |
-| crop_production | soybeans | 156 | 2008 |  | t | M | None | None | match |
-| crop_production | sorghum | 198 | 2010 |  | t | M | None | None | match |
-| cropland_share | total | 58 | 2001 | 11.230000 | % | E | 11.23 | 11.23 | match |
-| temperature_change | total | 79 | 2021 | 1.319000 | °C | E | 1.319 | 1.319 | match |
-| crop_production | rice | 250 | 1987 | 330000.000000 | t | A | 330000.0 | 330000 | match |
-| crop_area_harvested | potatoes | 225 | 1967 | 0.000000 | ha | A | 0.0 | 0 | match |
-| crop_area_harvested | maize | 225 | 1973 |  | ha | M | None | None | match |
-| crop_yield | soybeans | 157 | 2019 | 2500.000000 | kg/ha | X | 2.5 | 2.5 | match |
-| temperature_change | total | 21 | 1979 | 0.000000 | °C | E | 0.0 | 0 | match |
-| water_use_efficiency | total | 251 | 2014 | 5.15 | USD/m3 | E | 5.15 | 5.15 | match |
-| crop_yield | sorghum | 95 | 2013 | 1204.200000 | kg/ha | E | 1.2042000000000002 | 1.2042 | match |
-| crop_production | rice | 201 | 1961 | 0.000000 | t | A | 0.0 | 0 | match |
-| crop_area_harvested | potatoes | 133 | 1981 |  | ha | M | None | None | match |
-| water_stress | total | 16 | 2003 |  | % | O | None | None | match |
-| crop_yield | maize | 89 | 1983 | 1835.700000 | kg/ha | A | 1.8357 | 1.8357 | match |
-| crop_area_harvested | cassava | 25 | 1996 | 120.000000 | ha | E | 120.0 | 120 | match |
-| crop_yield | soybeans | 97 | 1981 | 1778.300000 | kg/ha | A | 1.7783 | 1.7783 | match |
-| crop_production | sorghum | 235 | 2009 | 20000.000000 | t | X | 20000.0 | 20000 | match |
-| crop_yield | potatoes | 166 | 1986 | 17522.400000 | kg/ha | A | 17.5224 | 17.5224 | match |
-| crop_production | rice | 96 | 2021 |  | t | M | None | None | match |
-| crop_area_harvested | rice | 251 | 1963 | 0.000000 | ha | A | 0.0 | 0 | match |
-| crop_area_harvested | millet | 27 | 1980 | 0.000000 | ha | A | 0.0 | 0 | match |
+| irrigation_actual_share_agland | total | 20 | 2006 | 0.000000 | % | E | 0.0 | 0 | match |
+| crop_area_harvested | sorghum | 171 | 1968 | 0.000000 | ha | A | 0.0 | 0 | match |
+| crop_production | maize | 189 | 2016 |  | t | M | None | None | match |
+| crop_production | potatoes | 67 | 1987 | 490500.000000 | t | A | 490500.0 | 490500 | match |
+| crop_production | maize | 220 | 2021 | 0.000000 | t | A | 0.0 | 0 | match |
+| water_use_efficiency_agriculture | total | 16 | 2002 |  | USD/m3 | O | None | None | match |
+| cropland_share | total | 205 | 1969 | 0.000000 | % | E | 0.0 | 0 | match |
+| crop_yield | wheat | 7 | 1980 | 583.300000 | kg/ha | E | 0.5832999999999999 | 0.5833 | match |
+| crop_area_harvested | cassava | 115 | 1973 | 2500.000000 | ha | A | 2500.0 | 2500 | match |
+| crop_area_harvested | cassava | 28 | 1975 | 1654.000000 | ha | A | 1654.0 | 1654 | match |
+| crop_yield | potatoes | 73 | 2019 | 11944.800000 | kg/ha | A | 11.944799999999999 | 11.9448 | match |
+| crop_area_harvested | soybeans | 207 | 2010 | 15.000000 | ha | A | 15.0 | 15 | match |
+| crop_production | cassava | 91 | 1962 |  | t | M | None | None | match |
+| crop_area_harvested | sorghum | 3 | 2007 |  | ha | M | None | None | match |
+| crop_area_harvested | maize | 182 | 1972 | 2800.000000 | ha | E | 2800.0 | 2800 | match |
+| crop_yield | sorghum | 208 | 2011 | 798.100000 | kg/ha | A | 0.7981 | 0.7981 | match |
+| crop_production | wheat | 249 | 1987 | 112527.000000 | t | A | 112527.0 | 112527 | match |
+| water_use_efficiency | total | 108 | 2000 | 2.71 | USD/m3 | A | 2.71 | 2.71 | match |
+| crop_production | maize | 165 | 1975 | 802476.000000 | t | A | 802476.0 | 802476 | match |
+| irrigation_actual_share_agland | total | 28 | 2016 | 11.010000 | % | E | 11.01 | 11.01 | match |
+| landcover_tree_modis | total | 157 | 2024 |  | 1000 ha | L | None | None | match |
+| crop_area_harvested | millet | 215 | 1992 | 308557.000000 | ha | A | 308557.0 | 308557 | match |
+| crop_production | wheat | 116 | 1983 | 124000.000000 | t | X | 124000.0 | 124000 | match |
+| crop_production | millet | 113 | 1998 |  | t | M | None | None | match |
+| crop_yield | millet | 38 | 2004 | 908.600000 | kg/ha | A | 0.9086000000000001 | 0.9086 | match |
+| crop_area_harvested | sorghum | 114 | 1962 | 164000.000000 | ha | E | 164000.0 | 164000 | match |
+| crop_area_harvested | wheat | 147 | 2007 | 2369.000000 | ha | A | 2369.0 | 2369 | match |
+| crop_yield | wheat | 39 | 1973 | 2333.300000 | kg/ha | A | 2.3333000000000004 | 2.3333 | match |
+| water_use_efficiency | total | 33 | 2007 | 30.78 | USD/m3 | A | 30.78 | 30.78 | match |
+| irrigation_equipped_share_cropland | total | 37 | 1991 | 0.000000 | % | E | 0.0 | 0 | match |
+| landcover_tree_modis | total | 196 | 2015 | 16.730000 | 1000 ha | E | 16730.0 | 16730 | match |
+| crop_production | potatoes | 107 | 2008 |  | t | M | None | None | match |
+| crop_production | soybeans | 184 | 1965 | 0.000000 | t | A | 0.0 | 0 | match |
+| crop_area_harvested | cassava | 61 | 1961 | 15000.000000 | ha | E | 15000.0 | 15000 | match |
+| crop_production | sorghum | 29 | 1969 | 21000.000000 | t | E | 21000.0 | 21000 | match |
+| crop_yield | millet | 98 | 2000 | 3631.900000 | kg/ha | E | 3.6319000000000004 | 3.6319 | match |
+| crop_yield | sorghum | 75 | 2019 | 629.600000 | kg/ha | E | 0.6296 | 0.6296 | match |
+| crop_yield | potatoes | 165 | 1994 | 13317.100000 | kg/ha | A | 13.3171 | 13.3171 | match |
+| irrigation_equipped_area | total | 119 | 2013 | 0.630000 | 1000 ha | A | 630.0 | 630 | match |
+| crop_production | wheat | 272 | 2013 | 2690266.000000 | t | A | 2690266.0 | 2690266 | match |
+| agricultural_land_share | total | 167 | 2023 | 45.800000 | % | E | 45.8 | 45.8 | match |
+| crop_production | rice | 194 | 2002 |  | t | M | None | None | match |
+| pasture_area | total | 52 | 1999 | 2630.600000 | 1000 ha | A | 2630600.0 | 2630600 | match |
+| crop_area_harvested | millet | 68 | 1992 | 0.000000 | ha | A | 0.0 | 0 | match |
+| crop_production | millet | 250 | 2001 | 35231.000000 | t | A | 35231.0 | 35231 | match |
+| water_stress | total | 175 | 2015 | 1.5 | % | I | 1.5 | 1.5 | match |
+| water_use_efficiency | total | 57 | 2010 |  | USD/m3 | O | None | None | match |
+| crop_production | soybeans | 27 | 1977 | 89754.000000 | t | A | 89754.0 | 89754 | match |
+| crop_area_harvested | maize | 10 | 1980 | 54063.000000 | ha | A | 54063.0 | 54063 | match |
+| water_stress | total | 299 | 2021 | 53.29 | % | A | 53.29 | 53.29 | match |
+| crop_area_harvested | sorghum | 250 | 1985 | 41000.000000 | ha | A | 41000.0 | 41000 | match |
+| crop_area_harvested | soybeans | 103 | 2006 | 29.000000 | ha | I | 29.0 | 29 | match |
+| water_use_efficiency_agriculture | total | 174 | 2017 | 0.48 | USD/m3 | A | 0.48 | 0.48 | match |
+| temperature_change | total | 200 | 2016 |  | °C | O | None | None | match |
+| crop_yield | maize | 181 | 1992 | 410.800000 | kg/ha | A | 0.4108 | 0.4108 | match |
+| cropland_share | total | 157 | 2024 |  | % | L | None | None | match |
+| crop_area_harvested | potatoes | 168 | 1967 | 30.000000 | ha | A | 30.0 | 30 | match |
+| emissions_farm_gate | total | 91 | 1992 | 2882.467400 | kt | E | 2882.4674 | 2882.4674 | match |
+| crop_area_harvested | potatoes | 90 | 1997 |  | ha | M | None | None | match |
+| crop_area_harvested | potatoes | 184 | 2016 | 106236.000000 | ha | A | 106236.0 | 106236 | match |
+| landcover_cropland_modis | total | 223 | 2004 | 21861.160000 | 1000 ha | E | 21861160.0 | 21861160 | match |
+| crop_production | wheat | 225 | 2012 |  | t | M | None | None | match |
+| agricultural_land_share | total | 157 | 2023 |  | % | L | None | None | match |
+| agricultural_land_area | total | 68 | 1979 | 31834.000000 | 1000 ha | A | 31834000.0 | 31834000 | match |
+| crop_area_harvested | wheat | 225 | 2011 |  | ha | M | None | None | match |
+| crop_production | cassava | 58 | 2000 | 84971.000000 | t | A | 84971.0 | 84971 | match |
+| crop_area_harvested | wheat | 179 | 1968 | 0.000000 | ha | A | 0.0 | 0 | match |
+| cropland_area | total | 87 | 2010 | 22.391000 | 1000 ha | A | 22391.0 | 22391 | match |
+| crop_yield | rice | 226 | 2024 | 1304.300000 | kg/ha | X | 1.3043 | 1.3043 | match |
+| crop_area_harvested | millet | 90 | 2001 | 118000.000000 | ha | E | 118000.0 | 118000 | match |
+| crop_area_harvested | soybeans | 89 | 1976 | 0.000000 | ha | A | 0.0 | 0 | match |
+| forest_share | total | 85 | 2013 | 0.000000 | % | E | 0.0 | 0 | match |
+| crop_area_harvested | potatoes | 233 | 1963 | 0.000000 | ha | A | 0.0 | 0 | match |
+| irrigation_equipped_share_cropland | total | 157 | 2024 |  | % | L | None | None | match |
+| pasture_area | total | 86 | 1973 | 2.000000 | 1000 ha | I | 2000.0 | 2000 | match |
+| crop_production | potatoes | 176 | 2013 | 1174.450000 | t | I | 1174.45 | 1174.45 | match |
+| crop_production | potatoes | 183 | 1971 | 3782900.000000 | t | A | 3782900.0 | 3782900 | match |
+| crop_yield | wheat | 201 | 1980 | 0.000000 | kg/ha | E | 0.0 | 0 | match |
+| crop_production | millet | 250 | 2015 | 43776.450000 | t | I | 43776.45 | 43776.45 | match |
+| crop_area_harvested | soybeans | 48 | 2004 |  | ha | M | None | None | match |
+| crop_production | sorghum | 110 | 2024 |  | t | M | None | None | match |
+| emissions_agrifood | total | 260 | 2021 | 0.000000 | kt | E | 0.0 | 0 | match |
+| crop_area_harvested | maize | 231 | 2001 | 27829720.000000 | ha | A | 27829720.0 | 27829720 | match |
+| water_stress | total | 170 | 2003 |  | % | O | None | None | match |
+| forest_share | total | 160 | 2008 | 72.240000 | % | E | 72.24 | 72.24 | match |
+| irrigation_equipped_area | total | 157 | 2024 |  | 1000 ha | L | None | None | match |
+| forest_area | total | 226 | 2013 | 2748.930000 | 1000 ha | I | 2748930.0 | 2748930 | match |
+| crop_production | cassava | 109 | 2000 | 15371.000000 | t | A | 15371.0 | 15371 | match |
+| crop_yield | soybeans | 184 | 2002 | 546.100000 | kg/ha | A | 0.5461 | 0.5461 | match |
+| crop_area_harvested | rice | 191 | 2021 |  | ha | M | None | None | match |
+| crop_yield | millet | 159 | 1974 | 932.700000 | kg/ha | A | 0.9327000000000001 | 0.9327 | match |
+| crop_yield | sorghum | 112 | 2024 | 19953.700000 | kg/ha | A | 19.9537 | 19.9537 | match |
+| crop_production | sorghum | 112 | 1970 | 0.000000 | t | A | 0.0 | 0 | match |
+| cropland_area | total | 157 | 2023 |  | 1000 ha | L | None | None | match |
+| crop_production | maize | 90 | 1972 | 67000.000000 | t | X | 67000.0 | 67000 | match |
+| cropland_area | total | 203 | 1977 | 20604.000000 | 1000 ha | A | 20604000.0 | 20604000 | match |
+| crop_production | rice | 168 | 1996 | 650.000000 | t | X | 650.0 | 650 | match |
+| water_stress | total | 131 | 2015 | 3.19 | % | A | 3.19 | 3.19 | match |
+| landcover_cropland_modis | total | 157 | 2024 |  | 1000 ha | L | None | None | match |
+| crop_production | rice | 170 | 2020 | 3434199.000000 | t | A | 3434199.0 | 3434199 | match |
+| crop_area_harvested | maize | 112 | 1997 | 0.000000 | ha | E | 0.0 | 0 | match |
 
 ## Informational checks
 
@@ -149,4 +221,4 @@ Deterministic stratified sample (seed 20261201): per indicator × item, one ordi
 - `world_aggregate` — landcover_cropland_modis/total 2024: sum of 236 countries = 0.9997 x FAOSTAT World aggregate
 - `world_aggregate` — landcover_tree_modis/total 2024: sum of 236 countries = 0.9979 x FAOSTAT World aggregate
 - `world_aggregate` — pasture_area/total 2024: sum of 210 countries = 0.9989 x FAOSTAT World aggregate
-- `reconciliation` — 48 sampled values match an independent read of the raw bulk files
+- `reconciliation` — 120 sampled values match an independent read of the raw bulk files

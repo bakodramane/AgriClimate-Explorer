@@ -1,0 +1,75 @@
+# Validation report — release `faostat-20261201-e61345f1`
+
+Executed on 1 December 2026 in the cloud build environment. The full machine-readable report is
+`frontend/public/data/releases/faostat-20261201-e61345f1/validation_report.json` and the generated
+Markdown version sits beside it.
+
+## Result
+
+**PASSED** — 0 critical findings, 9 warnings (reviewed below), 77 informational checks.
+
+| Measure | Value |
+|---|---|
+| Source domains | QCL, RL, ET, GT, SDGB, LC (official FAOSTAT bulk files, checksums in manifest) |
+| Fact rows | 480,695 (473,139 with a value) |
+| Indicators × items published | 50 chunks across 22 indicators |
+| Geographies | 324 FAOSTAT areas: 235 countries/territories with polygons, 18 without, 9 historical, 62 aggregates |
+| Boundary polygons without a FAOSTAT area | 0 |
+| FAO projection rows excluded (flag F) | 0 for the selected emission items |
+| Reconciled values | **120 of 120 matched** (94 with a value, 76 of them P0, 63 non-zero; 36 flagged E/I/X; 26 missing) across 89 countries, 21 indicators, 1961–2024 |
+
+## Warnings and review decisions
+
+1. **`geography_unmatched` (18 areas)** — Bouvet Island, Christmas Island, Cocos (Keeling) Islands,
+   Mayotte, French Guiana, Gibraltar, Guadeloupe, Martinique, Midway Island, Bonaire, Sint Eustatius and
+   Saba, United States Minor Outlying Islands, Réunion, Sark, Svalbard and Jan Mayen Islands, Tokelau,
+   Tuvalu, Channel Islands, Wake Island. *Decision:* accepted; they have no polygon at 1:50 m and remain
+   in tables, rankings and exports. Natural Earth's France polygon includes French Guiana (noted in the UI).
+2. **`yield_identity` (8 warnings, one per crop)** — published FAOSTAT yield differs from production ÷ area
+   beyond 0.0001 t/ha + 0.5 % for: cassava 195 of 6,169 pairs; maize 94 of 9,646; millet 36 of 4,699;
+   potatoes 91 of 8,928; rice 18 of 7,247; sorghum 101 of 6,299; soybeans 47 of 4,950; wheat 20 of 7,088.
+   Largest examples are small producers (e.g. Cook Islands cassava, Puerto Rico maize, Qatar wheat,
+   Bahrain potatoes) where production or area are imputed or external. *Decision:* accepted as source
+   characteristics; the published yield is the default and the recomputed yield is a separate,
+   labelled indicator. Not adjusted.
+
+## Internal consistency (informational)
+
+Sum of country values ÷ FAOSTAT World aggregate in each indicator's default year: between **0.998 and
+1.000** for all 25 extensive series (e.g. maize production 2024: 0.9997 over 169 countries; agrifood
+emissions 2024: 0.9985 over 231 countries). Small shortfalls are consistent with aggregates including
+areas outside the country set; they are not forced to agree.
+
+## Reconciliation sample (excerpt)
+
+| Indicator | Item | FAOSTAT area | Year | Raw value | Raw unit | Flag | Release value | Result |
+|---|---|---|---|---|---|---|---|---|
+| crop_yield | millet | 223 (Türkiye) | 1990 | 1377.8 | kg/ha | A | 1.3778 t/ha | match |
+| crop_yield | rice | 176 (Timor-Leste) | 2022 | 2169.8 | kg/ha | E | 2.1698 t/ha | match |
+| crop_production | rice | 250 (DR Congo) | 1987 | 330000 | t | A | 330000 t | match |
+| crop_area_harvested | rice | 107 (Côte d'Ivoire) | 2018 | 734848 | ha | I | 734848 ha | match |
+| crop_production | potatoes | 107 (Côte d'Ivoire) | 1974 | 0 | t | A | 0 (valid zero) | match |
+| crop_production | maize | 131 (Malaysia) | 2011 | (empty) | t | M | missing | match |
+| cropland_area | total | 110 (Japan) | 1982 | 5426 | 1000 ha | A | 5,426,000 ha | match |
+| pasture_area | total | 39 (Chad) | 2009 | 45000 | 1000 ha | I | 45,000,000 ha | match |
+| temperature_change | total | 79 (Germany) | 2021 | 1.319 | °C | E | 1.319 °C | match |
+| water_use_efficiency | total | 134 (Malta) | 2012 | 199.41 | USD/m3 | A | 199.41 | match |
+
+Country names in this excerpt are added for readability from the FAOSTAT area list; the full sample of
+120 records is in the release's `validation_report.md`.
+
+## Tests executed (1 December 2026)
+
+| Suite | Command | Result |
+|---|---|---|
+| Pipeline unit/integration (synthetic fixtures) | `uv run --project pipeline pytest` | 42 passed |
+| Pipeline lint | `uv run --project pipeline ruff check .` | passed |
+| Country pack (synthetic example) | `python -m pipeline validate-country --path examples/country-pack` | valid; `--publication` correctly refused (4 errors) |
+| Frontend lint / types | `npm run lint`, `npm run typecheck`, `npx tsc -p tsconfig.node.json` | passed |
+| Frontend unit | `npm test` (Vitest) | 20 passed |
+| Frontend E2E | `npx playwright test` against `vite preview` (Chromium 1243, SwiftShader WebGL) | 16 passed (15 desktop, 1 mobile) |
+| Accessibility | axe-core via Playwright (map canvas excluded) | 0 violations reported |
+| Dependency audit | `npm audit`, `pip-audit` | 0 known vulnerabilities |
+| Secret scan | `python3 scripts/secret_scan.py` | 0 findings in 159 tracked files |
+
+GitHub Actions workflows were written but have **not** been executed in GitHub during this session.

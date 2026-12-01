@@ -84,7 +84,7 @@ def _independent_raw_lookup(domain: str, keys: set[tuple], raw_dir: Path) -> dic
     return found
 
 
-def reconcile(release_dir: Path, report: Report, *, raw_dir: Path = RAW_DIR, sample_size: int = 48,
+def reconcile(release_dir: Path, report: Report, *, raw_dir: Path = RAW_DIR, sample_size: int = 120,
               seed: int = 20261201, min_records: int = 30) -> list[dict[str, Any]]:
     """Compare published release values with an independent read of the raw bulk files."""
     indicators = indicator_by_id()
@@ -113,18 +113,18 @@ def reconcile(release_dir: Path, report: Report, *, raw_dir: Path = RAW_DIR, sam
                 else:
                     pool_any.append(rec)
         picks = []
-        for pool, k in ((pool_any, 1), (pool_flagged, 1), (pool_zero, 1), (pool_missing, 1)):
+        for pool, k in ((pool_any, 2), (pool_flagged, 1), (pool_zero, 1), (pool_missing, 1)):
             if pool:
                 picks += rng.sample(pool, min(k, len(pool)))
         for geo_id, year, v, st in picks:
             candidates.append({"indicator_id": chunk["indicator_id"], "item_id": chunk["item_id"],
                                "geo_id": geo_id, "year": year, "release_value": v, "release_status": st})
     rng.shuffle(candidates)
-    # Ensure breadth: at most 3 picks per indicator/item before filling up to the sample size.
+    # Ensure breadth: at most 4 picks per indicator/item before filling up to the sample size.
     chosen, per = [], Counter()
     for c in candidates:
         k = (c["indicator_id"], c["item_id"])
-        if per[k] < 3:
+        if per[k] < 4:
             chosen.append(c)
             per[k] += 1
         if len(chosen) >= sample_size:
@@ -339,7 +339,7 @@ def render_markdown(result: dict[str, Any]) -> str:
     if not any(i["severity"] in ("critical", "warning") for i in result["checks"]):
         lines.append("- none")
     lines += ["", "## Reconciliation sample", "",
-              "Deterministic stratified sample (seed 20261201): per indicator × item, one ordinary value, one "
+              "Deterministic stratified sample (seed 20261201): per indicator × item, two ordinary values, one "
               "estimated/imputed/external value, one zero and one missing value where present. Release values "
               "are compared with an independent standard-library read of the official bulk ZIP.", "",
               "| Indicator | Item | Area code | Year | Raw value | Raw unit | Flag | Expected | Release | Result |",

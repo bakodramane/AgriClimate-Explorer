@@ -76,7 +76,9 @@ def make_release(build_dir: Path | None = None, out_root: Path = RELEASES_DIR) -
     cfg = faostat_config()
     synthetic = bool(build_report.get("synthetic"))
     date_part = datetime.now(UTC).strftime("%Y%m%d")
-    release_id = f"{'fixture' if synthetic else 'faostat'}-{date_part}-{build_report['build_id'][:8]}"
+    bounded = build_report.get("bounded")
+    prefix = "fixture" if synthetic else ("smoke" if bounded else "faostat")
+    release_id = f"{prefix}-{date_part}-{build_report['build_id'][:8]}"
     out = out_root / release_id
     if out.exists():
         shutil.rmtree(out)  # same release id = same inputs; rebuild deterministically
@@ -217,6 +219,7 @@ def make_release(build_dir: Path | None = None, out_root: Path = RELEASES_DIR) -
         "release_id": release_id,
         "generated_at_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "synthetic": synthetic,
+        "bounded": bounded,
         "profile": build_report["profile"],
         "build_id": build_report["build_id"],
         "code_revision": _git_revision(),

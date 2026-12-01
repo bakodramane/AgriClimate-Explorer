@@ -38,6 +38,8 @@ def publish(release_dir: Path, *, target_root: Path = FRONTEND_DATA_DIR, keep: i
         raise PublishError(f"validation failed ({report['summary']}); refusing to publish")
     if not report.get("production"):
         raise PublishError("release was validated in non-production mode; refusing to publish")
+    if manifest.get("bounded"):
+        raise PublishError(f"bounded smoke build ({manifest['bounded']}) cannot be published; run a full build")
     if manifest.get("synthetic"):
         raise PublishError("synthetic fixture releases are never published to the app data directory")
     release_id = manifest["release_id"]

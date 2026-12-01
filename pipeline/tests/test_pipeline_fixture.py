@@ -154,3 +154,17 @@ def test_host_allow_list_and_api_mode():
         fetch_bytes("http://bulks-faostat.fao.org/x.zip", allowed_hosts=["bulks-faostat.fao.org"])
     with pytest.raises(faostat.SourceAccessError):
         faostat.fetch_api()
+
+
+def test_bounded_build_gets_distinct_id_and_cannot_be_published(fixture_release, tmp_path):
+    raw = fixture_release["raw"]
+    out = build_mod.build(raw, profile="fixture", crop_ids=["maize"], year_from=2021,
+                          out_root=fixture_release["root"] / "processed", interim_root=tmp_path / "i")
+    assert out.name != fixture_release["build"].name
+    rel = make_release(out, out_root=tmp_path / "rel")
+    assert rel.name.startswith("fixture-")  # synthetic prefix wins; bounded recorded in manifest
+    manifest = json.loads((rel / "manifest.json").read_text())
+    assert manifest["bounded"]["crops"] == ["maize"]
+    validate_release(rel, production=False, raw_dir=raw)
+    with pytest.raises(PublishError):
+        publish(rel, target_root=tmp_path / "pub")

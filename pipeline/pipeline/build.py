@@ -109,7 +109,13 @@ def build(raw_dir: Path = RAW_DIR, *, profile: str = "global-mvp", domains: list
         raise BuildError("profile global-mvp refuses synthetic fixture sources")
 
     src_key = "|".join(f"{d}:{sources[d]['sha256']}" for d in sorted(sources))
-    build_id = hashlib.sha256((src_key + config_hash() + profile).encode()).hexdigest()[:12]
+    # Bounded (smoke) builds must never share an id with a full build.
+    bounds = {"crops": sorted(crop_ids) if crop_ids else None, "year_from": year_from, "year_to": year_to,
+              "domains": sorted(domains) if domains != required_domains() else None}
+    bounded = any(v is not None for v in bounds.values())
+    build_id = hashlib.sha256(
+        (src_key + config_hash() + profile + json.dumps(bounds, sort_keys=True)).encode()
+    ).hexdigest()[:12]
     out_dir = out_root / build_id
     work = interim_root / build_id
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -120,6 +126,7 @@ def build(raw_dir: Path = RAW_DIR, *, profile: str = "global-mvp", domains: list
         "build_id": build_id,
         "profile": profile,
         "synthetic": synthetic,
+        "bounded": bounds if bounded else None,
         "started_at_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "domains": {},
         "indicators": {},
