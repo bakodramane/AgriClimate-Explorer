@@ -112,8 +112,8 @@ export function MapView({ view, label, selected, region, projection, linkCamera,
     });
     map.touchZoomRotate.disableRotation();
     map.keyboard.enable();
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
-    map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'Boundaries: Natural Earth (public domain) · Data: FAOSTAT, CC BY 4.0' }), 'top-right');
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'Boundaries: Natural Earth (public domain) · Data: FAOSTAT, CC BY 4.0' }), 'bottom-right');
     map.on('load', () => {
       map.addImage('nodata-hatch', patternImage('hatch', p.nodata, p.hatch));
       map.addImage('suppressed-dots', patternImage('dots', p.nodata, p.hatch));

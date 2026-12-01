@@ -21,7 +21,7 @@ export function LegendBox({ view, title }: Props) {
   const unitLabel = lg.unit === 'pp' ? (lang === 'fr' ? 'points de pourcentage' : 'percentage points') : lg.unit;
   const baseline = view.indicator.baseline;
   return (
-    <details className="legend" open data-testid={`legend-${view.side}`}>
+    <details className="legend" open={typeof window === 'undefined' || window.innerWidth > 900} data-testid={`legend-${view.side}`}>
       <summary aria-label={`${title} — ${unitLabel}`}>
         <strong>{title}</strong> <span className="legend-unit">({unitLabel})</span>
       </summary>

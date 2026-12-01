@@ -1,10 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CountryPanel } from './components/CountryPanel';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DataTable } from './components/DataTable';
 import { IndicatorPicker } from './components/IndicatorPicker';
 import { LegendBox } from './components/Legend';
 import { RankingPanel } from './components/RankingPanel';
-import { RelationshipPanel } from './components/RelationshipPanel';
 import { Search } from './components/Search';
 import { SourcesPanel } from './components/SourcesPanel';
 import { Tooltip } from './components/Tooltip';
@@ -19,6 +17,10 @@ import { parse, serialise } from './state/url';
 import { useSideViews, type SideView } from './state/view';
 import { downloadText } from './utils/csv';
 import { viewToCsv, viewToJson } from './utils/exporters';
+
+// Chart-heavy panels (ECharts) load on demand so the first map paint stays light.
+const CountryPanel = lazy(() => import('./components/CountryPanel').then((m) => ({ default: m.CountryPanel })));
+const RelationshipPanel = lazy(() => import('./components/RelationshipPanel').then((m) => ({ default: m.RelationshipPanel })));
 
 const THEME_DEFAULT: Record<string, [string, string]> = {
   production: ['crop_yield', 'maize'],
@@ -122,7 +124,7 @@ function Atlas() {
   const [hover, setHover] = useState<HoverInfo | null>(null);
   const [focus, setFocus] = useState<{ geoId: string; n: number } | null>(null);
   const [copied, setCopied] = useState(false);
-  const [controlsOpen, setControlsOpen] = useState(true);
+  const [controlsOpen, setControlsOpen] = useState(() => typeof window === 'undefined' || window.innerWidth > 900);
   const [scheme, setScheme] = useColourScheme();
   const webgl = useMemo(() => hasWebGL(), []);
   const focusCountry = useCallback((geoId: string) => setFocus((f) => ({ geoId, n: (f?.n ?? 0) + 1 })), []);
@@ -402,11 +404,13 @@ function Atlas() {
               </button>
             </div>
             <div className="panel-body" role="tabpanel">
+              <Suspense fallback={<p className="muted">{t('loading')}</p>}>
               {st.panel === 'country' && st.selected && <CountryPanel geoId={st.selected} views={views} />}
               {st.panel === 'country' && !st.selected && <p>{t('selectCountry')}</p>}
               {st.panel === 'ranking' && <RankingPanel view={a} />}
               {st.panel === 'relationship' && b && <RelationshipPanel a={a} b={b} />}
               {st.panel === 'sources' && <SourcesPanel views={views} />}
+              </Suspense>
             </div>
           </aside>
         )}

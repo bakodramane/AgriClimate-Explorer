@@ -249,7 +249,8 @@ input[type='search'] {
 /* ---------- layout ---------- */
 .app {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   height: 100%;
   overflow: hidden;
 }
@@ -852,8 +853,19 @@ fieldset.mode {
 /* ---------- narrow screens ---------- */
 @media (max-width: 900px) {
   .stage {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .year-control {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .year-range {
+    display: none;
+  }
+  .map-title {
+    font-size: 12px;
+    right: 44px;
   }
   .controls {
     width: 100%;
@@ -940,4 +952,10 @@ fieldset.mode {
   .swatch {
     forced-color-adjust: none;
   }
+}
+.map-pane .maplibregl-ctrl-top-right {
+  top: 4px;
+}
+.is-compare .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib-inner {
+  font-size: 9px;
 }
