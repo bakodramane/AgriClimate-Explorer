@@ -82,16 +82,20 @@ def sequential_breaks(values: Sequence[float], classes: int = 7) -> list[float]:
     return out
 
 
-def diverging_breaks(values: Sequence[float], half_classes: int = 4) -> list[float]:
-    """Breaks symmetric around zero, scaled to the 98th percentile of |value|."""
+def diverging_breaks(values: Sequence[float], arm_classes: int = 3) -> list[float]:
+    """Symmetric breaks with a neutral class straddling zero, scaled to the 98th percentile of |value|.
+
+    With arm_classes=3 and m = nice(p98(|v|)) the breaks are +-m/5, +-3m/5, +-m, giving seven classes:
+    three cool, one neutral (-m/5, m/5) and three warm. Values beyond +-m fall into the end classes and
+    keep their raw value in tooltips and tables.
+    """
     vals = sorted(abs(v) for v in values if v is not None and math.isfinite(v))
     if not vals:
         return [0.0]
     m = nice_round(quantile(vals, 0.98), 1) or 1.0
-    step = m / (half_classes - 1)
-    neg = [-round(step * i, 10) for i in range(half_classes - 1, 0, -1)]
-    pos = [round(step * i, 10) for i in range(1, half_classes)]
-    return [*neg, 0.0, *pos]
+    step = 2 * m / (2 * arm_classes - 1)
+    pos = [round(step / 2 + step * i, 10) for i in range(arm_classes)]
+    return [-p for p in reversed(pos)] + pos
 
 
 def pearson(xs: Sequence[float], ys: Sequence[float]) -> float | None:

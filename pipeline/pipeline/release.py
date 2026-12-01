@@ -150,7 +150,7 @@ def make_release(build_dir: Path | None = None, out_root: Path = RELEASES_DIR) -
                 "default_year": default_year,
                 "legend": {
                     "method": "dataset-wide quantiles (all countries, all years)" if scale["type"] != "diverging"
-                    else "symmetric around 0, scaled to the 98th percentile of |value|",
+                    else "symmetric around 0 with a neutral class (+-m/5); m = 98th percentile of |value|",
                     "breaks": breaks,
                     "min": min(country_values) if country_values else None,
                     "max": max(country_values) if country_values else None,

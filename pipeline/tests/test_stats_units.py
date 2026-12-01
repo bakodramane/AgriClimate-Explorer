@@ -38,9 +38,10 @@ def test_quantile_and_breaks():
     b = stats.sequential_breaks([float(v) for v in vals], classes=4)
     assert b == sorted(b) and len(b) == 3
     d = stats.diverging_breaks([-2.0, -1.0, 0.0, 0.5, 1.0, 3.0])
-    assert 0.0 in d
+    assert len(d) == 6 and 0.0 not in d          # neutral class straddles zero
     assert d == sorted(d)
     assert d[0] == -d[-1]
+    assert d[2] == pytest.approx(-d[-1] / 5)
 
 
 def test_nice_round():

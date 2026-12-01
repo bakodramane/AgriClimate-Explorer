@@ -1,0 +1,2555 @@
+{
+ "schema_version": 1,
+ "release_id": "faostat-20261201-e61345f1",
+ "validated_at_utc": "2026-12-01T23:19:18Z",
+ "production": true,
+ "passed": true,
+ "summary": {
+  "critical": 0,
+  "warning": 9,
+  "info": 77
+ },
+ "checks": [
+  {
+   "severity": "warning",
+   "check": "geography_unmatched",
+   "message": "18 FAOSTAT countries/territories have no polygon at 1:50m; they remain in tables and exports",
+   "areas": [
+    {
+     "geo_id": "074",
+     "faostat_area_code": "31",
+     "name": "Bouvet Island"
+    },
+    {
+     "geo_id": "162",
+     "faostat_area_code": "42",
+     "name": "Christmas Island"
+    },
+    {
+     "geo_id": "166",
+     "faostat_area_code": "43",
+     "name": "Cocos (Keeling) Islands"
+    },
+    {
+     "geo_id": "175",
+     "faostat_area_code": "270",
+     "name": "Mayotte"
+    },
+    {
+     "geo_id": "254",
+     "faostat_area_code": "69",
+     "name": "French Guiana"
+    },
+    {
+     "geo_id": "292",
+     "faostat_area_code": "82",
+     "name": "Gibraltar"
+    },
+    {
+     "geo_id": "312",
+     "faostat_area_code": "87",
+     "name": "Guadeloupe"
+    },
+    {
+     "geo_id": "474",
+     "faostat_area_code": "135",
+     "name": "Martinique"
+    },
+    {
+     "geo_id": "488",
+     "faostat_area_code": "139",
+     "name": "Midway Island"
+    },
+    {
+     "geo_id": "535",
+     "faostat_area_code": "278",
+     "name": "Bonaire, Sint Eustatius and Saba"
+    },
+    {
+     "geo_id": "581",
+     "faostat_area_code": "232",
+     "name": "United States Minor Outlying Islands"
+    },
+    {
+     "geo_id": "638",
+     "faostat_area_code": "182",
+     "name": "Réunion"
+    },
+    {
+     "geo_id": "680",
+     "faostat_area_code": "285",
+     "name": "Sark"
+    },
+    {
+     "geo_id": "744",
+     "faostat_area_code": "260",
+     "name": "Svalbard and Jan Mayen Islands"
+    },
+    {
+     "geo_id": "772",
+     "faostat_area_code": "218",
+     "name": "Tokelau"
+    },
+    {
+     "geo_id": "798",
+     "faostat_area_code": "227",
+     "name": "Tuvalu"
+    },
+    {
+     "geo_id": "830",
+     "faostat_area_code": "259",
+     "name": "Channel Islands"
+    },
+    {
+     "geo_id": "872",
+     "faostat_area_code": "242",
+     "name": "Wake Island"
+    }
+   ]
+  },
+  {
+   "severity": "info",
+   "check": "historical_entities",
+   "message": "historical entities kept but not mapped",
+   "areas": [
+    {
+     "geo_id": "058",
+     "faostat_area_code": "15",
+     "name": "Belgium-Luxembourg"
+    },
+    {
+     "geo_id": "200",
+     "faostat_area_code": "51",
+     "name": "Czechoslovakia"
+    },
+    {
+     "geo_id": "230",
+     "faostat_area_code": "62",
+     "name": "Ethiopia PDR"
+    },
+    {
+     "geo_id": "530",
+     "faostat_area_code": "151",
+     "name": "Netherlands Antilles (former)"
+    },
+    {
+     "geo_id": "582",
+     "faostat_area_code": "164",
+     "name": "Pacific Islands Trust Territory"
+    },
+    {
+     "geo_id": "736",
+     "faostat_area_code": "206",
+     "name": "Sudan (former)"
+    },
+    {
+     "geo_id": "810",
+     "faostat_area_code": "228",
+     "name": "USSR"
+    },
+    {
+     "geo_id": "890",
+     "faostat_area_code": "248",
+     "name": "Yugoslav SFR"
+    },
+    {
+     "geo_id": "891",
+     "faostat_area_code": "186",
+     "name": "Serbia and Montenegro"
+    }
+   ]
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "agricultural_land_area/total",
+   "statuses": {
+    "I": 10272,
+    "A": 3388,
+    ".": 1373,
+    "X": 5,
+    "-": 2
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 225,
+    "missing": 1
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "agricultural_land_share/total",
+   "statuses": {
+    "E": 13665,
+    ".": 1373,
+    "-": 2
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 225,
+    "missing": 1
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_area_harvested/cassava",
+   "statuses": {
+    "E": 2113,
+    "A": 3088,
+    "X": 73,
+    "I": 973,
+    ".": 279,
+    "-": 66
+   },
+   "zeros": 78,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 97,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_area_harvested/maize",
+   "statuses": {
+    "A": 7369,
+    "E": 1445,
+    "X": 366,
+    ".": 1793,
+    "I": 553,
+    "-": 122
+   },
+   "zeros": 87,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 168,
+    "missing": 1
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_area_harvested/millet",
+   "statuses": {
+    "E": 894,
+    "A": 3232,
+    "X": 308,
+    "I": 421,
+    ".": 1044,
+    "-": 117
+   },
+   "zeros": 156,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 76,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_area_harvested/potatoes",
+   "statuses": {
+    "E": 1652,
+    "X": 129,
+    "A": 6658,
+    "I": 674,
+    ".": 1398,
+    "-": 177
+   },
+   "zeros": 185,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 154,
+    "missing": 2
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_area_harvested/rice",
+   "statuses": {
+    "A": 6060,
+    "E": 891,
+    "X": 164,
+    "-": 114,
+    ".": 1631,
+    "I": 420
+   },
+   "zeros": 288,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 135,
+    "missing": 4
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_area_harvested/sorghum",
+   "statuses": {
+    "A": 4800,
+    "E": 965,
+    "I": 470,
+    "-": 277,
+    ".": 1675,
+    "X": 325
+   },
+   "zeros": 261,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 116,
+    "missing": 5
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_area_harvested/soybeans",
+   "statuses": {
+    ".": 1837,
+    "A": 4415,
+    "I": 266,
+    "E": 746,
+    "-": 411,
+    "X": 261
+   },
+   "zeros": 734,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 109,
+    "missing": 7
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_area_harvested/wheat",
+   "statuses": {
+    "A": 5996,
+    "E": 664,
+    "X": 206,
+    "I": 377,
+    ".": 1186,
+    "-": 19
+   },
+   "zeros": 155,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 123,
+    "missing": 1
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_production/cassava",
+   "statuses": {
+    "X": 183,
+    "E": 1509,
+    "A": 3889,
+    "I": 669,
+    ".": 279,
+    "-": 63
+   },
+   "zeros": 45,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 97,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_production/maize",
+   "statuses": {
+    "A": 7957,
+    "E": 929,
+    "X": 499,
+    ".": 1789,
+    "I": 352,
+    "-": 122
+   },
+   "zeros": 90,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 169,
+    "missing": 1
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_production/millet",
+   "statuses": {
+    "E": 691,
+    "A": 3412,
+    "X": 455,
+    "I": 295,
+    ".": 1044,
+    "-": 119
+   },
+   "zeros": 153,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 76,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_production/potatoes",
+   "statuses": {
+    "A": 7365,
+    "X": 212,
+    "E": 1107,
+    "I": 445,
+    ".": 1398,
+    "-": 161
+   },
+   "zeros": 199,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 154,
+    "missing": 2
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_production/rice",
+   "statuses": {
+    "A": 6557,
+    "E": 500,
+    "X": 225,
+    "-": 115,
+    ".": 1630,
+    "I": 253
+   },
+   "zeros": 284,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 135,
+    "missing": 4
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_production/sorghum",
+   "statuses": {
+    "A": 5143,
+    "E": 710,
+    "X": 435,
+    "I": 276,
+    "-": 274,
+    ".": 1674
+   },
+   "zeros": 266,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 116,
+    "missing": 5
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_production/soybeans",
+   "statuses": {
+    ".": 1801,
+    "A": 4565,
+    "I": 261,
+    "E": 617,
+    "-": 383,
+    "X": 245
+   },
+   "zeros": 736,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 108,
+    "missing": 7
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_production/wheat",
+   "statuses": {
+    "A": 6298,
+    "E": 432,
+    "X": 314,
+    "I": 199,
+    ".": 1186,
+    "-": 19
+   },
+   "zeros": 170,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 123,
+    "missing": 1
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_yield/cassava",
+   "statuses": {
+    "E": 3219,
+    "A": 2955,
+    "X": 31,
+    ".": 387
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 97,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_yield/maize",
+   "statuses": {
+    "A": 7199,
+    "E": 2189,
+    "X": 259,
+    ".": 1681
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 162,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_yield/millet",
+   "statuses": {
+    "E": 1428,
+    "A": 3020,
+    "X": 252,
+    ".": 1316
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 74,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_yield/potatoes",
+   "statuses": {
+    "E": 2438,
+    "X": 94,
+    "A": 6397,
+    ".": 1759
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 152,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_yield/rice",
+   "statuses": {
+    "A": 5757,
+    "E": 1396,
+    "X": 94,
+    ".": 881
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 115,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_yield/sorghum",
+   "statuses": {
+    "A": 4500,
+    "E": 1564,
+    ".": 1381,
+    "X": 235
+   },
+   "zeros": 1,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 107,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_yield/soybeans",
+   "statuses": {
+    ".": 2474,
+    "A": 3627,
+    "E": 1114,
+    "X": 209
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 102,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_yield/wheat",
+   "statuses": {
+    "A": 5832,
+    "E": 1107,
+    "X": 149,
+    ".": 1360
+   },
+   "zeros": 15,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 122,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_yield_recomputed/cassava",
+   "statuses": {
+    "D": 6169,
+    ".": 279,
+    "-": 144
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 94,
+    "missing": 3
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_yield_recomputed/maize",
+   "statuses": {
+    "D": 9646,
+    ".": 1793,
+    "-": 209
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 161,
+    "missing": 8
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_yield_recomputed/millet",
+   "statuses": {
+    "D": 4699,
+    ".": 1044,
+    "-": 273
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 74,
+    "missing": 2
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_yield_recomputed/potatoes",
+   "statuses": {
+    "D": 8928,
+    ".": 1398,
+    "-": 362
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 152,
+    "missing": 4
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_yield_recomputed/rice",
+   "statuses": {
+    "D": 7247,
+    "-": 402,
+    ".": 1631
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 115,
+    "missing": 24
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_yield_recomputed/sorghum",
+   "statuses": {
+    "D": 6299,
+    "-": 538,
+    ".": 1675
+   },
+   "zeros": 1,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 107,
+    "missing": 14
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_yield_recomputed/soybeans",
+   "statuses": {
+    ".": 1804,
+    "D": 4950,
+    "-": 1118
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 102,
+    "missing": 13
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "crop_yield_recomputed/wheat",
+   "statuses": {
+    "D": 7088,
+    ".": 1186,
+    "-": 174
+   },
+   "zeros": 15,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 122,
+    "missing": 2
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "cropland_area/total",
+   "statuses": {
+    "I": 9033,
+    "A": 4423,
+    ".": 1381,
+    "X": 9,
+    "-": 2
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 222,
+    "missing": 1
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "cropland_share/total",
+   "statuses": {
+    "E": 13465,
+    ".": 1381,
+    "-": 2
+   },
+   "zeros": 1,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 222,
+    "missing": 1
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "emissions_agrifood/total",
+   "statuses": {
+    "E": 8025,
+    ".": 375
+   },
+   "zeros": 66,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 231,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "emissions_farm_gate/total",
+   "statuses": {
+    "E": 7990,
+    ".": 375
+   },
+   "zeros": 808,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 230,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "forest_area/total",
+   "statuses": {
+    "X": 1314,
+    "I": 6642,
+    ".": 465,
+    "-": 3
+   },
+   "zeros": 0,
+   "default_year": 2025,
+   "coverage_default_year": {
+    "valid": 225,
+    "missing": 1
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "forest_share/total",
+   "statuses": {
+    "E": 7731,
+    ".": 457,
+    "-": 2
+   },
+   "zeros": 70,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 225,
+    "missing": 1
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "irrigation_actual_share_agland/total",
+   "statuses": {
+    ".": 3056,
+    "E": 1354
+   },
+   "zeros": 17,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 69,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "irrigation_equipped_area/total",
+   "statuses": {
+    "I": 6631,
+    "X": 1688,
+    "A": 2415,
+    ".": 2000,
+    "-": 2
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 191,
+    "missing": 1
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "irrigation_equipped_share_cropland/total",
+   "statuses": {
+    "E": 10734,
+    ".": 2000,
+    "-": 2
+   },
+   "zeros": 8,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 191,
+    "missing": 1
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "landcover_cropland_modis/total",
+   "statuses": {
+    "E": 5670,
+    ".": 64,
+    "-": 2
+   },
+   "zeros": 757,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 235,
+    "missing": 1
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "landcover_tree_modis/total",
+   "statuses": {
+    "E": 5670,
+    ".": 64,
+    "-": 2
+   },
+   "zeros": 225,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 235,
+    "missing": 1
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "pasture_area/total",
+   "statuses": {
+    "I": 8601,
+    "A": 3868,
+    ".": 1459,
+    "X": 85,
+    "-": 2,
+    "E": 1
+   },
+   "zeros": 0,
+   "default_year": 2024,
+   "coverage_default_year": {
+    "valid": 210,
+    "missing": 1
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "temperature_change/total",
+   "statuses": {
+    "E": 14219,
+    "-": 549,
+    ".": 1352
+   },
+   "zeros": 6,
+   "default_year": 2025,
+   "coverage_default_year": {
+    "valid": 224,
+    "missing": 15
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "water_stress/total",
+   "statuses": {
+    "I": 1604,
+    "E": 1308,
+    "A": 1311,
+    "-": 145
+   },
+   "zeros": 0,
+   "default_year": 2023,
+   "coverage_default_year": {
+    "valid": 182,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "water_use_efficiency/total",
+   "statuses": {
+    "E": 2870,
+    "-": 380,
+    "A": 830
+   },
+   "zeros": 0,
+   "default_year": 2023,
+   "coverage_default_year": {
+    "valid": 170,
+    "missing": 0
+   }
+  },
+  {
+   "severity": "info",
+   "check": "status_mix",
+   "message": "water_use_efficiency_agriculture/total",
+   "statuses": {
+    "E": 2716,
+    "-": 418,
+    "A": 1042
+   },
+   "zeros": 40,
+   "default_year": 2023,
+   "coverage_default_year": {
+    "valid": 172,
+    "missing": 2
+   }
+  },
+  {
+   "severity": "warning",
+   "check": "yield_identity",
+   "message": "cassava: 195 of 6169 published yields differ from production/area beyond tolerance",
+   "item": "cassava",
+   "compared": 6169,
+   "differing": 195,
+   "examples": [
+    {
+     "geo_id": "184",
+     "name": "Cook Islands",
+     "year": 2011,
+     "published": 14.9138,
+     "recomputed": 11.5
+    },
+    {
+     "geo_id": "184",
+     "name": "Cook Islands",
+     "year": 2008,
+     "published": 14.9139,
+     "recomputed": 13.18333
+    },
+    {
+     "geo_id": "184",
+     "name": "Cook Islands",
+     "year": 2007,
+     "published": 14.9125,
+     "recomputed": 13.4
+    },
+    {
+     "geo_id": "184",
+     "name": "Cook Islands",
+     "year": 2006,
+     "published": 14.9096,
+     "recomputed": 13.56
+    },
+    {
+     "geo_id": "184",
+     "name": "Cook Islands",
+     "year": 2009,
+     "published": 14.9144,
+     "recomputed": 16.26
+    }
+   ]
+  },
+  {
+   "severity": "warning",
+   "check": "yield_identity",
+   "message": "maize: 94 of 9646 published yields differ from production/area beyond tolerance",
+   "item": "maize",
+   "compared": 9646,
+   "differing": 94,
+   "examples": [
+    {
+     "geo_id": "630",
+     "name": "Puerto Rico",
+     "year": 2016,
+     "published": 3.7442,
+     "recomputed": 4.1425
+    },
+    {
+     "geo_id": "630",
+     "name": "Puerto Rico",
+     "year": 2017,
+     "published": 4.0324,
+     "recomputed": 3.666
+    },
+    {
+     "geo_id": "784",
+     "name": "United Arab Emirates",
+     "year": 2007,
+     "published": 26.8266,
+     "recomputed": 26.66154
+    },
+    {
+     "geo_id": "630",
+     "name": "Puerto Rico",
+     "year": 2014,
+     "published": 3.1911,
+     "recomputed": 3.34
+    },
+    {
+     "geo_id": "262",
+     "name": "Djibouti",
+     "year": 2022,
+     "published": 2.0274,
+     "recomputed": 2.1525
+    }
+   ]
+  },
+  {
+   "severity": "warning",
+   "check": "yield_identity",
+   "message": "millet: 36 of 4699 published yields differ from production/area beyond tolerance",
+   "item": "millet",
+   "compared": 4699,
+   "differing": 36,
+   "examples": [
+    {
+     "geo_id": "484",
+     "name": "Mexico",
+     "year": 2016,
+     "published": 11.6253,
+     "recomputed": 13.68
+    },
+    {
+     "geo_id": "300",
+     "name": "Greece",
+     "year": 2008,
+     "published": 1.8527,
+     "recomputed": 2.52
+    },
+    {
+     "geo_id": "484",
+     "name": "Mexico",
+     "year": 2021,
+     "published": 14.765,
+     "recomputed": 14.51632
+    },
+    {
+     "geo_id": "300",
+     "name": "Greece",
+     "year": 2007,
+     "published": 1.8323,
+     "recomputed": 1.59
+    },
+    {
+     "geo_id": "462",
+     "name": "Maldives",
+     "year": 2010,
+     "published": 1.0158,
+     "recomputed": 0.916
+    }
+   ]
+  },
+  {
+   "severity": "warning",
+   "check": "yield_identity",
+   "message": "potatoes: 91 of 8928 published yields differ from production/area beyond tolerance",
+   "item": "potatoes",
+   "compared": 8928,
+   "differing": 91,
+   "examples": [
+    {
+     "geo_id": "048",
+     "name": "Bahrain",
+     "year": 2014,
+     "published": 23.3331,
+     "recomputed": 18.57
+    },
+    {
+     "geo_id": "048",
+     "name": "Bahrain",
+     "year": 2015,
+     "published": 26.5146,
+     "recomputed": 21.9
+    },
+    {
+     "geo_id": "659",
+     "name": "Saint Kitts and Nevis",
+     "year": 2013,
+     "published": 23.5294,
+     "recomputed": 20
+    },
+    {
+     "geo_id": "548",
+     "name": "Vanuatu",
+     "year": 2022,
+     "published": 6.4,
+     "recomputed": 3.2
+    },
+    {
+     "geo_id": "548",
+     "name": "Vanuatu",
+     "year": 2023,
+     "published": 6,
+     "recomputed": 3
+    }
+   ]
+  },
+  {
+   "severity": "warning",
+   "check": "yield_identity",
+   "message": "rice: 18 of 7247 published yields differ from production/area beyond tolerance",
+   "item": "rice",
+   "compared": 7247,
+   "differing": 18,
+   "examples": [
+    {
+     "geo_id": "388",
+     "name": "Jamaica",
+     "year": 2012,
+     "published": 4.9023,
+     "recomputed": 4.93443
+    },
+    {
+     "geo_id": "388",
+     "name": "Jamaica",
+     "year": 2010,
+     "published": 4.7397,
+     "recomputed": 4.71429
+    },
+    {
+     "geo_id": "630",
+     "name": "Puerto Rico",
+     "year": 2014,
+     "published": 1.9729,
+     "recomputed": 1.954
+    },
+    {
+     "geo_id": "583",
+     "name": "Micronesia (Federated States of)",
+     "year": 2019,
+     "published": 1.8855,
+     "recomputed": 1.89505
+    },
+    {
+     "geo_id": "174",
+     "name": "Comoros",
+     "year": 2021,
+     "published": 0.2989,
+     "recomputed": 0.30769
+    }
+   ]
+  },
+  {
+   "severity": "warning",
+   "check": "yield_identity",
+   "message": "sorghum: 101 of 6299 published yields differ from production/area beyond tolerance",
+   "item": "sorghum",
+   "compared": 6299,
+   "differing": 101,
+   "examples": [
+    {
+     "geo_id": "400",
+     "name": "Jordan",
+     "year": 2021,
+     "published": 18.7295,
+     "recomputed": 19.04167
+    },
+    {
+     "geo_id": "242",
+     "name": "Fiji",
+     "year": 2020,
+     "published": 3.6327,
+     "recomputed": 3.39286
+    },
+    {
+     "geo_id": "583",
+     "name": "Micronesia (Federated States of)",
+     "year": 2010,
+     "published": 2.4201,
+     "recomputed": 2.658
+    },
+    {
+     "geo_id": "583",
+     "name": "Micronesia (Federated States of)",
+     "year": 2005,
+     "published": 2.4342,
+     "recomputed": 2.62
+    },
+    {
+     "geo_id": "583",
+     "name": "Micronesia (Federated States of)",
+     "year": 2009,
+     "published": 2.4095,
+     "recomputed": 2.58
+    }
+   ]
+  },
+  {
+   "severity": "warning",
+   "check": "yield_identity",
+   "message": "soybeans: 47 of 4950 published yields differ from production/area beyond tolerance",
+   "item": "soybeans",
+   "compared": 4950,
+   "differing": 47,
+   "examples": [
+    {
+     "geo_id": "258",
+     "name": "French Polynesia",
+     "year": 2023,
+     "published": 2.0135,
+     "recomputed": 2.14286
+    },
+    {
+     "geo_id": "740",
+     "name": "Suriname",
+     "year": 2023,
+     "published": 1.1117,
+     "recomputed": 0.98667
+    },
+    {
+     "geo_id": "258",
+     "name": "French Polynesia",
+     "year": 2024,
+     "published": 2.0291,
+     "recomputed": 1.91167
+    },
+    {
+     "geo_id": "300",
+     "name": "Greece",
+     "year": 2006,
+     "published": 2.1491,
+     "recomputed": 2.04167
+    },
+    {
+     "geo_id": "300",
+     "name": "Greece",
+     "year": 2007,
+     "published": 2.1121,
+     "recomputed": 2.04167
+    }
+   ]
+  },
+  {
+   "severity": "warning",
+   "check": "yield_identity",
+   "message": "wheat: 20 of 7088 published yields differ from production/area beyond tolerance",
+   "item": "wheat",
+   "compared": 7088,
+   "differing": 20,
+   "examples": [
+    {
+     "geo_id": "634",
+     "name": "Qatar",
+     "year": 2019,
+     "published": 2.3333,
+     "recomputed": 1.4
+    },
+    {
+     "geo_id": "634",
+     "name": "Qatar",
+     "year": 2022,
+     "published": 1.8,
+     "recomputed": 0.9
+    },
+    {
+     "geo_id": "414",
+     "name": "Kuwait",
+     "year": 2019,
+     "published": 10.3636,
+     "recomputed": 9.5
+    },
+    {
+     "geo_id": "634",
+     "name": "Qatar",
+     "year": 2023,
+     "published": 3,
+     "recomputed": 2.4
+    },
+    {
+     "geo_id": "634",
+     "name": "Qatar",
+     "year": 2016,
+     "published": 2.2963,
+     "recomputed": 2.06667
+    }
+   ]
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "agricultural_land_area/total 2024: sum of 225 countries = 0.9989 x FAOSTAT World aggregate",
+   "ratio": 0.9989143945778834,
+   "countries": 225,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "crop_area_harvested/cassava 2024: sum of 97 countries = 0.9993 x FAOSTAT World aggregate",
+   "ratio": 0.9993230542569242,
+   "countries": 97,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "crop_area_harvested/maize 2024: sum of 168 countries = 0.9988 x FAOSTAT World aggregate",
+   "ratio": 0.998755115165243,
+   "countries": 168,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "crop_area_harvested/millet 2024: sum of 76 countries = 1.0000 x FAOSTAT World aggregate",
+   "ratio": 0.9999999347788854,
+   "countries": 76,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "crop_area_harvested/potatoes 2024: sum of 154 countries = 0.9997 x FAOSTAT World aggregate",
+   "ratio": 0.9997093553040344,
+   "countries": 154,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "crop_area_harvested/rice 2024: sum of 135 countries = 0.9996 x FAOSTAT World aggregate",
+   "ratio": 0.9996096614305908,
+   "countries": 135,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "crop_area_harvested/sorghum 2024: sum of 116 countries = 0.9994 x FAOSTAT World aggregate",
+   "ratio": 0.9993892677326893,
+   "countries": 116,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "crop_area_harvested/soybeans 2024: sum of 109 countries = 1.0000 x FAOSTAT World aggregate",
+   "ratio": 0.9999650638193293,
+   "countries": 109,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "crop_area_harvested/wheat 2024: sum of 123 countries = 0.9999 x FAOSTAT World aggregate",
+   "ratio": 0.9999464009472901,
+   "countries": 123,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "crop_production/cassava 2024: sum of 97 countries = 0.9991 x FAOSTAT World aggregate",
+   "ratio": 0.999107431900485,
+   "countries": 97,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "crop_production/maize 2024: sum of 169 countries = 0.9997 x FAOSTAT World aggregate",
+   "ratio": 0.9996981350702192,
+   "countries": 169,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "crop_production/millet 2024: sum of 76 countries = 1.0000 x FAOSTAT World aggregate",
+   "ratio": 0.999999999675878,
+   "countries": 76,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "crop_production/potatoes 2024: sum of 154 countries = 0.9997 x FAOSTAT World aggregate",
+   "ratio": 0.9997273125014167,
+   "countries": 154,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "crop_production/rice 2024: sum of 135 countries = 0.9995 x FAOSTAT World aggregate",
+   "ratio": 0.9995057012877725,
+   "countries": 135,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "crop_production/sorghum 2024: sum of 116 countries = 0.9993 x FAOSTAT World aggregate",
+   "ratio": 0.9993405510578889,
+   "countries": 116,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "crop_production/soybeans 2024: sum of 108 countries = 1.0000 x FAOSTAT World aggregate",
+   "ratio": 0.9999723390919786,
+   "countries": 108,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "crop_production/wheat 2024: sum of 123 countries = 1.0000 x FAOSTAT World aggregate",
+   "ratio": 0.9999668800554431,
+   "countries": 123,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "cropland_area/total 2024: sum of 222 countries = 0.9989 x FAOSTAT World aggregate",
+   "ratio": 0.9988669448935397,
+   "countries": 222,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "emissions_agrifood/total 2024: sum of 231 countries = 0.9985 x FAOSTAT World aggregate",
+   "ratio": 0.9984999681185102,
+   "countries": 231,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "emissions_farm_gate/total 2024: sum of 230 countries = 0.9984 x FAOSTAT World aggregate",
+   "ratio": 0.9983819049768494,
+   "countries": 230,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "forest_area/total 2025: sum of 225 countries = 0.9988 x FAOSTAT World aggregate",
+   "ratio": 0.9988453184640771,
+   "countries": 225,
+   "year": 2025
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "irrigation_equipped_area/total 2024: sum of 191 countries = 0.9997 x FAOSTAT World aggregate",
+   "ratio": 0.9997418452125121,
+   "countries": 191,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "landcover_cropland_modis/total 2024: sum of 236 countries = 0.9997 x FAOSTAT World aggregate",
+   "ratio": 0.9997134753757048,
+   "countries": 236,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "landcover_tree_modis/total 2024: sum of 236 countries = 0.9979 x FAOSTAT World aggregate",
+   "ratio": 0.9979016512932334,
+   "countries": 236,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "world_aggregate",
+   "message": "pasture_area/total 2024: sum of 210 countries = 0.9989 x FAOSTAT World aggregate",
+   "ratio": 0.9989391544263031,
+   "countries": 210,
+   "year": 2024
+  },
+  {
+   "severity": "info",
+   "check": "reconciliation",
+   "message": "48 sampled values match an independent read of the raw bulk files",
+   "records": 48
+  }
+ ],
+ "reconciliation": [
+  {
+   "indicator_id": "cropland_share",
+   "item_id": "total",
+   "geo_id": "558",
+   "year": 2023,
+   "release_value": null,
+   "release_status": "-",
+   "faostat_area_code": "157",
+   "source_item": "6620",
+   "source_element": "7209",
+   "domain": "RL",
+   "raw_value": "",
+   "raw_unit": "%",
+   "raw_flag": "L",
+   "expected_value": null,
+   "unit": "%",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_yield",
+   "item_id": "millet",
+   "geo_id": "792",
+   "year": 1990,
+   "release_value": 1.3778,
+   "release_status": "A",
+   "faostat_area_code": "223",
+   "source_item": "79",
+   "source_element": "5412",
+   "domain": "QCL",
+   "raw_value": "1377.800000",
+   "raw_unit": "kg/ha",
+   "raw_flag": "A",
+   "expected_value": 1.3778,
+   "unit": "t/ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "irrigation_equipped_share_cropland",
+   "item_id": "total",
+   "geo_id": "558",
+   "year": 2024,
+   "release_value": null,
+   "release_status": "-",
+   "faostat_area_code": "157",
+   "source_item": "6690",
+   "source_element": "7252",
+   "domain": "RL",
+   "raw_value": "",
+   "raw_unit": "%",
+   "raw_flag": "L",
+   "expected_value": null,
+   "unit": "%",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_production",
+   "item_id": "maize",
+   "geo_id": "458",
+   "year": 2011,
+   "release_value": null,
+   "release_status": "-",
+   "faostat_area_code": "131",
+   "source_item": "56",
+   "source_element": "5510",
+   "domain": "QCL",
+   "raw_value": "",
+   "raw_unit": "t",
+   "raw_flag": "M",
+   "expected_value": null,
+   "unit": "t",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "water_use_efficiency_agriculture",
+   "item_id": "total",
+   "geo_id": "591",
+   "year": 2007,
+   "release_value": null,
+   "release_status": "-",
+   "faostat_area_code": "166",
+   "source_item": "24028-A",
+   "source_element": "6178",
+   "domain": "SDGB",
+   "raw_value": "",
+   "raw_unit": "USD/m3",
+   "raw_flag": "O",
+   "expected_value": null,
+   "unit": "USD/m³",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "water_use_efficiency_agriculture",
+   "item_id": "total",
+   "geo_id": "724",
+   "year": 2009,
+   "release_value": 0.32,
+   "release_status": "A",
+   "faostat_area_code": "203",
+   "source_item": "24028-A",
+   "source_element": "6178",
+   "domain": "SDGB",
+   "raw_value": "0.32",
+   "raw_unit": "USD/m3",
+   "raw_flag": "A",
+   "expected_value": 0.32,
+   "unit": "USD/m³",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_yield",
+   "item_id": "potatoes",
+   "geo_id": "800",
+   "year": 1961,
+   "release_value": 9.0909,
+   "release_status": "E",
+   "faostat_area_code": "226",
+   "source_item": "116",
+   "source_element": "5412",
+   "domain": "QCL",
+   "raw_value": "9090.900000",
+   "raw_unit": "kg/ha",
+   "raw_flag": "E",
+   "expected_value": 9.0909,
+   "unit": "t/ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_production",
+   "item_id": "cassava",
+   "geo_id": "308",
+   "year": 2015,
+   "release_value": 0,
+   "release_status": "E",
+   "faostat_area_code": "86",
+   "source_item": "125",
+   "source_element": "5510",
+   "domain": "QCL",
+   "raw_value": "0.000000",
+   "raw_unit": "t",
+   "raw_flag": "E",
+   "expected_value": 0.0,
+   "unit": "t",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_yield",
+   "item_id": "cassava",
+   "geo_id": "212",
+   "year": 2000,
+   "release_value": 9.5344,
+   "release_status": "E",
+   "faostat_area_code": "55",
+   "source_item": "125",
+   "source_element": "5412",
+   "domain": "QCL",
+   "raw_value": "9534.400000",
+   "raw_unit": "kg/ha",
+   "raw_flag": "E",
+   "expected_value": 9.5344,
+   "unit": "t/ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_production",
+   "item_id": "potatoes",
+   "geo_id": "384",
+   "year": 1974,
+   "release_value": 0,
+   "release_status": "A",
+   "faostat_area_code": "107",
+   "source_item": "116",
+   "source_element": "5510",
+   "domain": "QCL",
+   "raw_value": "0.000000",
+   "raw_unit": "t",
+   "raw_flag": "A",
+   "expected_value": 0.0,
+   "unit": "t",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "pasture_area",
+   "item_id": "total",
+   "geo_id": "148",
+   "year": 2009,
+   "release_value": 45000000,
+   "release_status": "I",
+   "faostat_area_code": "39",
+   "source_item": "6655",
+   "source_element": "5110",
+   "domain": "RL",
+   "raw_value": "45000.000000",
+   "raw_unit": "1000 ha",
+   "raw_flag": "I",
+   "expected_value": 45000000.0,
+   "unit": "ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "water_use_efficiency",
+   "item_id": "total",
+   "geo_id": "470",
+   "year": 2012,
+   "release_value": 199.41,
+   "release_status": "A",
+   "faostat_area_code": "134",
+   "source_item": "24028-_T",
+   "source_element": "6178",
+   "domain": "SDGB",
+   "raw_value": "199.41",
+   "raw_unit": "USD/m3",
+   "raw_flag": "A",
+   "expected_value": 199.41,
+   "unit": "USD/m³",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_area_harvested",
+   "item_id": "sorghum",
+   "geo_id": "760",
+   "year": 1964,
+   "release_value": 0,
+   "release_status": "A",
+   "faostat_area_code": "212",
+   "source_item": "83",
+   "source_element": "5312",
+   "domain": "QCL",
+   "raw_value": "0.000000",
+   "raw_unit": "ha",
+   "raw_flag": "A",
+   "expected_value": 0.0,
+   "unit": "ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "cropland_area",
+   "item_id": "total",
+   "geo_id": "392",
+   "year": 1982,
+   "release_value": 5426000,
+   "release_status": "A",
+   "faostat_area_code": "110",
+   "source_item": "6620",
+   "source_element": "5110",
+   "domain": "RL",
+   "raw_value": "5426.000000",
+   "raw_unit": "1000 ha",
+   "raw_flag": "A",
+   "expected_value": 5426000.0,
+   "unit": "ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "irrigation_actual_share_agland",
+   "item_id": "total",
+   "geo_id": "578",
+   "year": 2013,
+   "release_value": 1.97,
+   "release_status": "E",
+   "faostat_area_code": "162",
+   "source_item": "6611",
+   "source_element": "7208",
+   "domain": "RL",
+   "raw_value": "1.970000",
+   "raw_unit": "%",
+   "raw_flag": "E",
+   "expected_value": 1.97,
+   "unit": "%",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "emissions_farm_gate",
+   "item_id": "total",
+   "geo_id": "666",
+   "year": 2020,
+   "release_value": 0,
+   "release_status": "E",
+   "faostat_area_code": "190",
+   "source_item": "6996",
+   "source_element": "723113",
+   "domain": "GT",
+   "raw_value": "0.000000",
+   "raw_unit": "kt",
+   "raw_flag": "E",
+   "expected_value": 0.0,
+   "unit": "kt CO2eq",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "agricultural_land_share",
+   "item_id": "total",
+   "geo_id": "238",
+   "year": 2013,
+   "release_value": 92.01,
+   "release_status": "E",
+   "faostat_area_code": "65",
+   "source_item": "6610",
+   "source_element": "7209",
+   "domain": "RL",
+   "raw_value": "92.010000",
+   "raw_unit": "%",
+   "raw_flag": "E",
+   "expected_value": 92.01,
+   "unit": "%",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "pasture_area",
+   "item_id": "total",
+   "geo_id": "760",
+   "year": 2018,
+   "release_value": 8189365,
+   "release_status": "A",
+   "faostat_area_code": "212",
+   "source_item": "6655",
+   "source_element": "5110",
+   "domain": "RL",
+   "raw_value": "8189.365000",
+   "raw_unit": "1000 ha",
+   "raw_flag": "A",
+   "expected_value": 8189365.0,
+   "unit": "ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_area_harvested",
+   "item_id": "cassava",
+   "geo_id": "170",
+   "year": 2011,
+   "release_value": 174768,
+   "release_status": "A",
+   "faostat_area_code": "44",
+   "source_item": "125",
+   "source_element": "5312",
+   "domain": "QCL",
+   "raw_value": "174768.000000",
+   "raw_unit": "ha",
+   "raw_flag": "A",
+   "expected_value": 174768.0,
+   "unit": "ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_production",
+   "item_id": "cassava",
+   "geo_id": "084",
+   "year": 1986,
+   "release_value": null,
+   "release_status": "-",
+   "faostat_area_code": "23",
+   "source_item": "125",
+   "source_element": "5510",
+   "domain": "QCL",
+   "raw_value": "",
+   "raw_unit": "t",
+   "raw_flag": "M",
+   "expected_value": null,
+   "unit": "t",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "irrigation_equipped_area",
+   "item_id": "total",
+   "geo_id": "558",
+   "year": 2024,
+   "release_value": null,
+   "release_status": "-",
+   "faostat_area_code": "157",
+   "source_item": "6690",
+   "source_element": "5110",
+   "domain": "RL",
+   "raw_value": "",
+   "raw_unit": "1000 ha",
+   "raw_flag": "L",
+   "expected_value": null,
+   "unit": "ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_yield",
+   "item_id": "sorghum",
+   "geo_id": "275",
+   "year": 1999,
+   "release_value": 0,
+   "release_status": "A",
+   "faostat_area_code": "299",
+   "source_item": "83",
+   "source_element": "5412",
+   "domain": "QCL",
+   "raw_value": "0.000000",
+   "raw_unit": "kg/ha",
+   "raw_flag": "A",
+   "expected_value": 0.0,
+   "unit": "t/ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "agricultural_land_area",
+   "item_id": "total",
+   "geo_id": "158",
+   "year": 2016,
+   "release_value": 794000,
+   "release_status": "A",
+   "faostat_area_code": "214",
+   "source_item": "6610",
+   "source_element": "5110",
+   "domain": "RL",
+   "raw_value": "794.000000",
+   "raw_unit": "1000 ha",
+   "raw_flag": "A",
+   "expected_value": 794000.0,
+   "unit": "ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_area_harvested",
+   "item_id": "rice",
+   "geo_id": "384",
+   "year": 2018,
+   "release_value": 734848,
+   "release_status": "I",
+   "faostat_area_code": "107",
+   "source_item": "27",
+   "source_element": "5312",
+   "domain": "QCL",
+   "raw_value": "734848.000000",
+   "raw_unit": "ha",
+   "raw_flag": "I",
+   "expected_value": 734848.0,
+   "unit": "ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "cropland_area",
+   "item_id": "total",
+   "geo_id": "558",
+   "year": 2024,
+   "release_value": null,
+   "release_status": "-",
+   "faostat_area_code": "157",
+   "source_item": "6620",
+   "source_element": "5110",
+   "domain": "RL",
+   "raw_value": "",
+   "raw_unit": "1000 ha",
+   "raw_flag": "L",
+   "expected_value": null,
+   "unit": "ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_yield",
+   "item_id": "rice",
+   "geo_id": "626",
+   "year": 2022,
+   "release_value": 2.1698,
+   "release_status": "E",
+   "faostat_area_code": "176",
+   "source_item": "27",
+   "source_element": "5412",
+   "domain": "QCL",
+   "raw_value": "2169.800000",
+   "raw_unit": "kg/ha",
+   "raw_flag": "E",
+   "expected_value": 2.1698000000000004,
+   "unit": "t/ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_production",
+   "item_id": "soybeans",
+   "geo_id": "554",
+   "year": 2008,
+   "release_value": null,
+   "release_status": "-",
+   "faostat_area_code": "156",
+   "source_item": "236",
+   "source_element": "5510",
+   "domain": "QCL",
+   "raw_value": "",
+   "raw_unit": "t",
+   "raw_flag": "M",
+   "expected_value": null,
+   "unit": "t",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_production",
+   "item_id": "sorghum",
+   "geo_id": "705",
+   "year": 2010,
+   "release_value": null,
+   "release_status": "-",
+   "faostat_area_code": "198",
+   "source_item": "83",
+   "source_element": "5510",
+   "domain": "QCL",
+   "raw_value": "",
+   "raw_unit": "t",
+   "raw_flag": "M",
+   "expected_value": null,
+   "unit": "t",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "cropland_share",
+   "item_id": "total",
+   "geo_id": "218",
+   "year": 2001,
+   "release_value": 11.23,
+   "release_status": "E",
+   "faostat_area_code": "58",
+   "source_item": "6620",
+   "source_element": "7209",
+   "domain": "RL",
+   "raw_value": "11.230000",
+   "raw_unit": "%",
+   "raw_flag": "E",
+   "expected_value": 11.23,
+   "unit": "%",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "temperature_change",
+   "item_id": "total",
+   "geo_id": "276",
+   "year": 2021,
+   "release_value": 1.319,
+   "release_status": "E",
+   "faostat_area_code": "79",
+   "source_item": "7020",
+   "source_element": "7271",
+   "domain": "ET",
+   "raw_value": "1.319000",
+   "raw_unit": "°C",
+   "raw_flag": "E",
+   "expected_value": 1.319,
+   "unit": "°C",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_production",
+   "item_id": "rice",
+   "geo_id": "180",
+   "year": 1987,
+   "release_value": 330000,
+   "release_status": "A",
+   "faostat_area_code": "250",
+   "source_item": "27",
+   "source_element": "5510",
+   "domain": "QCL",
+   "raw_value": "330000.000000",
+   "raw_unit": "t",
+   "raw_flag": "A",
+   "expected_value": 330000.0,
+   "unit": "t",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_area_harvested",
+   "item_id": "potatoes",
+   "geo_id": "784",
+   "year": 1967,
+   "release_value": 0,
+   "release_status": "A",
+   "faostat_area_code": "225",
+   "source_item": "116",
+   "source_element": "5312",
+   "domain": "QCL",
+   "raw_value": "0.000000",
+   "raw_unit": "ha",
+   "raw_flag": "A",
+   "expected_value": 0.0,
+   "unit": "ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_area_harvested",
+   "item_id": "maize",
+   "geo_id": "784",
+   "year": 1973,
+   "release_value": null,
+   "release_status": "-",
+   "faostat_area_code": "225",
+   "source_item": "56",
+   "source_element": "5312",
+   "domain": "QCL",
+   "raw_value": "",
+   "raw_unit": "ha",
+   "raw_flag": "M",
+   "expected_value": null,
+   "unit": "ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_yield",
+   "item_id": "soybeans",
+   "geo_id": "558",
+   "year": 2019,
+   "release_value": 2.5,
+   "release_status": "X",
+   "faostat_area_code": "157",
+   "source_item": "236",
+   "source_element": "5412",
+   "domain": "QCL",
+   "raw_value": "2500.000000",
+   "raw_unit": "kg/ha",
+   "raw_flag": "X",
+   "expected_value": 2.5,
+   "unit": "t/ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "temperature_change",
+   "item_id": "total",
+   "geo_id": "076",
+   "year": 1979,
+   "release_value": 0,
+   "release_status": "E",
+   "faostat_area_code": "21",
+   "source_item": "7020",
+   "source_element": "7271",
+   "domain": "ET",
+   "raw_value": "0.000000",
+   "raw_unit": "°C",
+   "raw_flag": "E",
+   "expected_value": 0.0,
+   "unit": "°C",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "water_use_efficiency",
+   "item_id": "total",
+   "geo_id": "894",
+   "year": 2014,
+   "release_value": 5.15,
+   "release_status": "E",
+   "faostat_area_code": "251",
+   "source_item": "24028-_T",
+   "source_element": "6178",
+   "domain": "SDGB",
+   "raw_value": "5.15",
+   "raw_unit": "USD/m3",
+   "raw_flag": "E",
+   "expected_value": 5.15,
+   "unit": "USD/m³",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_yield",
+   "item_id": "sorghum",
+   "geo_id": "340",
+   "year": 2013,
+   "release_value": 1.2042,
+   "release_status": "E",
+   "faostat_area_code": "95",
+   "source_item": "83",
+   "source_element": "5412",
+   "domain": "QCL",
+   "raw_value": "1204.200000",
+   "raw_unit": "kg/ha",
+   "raw_flag": "E",
+   "expected_value": 1.2042000000000002,
+   "unit": "t/ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_production",
+   "item_id": "rice",
+   "geo_id": "706",
+   "year": 1961,
+   "release_value": 0,
+   "release_status": "A",
+   "faostat_area_code": "201",
+   "source_item": "27",
+   "source_element": "5510",
+   "domain": "QCL",
+   "raw_value": "0.000000",
+   "raw_unit": "t",
+   "raw_flag": "A",
+   "expected_value": 0.0,
+   "unit": "t",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_area_harvested",
+   "item_id": "potatoes",
+   "geo_id": "466",
+   "year": 1981,
+   "release_value": null,
+   "release_status": "-",
+   "faostat_area_code": "133",
+   "source_item": "116",
+   "source_element": "5312",
+   "domain": "QCL",
+   "raw_value": "",
+   "raw_unit": "ha",
+   "raw_flag": "M",
+   "expected_value": null,
+   "unit": "ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "water_stress",
+   "item_id": "total",
+   "geo_id": "050",
+   "year": 2003,
+   "release_value": null,
+   "release_status": "-",
+   "faostat_area_code": "16",
+   "source_item": "24027-_T",
+   "source_element": "6121",
+   "domain": "SDGB",
+   "raw_value": "",
+   "raw_unit": "%",
+   "raw_flag": "O",
+   "expected_value": null,
+   "unit": "%",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_yield",
+   "item_id": "maize",
+   "geo_id": "320",
+   "year": 1983,
+   "release_value": 1.8357,
+   "release_status": "A",
+   "faostat_area_code": "89",
+   "source_item": "56",
+   "source_element": "5412",
+   "domain": "QCL",
+   "raw_value": "1835.700000",
+   "raw_unit": "kg/ha",
+   "raw_flag": "A",
+   "expected_value": 1.8357,
+   "unit": "t/ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_area_harvested",
+   "item_id": "cassava",
+   "geo_id": "090",
+   "year": 1996,
+   "release_value": 120,
+   "release_status": "E",
+   "faostat_area_code": "25",
+   "source_item": "125",
+   "source_element": "5312",
+   "domain": "QCL",
+   "raw_value": "120.000000",
+   "raw_unit": "ha",
+   "raw_flag": "E",
+   "expected_value": 120.0,
+   "unit": "ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_yield",
+   "item_id": "soybeans",
+   "geo_id": "348",
+   "year": 1981,
+   "release_value": 1.7783,
+   "release_status": "A",
+   "faostat_area_code": "97",
+   "source_item": "236",
+   "source_element": "5412",
+   "domain": "QCL",
+   "raw_value": "1778.300000",
+   "raw_unit": "kg/ha",
+   "raw_flag": "A",
+   "expected_value": 1.7783,
+   "unit": "t/ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_production",
+   "item_id": "sorghum",
+   "geo_id": "860",
+   "year": 2009,
+   "release_value": 20000,
+   "release_status": "X",
+   "faostat_area_code": "235",
+   "source_item": "83",
+   "source_element": "5510",
+   "domain": "QCL",
+   "raw_value": "20000.000000",
+   "raw_unit": "t",
+   "raw_flag": "X",
+   "expected_value": 20000.0,
+   "unit": "t",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_yield",
+   "item_id": "potatoes",
+   "geo_id": "591",
+   "year": 1986,
+   "release_value": 17.5224,
+   "release_status": "A",
+   "faostat_area_code": "166",
+   "source_item": "116",
+   "source_element": "5412",
+   "domain": "QCL",
+   "raw_value": "17522.400000",
+   "raw_unit": "kg/ha",
+   "raw_flag": "A",
+   "expected_value": 17.5224,
+   "unit": "t/ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_production",
+   "item_id": "rice",
+   "geo_id": "344",
+   "year": 2021,
+   "release_value": null,
+   "release_status": "-",
+   "faostat_area_code": "96",
+   "source_item": "27",
+   "source_element": "5510",
+   "domain": "QCL",
+   "raw_value": "",
+   "raw_unit": "t",
+   "raw_flag": "M",
+   "expected_value": null,
+   "unit": "t",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_area_harvested",
+   "item_id": "rice",
+   "geo_id": "894",
+   "year": 1963,
+   "release_value": 0,
+   "release_status": "A",
+   "faostat_area_code": "251",
+   "source_item": "27",
+   "source_element": "5312",
+   "domain": "QCL",
+   "raw_value": "0.000000",
+   "raw_unit": "ha",
+   "raw_flag": "A",
+   "expected_value": 0.0,
+   "unit": "ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  },
+  {
+   "indicator_id": "crop_area_harvested",
+   "item_id": "millet",
+   "geo_id": "100",
+   "year": 1980,
+   "release_value": 0,
+   "release_status": "A",
+   "faostat_area_code": "27",
+   "source_item": "79",
+   "source_element": "5312",
+   "domain": "QCL",
+   "raw_value": "0.000000",
+   "raw_unit": "ha",
+   "raw_flag": "A",
+   "expected_value": 0.0,
+   "unit": "ha",
+   "passed": true,
+   "tolerance": "relative 1e-6 plus storage rounding",
+   "outcome": "match"
+  }
+ ]
+}
