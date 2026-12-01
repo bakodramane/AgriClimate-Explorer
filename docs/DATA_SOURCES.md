@@ -18,7 +18,7 @@ Status of every source named in the brief, as verified from the build environmen
 | `power.larc.nasa.gov` | proxy 403 | not allow-listed | Optional validation source |
 | `fra-data.fao.org`, `data.apps.fao.org` | proxy 403 | not allow-listed | FRA and AQUASTAT portals; equivalent series obtained from FAOSTAT |
 
-## Sources in the current release (`faostat-20261201-e61345f1`)
+## Sources in the current release (`faostat-20261201-b64a1a09`)
 
 All files were downloaded by `python -m pipeline fetch --source faostat --mode bulk`, which reads the
 official catalogue `https://bulks-faostat.fao.org/production/datasets_E.json` and refuses to download

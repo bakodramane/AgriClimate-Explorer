@@ -1,7 +1,7 @@
-# Validation report — release `faostat-20261201-e61345f1`
+# Validation report — release `faostat-20261201-b64a1a09`
 
 Executed on 1 December 2026 in the cloud build environment. The full machine-readable report is
-`frontend/public/data/releases/faostat-20261201-e61345f1/validation_report.json` and the generated
+`frontend/public/data/releases/faostat-20261201-b64a1a09/validation_report.json` and the generated
 Markdown version sits beside it.
 
 ## Result
@@ -62,7 +62,7 @@ Country names in this excerpt are added for readability from the FAOSTAT area li
 
 | Suite | Command | Result |
 |---|---|---|
-| Pipeline unit/integration (synthetic fixtures) | `uv run --project pipeline pytest` | 42 passed |
+| Pipeline unit/integration (synthetic fixtures) | `uv run --project pipeline pytest` | 43 passed |
 | Pipeline lint | `uv run --project pipeline ruff check .` | passed |
 | Country pack (synthetic example) | `python -m pipeline validate-country --path examples/country-pack` | valid; `--publication` correctly refused (4 errors) |
 | Frontend lint / types | `npm run lint`, `npm run typecheck`, `npx tsc -p tsconfig.node.json` | passed |
@@ -70,6 +70,6 @@ Country names in this excerpt are added for readability from the FAOSTAT area li
 | Frontend E2E | `npx playwright test` against `vite preview` (Chromium 1243, SwiftShader WebGL) | 16 passed (15 desktop, 1 mobile) |
 | Accessibility | axe-core via Playwright (map canvas excluded) | 0 violations reported |
 | Dependency audit | `npm audit`, `pip-audit` | 0 known vulnerabilities |
-| Secret scan | `python3 scripts/secret_scan.py` | 0 findings in 159 tracked files |
+| Secret scan | `python3 scripts/secret_scan.py` | 0 findings in 181 tracked files |
 
 GitHub Actions workflows were written but have **not** been executed in GitHub during this session.

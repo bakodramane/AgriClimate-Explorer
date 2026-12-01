@@ -14,7 +14,7 @@ describe('CSV export safety', () => {
   });
   it('quotes separators and preserves accents with a BOM', () => {
     const csv = toCsv(['name', 'value'], [[{ text: "Côte d'Ivoire, Rep." }, { num: 1 }]]);
-    expect(csv.startsWith('﻿')).toBe(true);
+    expect(csv.startsWith('\uFEFF')).toBe(true);
     expect(csv).toContain(`"Côte d'Ivoire, Rep.",1`);
   });
 });

@@ -31,7 +31,7 @@ Full status and phase gates: [`docs/STATUS.md`](docs/STATUS.md).
 
 ## Data
 
-Release `faostat-20261201-e61345f1`, built on 1 December 2026 from six official FAOSTAT bulk domains
+Release `faostat-20261201-b64a1a09`, built on 1 December 2026 from six official FAOSTAT bulk domains
 (QCL, RL, ET, GT, SDGB, LC); 480,695 facts; validation passed with 120 of 120 sampled values reconciled
 against the raw files. See [`docs/VALIDATION_REPORT.md`](docs/VALIDATION_REPORT.md).
 

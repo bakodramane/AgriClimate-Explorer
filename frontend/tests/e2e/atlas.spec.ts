@@ -138,7 +138,7 @@ test('CSV export contains provenance and guards text cells', async ({ page }) =>
   await ready(page);
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByTestId('export-csv').click()]);
   const body = readFileSync((await download.path())!, 'utf8');
-  const lines = body.replace(/^﻿/, '').split('\r\n');
+  const lines = body.replace(/^\uFEFF/, '').split('\r\n');
   expect(lines[0]).toContain('geo_id_m49');
   expect(lines[0]).toContain('citation');
   expect(body).toContain('Burkina Faso');

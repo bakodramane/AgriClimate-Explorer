@@ -23,7 +23,7 @@ export function toCsv(header: string[], rows: Cell[][]): string {
   const head = header.map((h) => textCell(h)).join(',');
   const body = rows.map((r) => r.map((c) => ('num' in c ? numberCell(c.num) : textCell(c.text))).join(','));
   // UTF-8 BOM so spreadsheet software detects the encoding of accented country names.
-  return '﻿' + [head, ...body].join('\r\n') + '\r\n';
+  return '\uFEFF' + [head, ...body].join('\r\n') + '\r\n';
 }
 
 export function downloadText(filename: string, content: string, mime: string): void {

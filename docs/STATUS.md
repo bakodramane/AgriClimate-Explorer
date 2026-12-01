@@ -44,7 +44,7 @@ lower readiness.
 ## Commands executed (results in `VALIDATION_REPORT.md`)
 
 `fetch --mode bulk` (6 domains downloaded), `build`, `validate` (passed), `publish`, `validate-country`;
-pytest (42 passed), ruff; Vitest (20 passed), ESLint, tsc; Playwright (16 passed); axe; npm audit; pip-audit;
+pytest (43 passed), ruff; Vitest (20 passed), ESLint, tsc; Playwright (16 passed); axe; npm audit; pip-audit;
 secret scan; performance measurement script.
 
 ## Measured performance (production build, gzip, headless Chromium 1243, SwiftShader WebGL)
