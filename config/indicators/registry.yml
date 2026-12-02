@@ -526,3 +526,113 @@ indicators:
     caveats:
       en: "EO-derived class; differs conceptually and numerically from FAOSTAT cropland statistics."
       fr: "Classe dérivée d'OT ; diffère conceptuellement et numériquement des statistiques de terres cultivées."
+
+  # ------------------------------------------------------------------ precipitation pilot (P1, CHIRPS)
+  # Derived here from CHIRPS v3.0 final monthly rasters (config/sources/chirps.yml); pilot countries only.
+  - id: precip_annual_total
+    theme: climate
+    priority: P1
+    status: experimental
+    item_dimension: none
+    title: {en: "Annual precipitation (CHIRPS, Sahel pilot)", fr: "Précipitations annuelles (CHIRPS, pilote Sahel)"}
+    description:
+      en: "Calendar-year precipitation total: country area-weighted mean of CHIRPS v3.0 monthly totals, summed over 12 complete months. Pilot: 8 Sahelian CILSS countries."
+      fr: "Cumul annuel des précipitations : moyenne nationale pondérée par la surface des totaux mensuels CHIRPS v3.0, sommée sur 12 mois complets. Pilote : 8 pays sahéliens du CILSS."
+    unit: mm
+    climate: {source: chirps, pilot: sahel-cilss8, period: "January–December", method: "whole-land area-weighted mean"}
+    kind: intensive
+    change: percent
+    scale: {type: sequential, palette: precipitation}
+    precision: 0
+    valid_range: [0, 10000]
+    aggregation: "Depth (mm), not additive across countries; regional means need area weights."
+    caveats:
+      en: "Satellite–station blended estimate, not station observations. Whole-country mean, not cropland-weighted. A year is shown only if all 12 months have valid data for at least 80 % of the country's area."
+      fr: "Estimation combinant satellite et stations, pas des observations de stations. Moyenne sur tout le pays, non pondérée par les cultures."
+
+  - id: precip_annual_anomaly_pct
+    theme: climate
+    priority: P1
+    status: experimental
+    item_dimension: none
+    title: {en: "Annual precipitation anomaly (CHIRPS, Sahel pilot)", fr: "Anomalie de précipitations annuelles (CHIRPS, pilote Sahel)"}
+    description:
+      en: "Departure of the calendar-year total from its 1991–2020 mean, in per cent of that mean."
+      fr: "Écart du cumul annuel à sa moyenne 1991–2020, en pourcentage de cette moyenne."
+    unit: "%"
+    climate: {source: chirps, pilot: sahel-cilss8, period: "January–December", method: "relative anomaly"}
+    baseline: {id: chirps3-1991-2020, period: "1991–2020", provider: "AgriClimate Explorer from CHIRPS v3.0", derived_here: true, min_valid_years: 27}
+    kind: anomaly
+    change: percentage_point
+    scale: {type: diverging, palette: precipitation, centre: 0}
+    precision: 1
+    valid_range: [-100, 1000]
+    aggregation: "Not additive. Computed per country against that country's own baseline."
+    caveats:
+      en: "Baseline 1991–2020, computed here; requires at least 27 valid baseline years. Not comparable with anomalies on other baselines. Calendar year, not the crop season."
+      fr: "Référence 1991–2020 calculée ici ; au moins 27 années valides requises. Année civile, pas la saison culturale."
+
+  - id: precip_jjas_total
+    theme: climate
+    priority: P1
+    status: experimental
+    item_dimension: none
+    title: {en: "June–September precipitation (CHIRPS, Sahel pilot)", fr: "Précipitations juin–septembre (CHIRPS, pilote Sahel)"}
+    description:
+      en: "Total of June, July, August and September — the main Sahelian rainy season — from CHIRPS v3.0 country means."
+      fr: "Cumul de juin, juillet, août et septembre — principale saison des pluies au Sahel — à partir des moyennes nationales CHIRPS v3.0."
+    unit: mm
+    climate: {source: chirps, pilot: sahel-cilss8, period: "June–September", method: "whole-land area-weighted mean"}
+    kind: intensive
+    change: percent
+    scale: {type: sequential, palette: precipitation}
+    precision: 0
+    valid_range: [0, 10000]
+    aggregation: "Depth (mm), not additive across countries."
+    caveats:
+      en: "A fixed June–September window is used for all pilot countries; actual crop calendars vary by zone and year. No crop calendar has been validated yet."
+      fr: "Une fenêtre fixe juin–septembre est utilisée pour tous les pays pilotes ; les calendriers culturaux réels varient."
+
+  - id: precip_jjas_anomaly_pct
+    theme: climate
+    priority: P1
+    status: experimental
+    item_dimension: none
+    title: {en: "June–September precipitation anomaly (CHIRPS, Sahel pilot)", fr: "Anomalie de précipitations juin–septembre (CHIRPS, pilote Sahel)"}
+    description:
+      en: "Departure of the June–September total from its 1991–2020 mean, in per cent of that mean."
+      fr: "Écart du cumul juin–septembre à sa moyenne 1991–2020, en pourcentage de cette moyenne."
+    unit: "%"
+    climate: {source: chirps, pilot: sahel-cilss8, period: "June–September", method: "relative anomaly"}
+    baseline: {id: chirps3-1991-2020, period: "1991–2020", provider: "AgriClimate Explorer from CHIRPS v3.0", derived_here: true, min_valid_years: 27}
+    kind: anomaly
+    change: percentage_point
+    scale: {type: diverging, palette: precipitation, centre: 0}
+    precision: 1
+    valid_range: [-100, 1000]
+    aggregation: "Not additive. Computed per country against its own baseline."
+    caveats:
+      en: "Baseline 1991–2020 computed here (at least 27 valid years). Rainfall timing within the season, dry spells and evaporation demand are not captured."
+      fr: "Référence 1991–2020 calculée ici. La répartition des pluies, les séquences sèches et la demande évaporative ne sont pas prises en compte."
+
+  - id: precip_jjas_zscore
+    theme: climate
+    priority: P1
+    status: experimental
+    item_dimension: none
+    title: {en: "Standardised June–September rainfall anomaly (not SPI)", fr: "Anomalie standardisée des pluies juin–septembre (pas l'IPS)"}
+    description:
+      en: "(June–September total − 1991–2020 mean) ÷ 1991–2020 standard deviation. A simple standardised anomaly; it is not the Standardized Precipitation Index (no distribution fitting)."
+      fr: "(Cumul juin–septembre − moyenne 1991–2020) ÷ écart type 1991–2020. Simple anomalie standardisée ; ce n'est pas l'indice de précipitations normalisé (IPS)."
+    unit: z
+    climate: {source: chirps, pilot: sahel-cilss8, period: "June–September", method: "standardised anomaly"}
+    baseline: {id: chirps3-1991-2020, period: "1991–2020", provider: "AgriClimate Explorer from CHIRPS v3.0", derived_here: true, min_valid_years: 27}
+    kind: anomaly
+    change: absolute
+    scale: {type: diverging, palette: precipitation, centre: 0}
+    precision: 2
+    valid_range: [-10, 10]
+    aggregation: "Not additive."
+    caveats:
+      en: "Assumes nothing about the distribution; skewed rainfall makes z-scores asymmetric. A precipitation-only measure, not an agricultural drought index."
+      fr: "Mesure fondée sur les seules précipitations, pas un indice de sécheresse agricole."

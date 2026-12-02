@@ -1,0 +1,57 @@
+# CHIRPS precipitation — Sahel pilot (P1).
+# Verified on 2026-12-02 from https://data.chc.ucsb.edu/products/CHIRPS/v3.0/ (README-CHIRPSv3.0.txt):
+#   quasi-global 60N-60S, 0.05 degree, 1981 to near real time; v3.0 released 2025-01-01; final fields
+#   produced monthly (complete around the third week of the following month); preliminary fields kept
+#   separately under v3.0/prelim/. Monthly Africa GeoTIFFs: 1500 x 1600 cells, origin (-20 E, 40 N),
+#   EPSG:4326, float32, LZW, no declared NoData, ocean/no-data cells = -9999, values = monthly total (mm).
+source_id: chirps
+title: "CHIRPS v3.0 (Climate Hazards Center InfraRed Precipitation with Stations), monthly, Africa subset"
+publisher: "Climate Hazards Center, University of California, Santa Barbara"
+version: "3.0"
+product_url: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/
+index_url: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/africa/tifs/
+file_pattern: '^chirps-v3\.0\.(\d{4})\.(\d{2})\.tif$'
+allowed_download_hosts: [data.chc.ucsb.edu]
+max_file_bytes: 52428800
+grid:
+  width: 1500
+  height: 1600
+  west: -20.0
+  north: 40.0
+  resolution: 0.05
+  nodata_values: [-9999.0]
+  units: "mm per month"
+# Complete calendar years only (the most recent year is partial; latest months may be revised).
+years: [1981, 2025]
+licence:
+  id: unverified
+  status: >-
+    No licence statement in the README files on data.chc.ucsb.edu. The CHC data pages on www.chc.ucsb.edu
+    (not reachable from the build environment) must be checked before any public redistribution.
+  citation: >-
+    Climate Hazards Center (2025). CHIRPS v3.0: Climate Hazards Center InfraRed Precipitation with
+    Stations, version 3.0, monthly Africa subset. University of California, Santa Barbara.
+    https://data.chc.ucsb.edu/products/CHIRPS/v3.0/ Accessed {accessed}. Method reference: Funk, C. et al.
+    (2015) The climate hazards infrared precipitation with stations — a new environmental record for
+    monitoring extremes. Scientific Data 2, 150066.
+  redistribution: "Derived country aggregates only; raw rasters are never committed or served."
+
+# Pilot geography: the eight Sahelian mainland CILSS member states (CILSS = Permanent Interstate Committee
+# for Drought Control in the Sahel). Chosen for the Sahel rainfall–cereal-yield exploration in the brief.
+# Codes are UN M49 (FAOSTAT "Area Code (M49)"); boundaries join on ISO_N3 = M49.
+pilot:
+  id: sahel-cilss8
+  title: {en: "Sahel pilot (8 CILSS countries)", fr: "Pilote Sahel (8 pays du CILSS)"}
+  countries: ["854", "148", "270", "624", "466", "478", "562", "686"]
+analysis_boundaries:
+  name: "Natural Earth 1:50m Admin 0 – Countries v4.1.0 (GeoJSON)"
+  url: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v4.1.0/geojson/ne_50m_admin_0_countries.geojson
+  sha256: ea0854513dbfa00b7dd1bceb6227037b292a881d10b364bd1947c6283630f815
+  allowed_download_hosts: [raw.githubusercontent.com]
+method:
+  zonal: "area-weighted mean of valid cells; weight = fraction of cell inside the polygon x spherical cell area"
+  subsample: 10            # fractional overlap from 10 x 10 sub-cells per 0.05 degree cell
+  min_valid_area_share: 0.8
+  baseline: {id: chirps3-1991-2020, start: 1991, end: 2020, min_valid_years: 27}
+  season: {id: jjas, months: [6, 7, 8, 9]}
+include_in_release: true

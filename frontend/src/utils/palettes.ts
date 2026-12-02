@@ -7,8 +7,14 @@ export const SEQ_ORANGE = ['#ffdfcb', '#ffbd99', '#f39762', '#dc7533', '#be5a0a'
 const DIV_COOL = ['#0e3d7e', '#2370cd', '#84b9f3'];
 const DIV_WARM = ['#f4928a', '#cb4644', '#7c2524'];
 
-export function divergingRamp(dark: boolean): string[] {
-  return [...DIV_COOL, dark ? '#4a4a4a' : '#e2e2e2', ...DIV_WARM];
+// Rainfall anomalies: dry (negative) in browns, wet (positive) in blues, so colour follows meaning.
+const DRY = ['#743100', '#be5a0a', '#f39762'];
+const WET = ['#84b9f3', '#2370cd', '#0e3d7e'];
+
+export function divergingRamp(dark: boolean, palette?: string): string[] {
+  const mid = dark ? '#4a4a4a' : '#e2e2e2';
+  if (palette === 'precipitation') return [...DRY, mid, ...WET];
+  return [...DIV_COOL, mid, ...DIV_WARM];
 }
 
 /** Return `n` colours from a 7-step ramp, spread evenly (n ≤ 7). */
@@ -19,10 +25,10 @@ export function pick(ramp: string[], n: number): string[] {
   return Array.from({ length: n }, (_, i) => ramp[Math.round((i * (ramp.length - 1)) / (n - 1))]);
 }
 
-export function colorsForBreaks(breaks: number[], type: 'sequential' | 'diverging', variant: 'a' | 'b', dark: boolean): string[] {
+export function colorsForBreaks(breaks: number[], type: 'sequential' | 'diverging', variant: 'a' | 'b', dark: boolean, palette?: string): string[] {
   const classes = breaks.length + 1;
   if (type === 'diverging') {
-    const r = divergingRamp(dark);
+    const r = divergingRamp(dark, palette);
     if (classes === r.length) return r;
     return pick(r, classes);
   }

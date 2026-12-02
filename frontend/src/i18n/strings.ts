@@ -129,6 +129,8 @@ const en = {
   value_for: '{ind} in {y}',
   openProfile: 'Open country profile',
   dataAge: '{n} years old',
+  pilotNote: 'Pilot coverage: {p}. Other countries show no data.',
+  licenceUnverified: 'Licence to be confirmed before public redistribution.',
 } as const;
 
 export type StringKey = keyof typeof en;
@@ -261,6 +263,8 @@ const fr: Record<StringKey, string> = {
   value_for: '{ind} en {y}',
   openProfile: 'Ouvrir le profil du pays',
   dataAge: 'il y a {n} ans',
+  pilotNote: 'Couverture pilote : {p}. Les autres pays n’ont pas de données.',
+  licenceUnverified: 'Licence à confirmer avant toute rediffusion publique.',
 };
 
 export const STRINGS: Record<'en' | 'fr', Record<StringKey, string>> = { en, fr };

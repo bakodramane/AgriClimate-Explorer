@@ -84,13 +84,30 @@ def _check_codes(ind: dict[str, Any], crop_list: list[dict[str, Any]]) -> None:
             raise BuildError(f"unsafe code in configuration: {v!r}")
 
 
+def _load_climate(root: Path, profile: str) -> dict[str, Any] | None:
+    """Latest CHIRPS pilot output, if enabled in config and present. Fixture builds never include it."""
+    if profile != "global-mvp":
+        return None
+    from .adapters.chirps import chirps_config
+
+    cfg = chirps_config()
+    latest = root / "LATEST"
+    if not cfg.get("include_in_release") or not latest.exists():
+        return None
+    d = root / latest.read_text().strip()
+    if not (d / "facts.parquet").exists() or not (d / "report.json").exists():
+        raise BuildError(f"incomplete climate output in {d}")
+    return {"dir": d, "report": json.loads((d / "report.json").read_text()), "cfg": cfg}
+
+
 def _lineage(*parts: str) -> str:
     return hashlib.sha256("|".join(parts).encode()).hexdigest()[:16]
 
 
 def build(raw_dir: Path = RAW_DIR, *, profile: str = "global-mvp", domains: list[str] | None = None,
           crop_ids: list[str] | None = None, year_from: int | None = None, year_to: int | None = None,
-          out_root: Path = PROCESSED_DIR, interim_root: Path = INTERIM_DIR) -> Path:
+          out_root: Path = PROCESSED_DIR, interim_root: Path = INTERIM_DIR,
+          climate_root: Path | None = None) -> Path:
     cfg = faostat_config()
     flag_status: dict[str, str] = cfg["flag_status"]
     domains = domains or required_domains()
@@ -108,7 +125,10 @@ def build(raw_dir: Path = RAW_DIR, *, profile: str = "global-mvp", domains: list
     if profile == "global-mvp" and synthetic:
         raise BuildError("profile global-mvp refuses synthetic fixture sources")
 
+    climate = _load_climate(climate_root if climate_root is not None else PROCESSED_DIR / "climate", profile)
     src_key = "|".join(f"{d}:{sources[d]['sha256']}" for d in sorted(sources))
+    if climate:
+        src_key += f"|CHIRPS:{climate['report']['run_id']}"
     # Bounded (smoke) builds must never share an id with a full build.
     bounds = {"crops": sorted(crop_ids) if crop_ids else None, "year_from": year_from, "year_to": year_to,
               "domains": sorted(domains) if domains != required_domains() else None}
@@ -309,6 +329,44 @@ def build(raw_dir: Path = RAW_DIR, *, profile: str = "global-mvp", domains: list
                 f"SELECT count(*) FROM facts WHERE indicator_id = '{ind['id']}'"
             ).fetchone()[0]
         }
+
+    # --- external climate pilot facts (CHIRPS), joined to FAOSTAT geographies by M49 code
+    if climate:
+        rep = climate["report"]
+        cpath = (climate["dir"] / "facts.parquet").as_posix().replace("'", "''")
+        version = f"chirps-v{rep['source']['version']}@{rep['source']['combined_sha256'][:12]}"
+        method = rep["method"]
+        agg = (f"zonal area-weighted mean (fractional overlap {method['subsample']}x{method['subsample']}, "
+               f"valid share >= {method['min_valid_area_share']}); complete months only")
+        con.execute(
+            f"""
+            INSERT INTO facts
+            SELECT g.geo_id, '{geo_version}', g.faostat_area_code, c.indicator_id, 'total', c.year,
+                   CAST(c.year || CASE WHEN c.indicator_id LIKE 'precip_jjas%' THEN '-06-01' ELSE '-01-01' END AS DATE),
+                   CAST(c.year || CASE WHEN c.indicator_id LIKE 'precip_jjas%' THEN '-09-30' ELSE '-12-31' END AS DATE),
+                   CASE WHEN c.indicator_id LIKE 'precip_jjas%' THEN 'seasonal (Jun-Sep)' ELSE 'annual' END,
+                   'chirps', 'CHIRPS v3.0 monthly Africa -> ' || c.indicator_id, '{version}',
+                   c.value, c.unit, NULL, 'mm per month', '',
+                   'Derived by AgriClimate Explorer from CHIRPS v3.0 final monthly fields',
+                   CASE WHEN c.value IS NULL OR isnan(c.value) THEN 'missing' ELSE 'derived' END,
+                   c.baseline_id, '{agg}', NULL, NULL, NULL, NULL, '{rep['run_id']}', FALSE
+            FROM read_parquet('{cpath}') c
+            JOIN geo g ON g.geo_id = c.geo_id AND g.kind = 'country'
+            """
+        )
+        n_in = con.execute(f"SELECT count(*) FROM read_parquet('{cpath}')").fetchone()[0]
+        n_ok = con.execute("SELECT count(*) FROM facts WHERE source_id = 'chirps'").fetchone()[0]
+        if n_in != n_ok:
+            report["critical"].append({"check": "climate_geography_join", "input": n_in, "joined": n_ok})
+        report["climate"] = {"run_id": rep["run_id"], "rows": n_ok, "report": rep}
+        sources["CHIRPS"] = {"source_id": "chirps", "dataset_name": climate["cfg"]["title"],
+                             "url": rep["source"]["index_url"], "catalogue_date_update": None,
+                             "retrieved_at_utc": rep["source"]["retrieved_last_utc"],
+                             "sha256": rep["source"]["combined_sha256"], "bytes": None, "mode": "bulk",
+                             "files": rep["source"]["files"], "version": rep["source"]["version"]}
+    else:
+        report["warnings"].append({"check": "climate_pilot_absent",
+                                   "message": "No CHIRPS pilot output found; precipitation indicators omitted"})
 
     dups = con.execute(
         "SELECT geo_id, indicator_id, item_id, year, count(*) c FROM facts GROUP BY ALL HAVING c > 1 LIMIT 20"

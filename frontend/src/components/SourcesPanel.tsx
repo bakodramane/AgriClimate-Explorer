@@ -15,7 +15,8 @@ interface Module {
 const MODULES: Module[] = [
   { id: 'p0', title: { en: 'Global agricultural atlas (FAOSTAT crops, land, temperature, emissions)', fr: 'Atlas agricole mondial (FAOSTAT)' }, status: 'verified', note: { en: 'Real FAOSTAT bulk data, validated release.', fr: 'Données FAOSTAT réelles, publication validée.' } },
   { id: 'p1-water', title: { en: 'Water & irrigation (FAOSTAT Land Use, SDG 6.4.1/6.4.2)', fr: 'Eau et irrigation (FAOSTAT, ODD 6.4.1/6.4.2)' }, status: 'verified', note: { en: 'Published official series; not recomputed.', fr: 'Séries officielles publiées ; non recalculées.' } },
-  { id: 'p1-precip', title: { en: 'Precipitation anomalies and SPI (CHIRPS / ERA5-Land)', fr: 'Anomalies de précipitations et SPI' }, status: 'unavailable', note: { en: 'Blocked: data hosts not reachable from the build environment. See docs/DATA_SOURCES.md.', fr: 'Bloqué : serveurs de données inaccessibles. Voir docs/DATA_SOURCES.md.' } },
+  { id: 'p1-precip', title: { en: 'Precipitation totals and anomalies — Sahel pilot (CHIRPS v3.0)', fr: 'Cumuls et anomalies de précipitations — pilote Sahel (CHIRPS v3.0)' }, status: 'experimental', note: { en: '8 CILSS countries, 1981–2025, baseline 1991–2020; licence to be confirmed before public redistribution.', fr: '8 pays du CILSS, 1981–2025, référence 1991–2020 ; licence à confirmer avant rediffusion publique.' } },
+  { id: 'p1-spi', title: { en: 'SPI and global precipitation (ERA5-Land, CHIRPS beyond the pilot)', fr: 'IPS et précipitations mondiales' }, status: 'planned', note: { en: 'SPI needs a validated distribution fit; ERA5-Land needs CDS access.', fr: 'L’IPS exige un ajustement de distribution validé ; ERA5-Land exige un accès CDS.' } },
   { id: 'p2-lc', title: { en: 'Forest land and EO land cover (FAOSTAT RL/LC)', fr: 'Forêts et couverture terrestre OT (FAOSTAT)' }, status: 'experimental', note: { en: 'Forest from FRA via FAOSTAT is official; MODIS land cover is EO-derived and labelled experimental.', fr: 'Forêt FRA officielle ; couverture MODIS dérivée d’OT, expérimentale.' } },
   { id: 'p2-raster', title: { en: 'Raster layers (CROPGRIDS, WaPOR, tiles)', fr: 'Couches raster (CROPGRIDS, WaPOR)' }, status: 'planned', note: { en: 'Not implemented in this release.', fr: 'Non implémenté dans cette version.' } },
   { id: 'p3-country', title: { en: 'Country adaptation toolkit (ADM1/ADM2 packs)', fr: 'Boîte à outils pays (ADM1/ADM2)' }, status: 'experimental', note: { en: 'Pack schema and offline validator available; only a synthetic test pack exists, so no subnational map is published.', fr: 'Schéma et validateur disponibles ; seul un paquet de test synthétique existe.' } },
@@ -86,6 +87,14 @@ export function SourcesPanel({ views }: { views: SideView[] }) {
                 </dd>
               </>
             )}
+            {v.indicator.climate && (
+              <>
+                <dt>{t('source')}</dt>
+                <dd>
+                  CHIRPS · {v.indicator.climate.period} · {v.indicator.climate.method}
+                </dd>
+              </>
+            )}
             {v.indicator.baseline && (
               <>
                 <dt>{t('baseline')}</dt>
@@ -111,6 +120,7 @@ export function SourcesPanel({ views }: { views: SideView[] }) {
           {m.sources.map((s) => (
             <li key={s.domain}>
               <strong>{s.domain}</strong> — {s.title}. {t('sourceUpdated')}: {s.catalogue_date_update?.slice(0, 10) ?? '–'}. {t('retrieved')}: {s.retrieved_at_utc?.slice(0, 10) ?? '–'}. {s.licence}.{' '}
+              {s.licence === 'unverified' && <span className="warn small">{t('licenceUnverified')} </span>}
               <span className="muted">sha256 {s.sha256.slice(0, 12)}…</span>
             </li>
           ))}

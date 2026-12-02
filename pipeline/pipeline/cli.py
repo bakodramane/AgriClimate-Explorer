@@ -21,6 +21,18 @@ def _latest_release() -> Path:
 
 
 def cmd_fetch(args: argparse.Namespace) -> int:
+    if args.source == "chirps":
+        from .adapters import chirps
+
+        try:
+            res = chirps.fetch_chirps(year_from=args.year_from, year_to=args.year_to, dry_run=args.dry_run)
+            if not args.dry_run:
+                res["boundaries"] = str(chirps.fetch_boundaries())
+        except faostat.SourceAccessError as exc:
+            print(f"BLOCKED: {exc}", file=sys.stderr)
+            return 3
+        print(json.dumps(res, indent=2))
+        return 0
     if args.source != "faostat":
         print(f"source {args.source!r} has no adapter yet (see docs/DATA_SOURCES.md)", file=sys.stderr)
         return 2
@@ -102,6 +114,25 @@ def cmd_validate_country(args: argparse.Namespace) -> int:
     return 0 if res["valid"] else 1
 
 
+def cmd_climate(args: argparse.Namespace) -> int:
+    from .climate import ClimateError, run_chirps_pilot
+
+    try:
+        out = run_chirps_pilot(fetch_checks=not args.no_checks)
+    except ClimateError as exc:
+        print(f"FAILED: {exc}", file=sys.stderr)
+        return 1
+    rep = json.loads((out / "report.json").read_text())
+    qa = rep["qa"]
+    print(json.dumps({"run_id": rep["run_id"], "facts": rep["facts"], "facts_with_value": rep["facts_with_value"],
+                      "country_months_rejected_low_coverage": qa["country_months_rejected_low_coverage"],
+                      "min_valid_area_share": qa["min_valid_area_share"],
+                      "centroid_check_max_rel_diff": qa["centroid_check"]["max_rel_diff"],
+                      "annual_product_check_max_rel_diff": qa["annual_product_check"]["max_rel_diff"]}, indent=2))
+    print(f"outputs: {out}")
+    return 0
+
+
 def cmd_fixtures(args: argparse.Namespace) -> int:
     from .fixtures import write_fixture_sources
 
@@ -121,6 +152,8 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--input", help="directory containing official bulk ZIPs (local mode)")
     f.add_argument("--domains", help="comma-separated FAOSTAT domain codes (default: all required)")
     f.add_argument("--dry-run", action="store_true")
+    f.add_argument("--year-from", type=int, help="CHIRPS: first year (default from config)")
+    f.add_argument("--year-to", type=int, help="CHIRPS: last year (default from config)")
     f.set_defaults(func=cmd_fetch)
 
     b = sub.add_parser("build", help="standardise sources into canonical facts and stage a release")
@@ -147,6 +180,11 @@ def main(argv: list[str] | None = None) -> int:
     vc.add_argument("--path", required=True)
     vc.add_argument("--publication", action="store_true", help="apply publication gates (rejects synthetic)")
     vc.set_defaults(func=cmd_validate_country)
+
+    cl = sub.add_parser("climate", help="aggregate CHIRPS rasters for the configured pilot (needs --group geo)")
+    cl.add_argument("--source", choices=["chirps"], default="chirps")
+    cl.add_argument("--no-checks", action="store_true", help="skip downloading CHC annual files for cross-checks")
+    cl.set_defaults(func=cmd_climate)
 
     fx = sub.add_parser("fixtures", help="write deterministic SYNTHETIC FAOSTAT-shaped test sources")
     fx.add_argument("--out", required=True)

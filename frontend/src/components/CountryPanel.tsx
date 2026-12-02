@@ -32,6 +32,7 @@ const CARD_INDICATORS: [string, string | null][] = [
   ['irrigation_equipped_share_cropland', 'total'],
   ['water_stress', 'total'],
   ['forest_share', 'total'],
+  ['precip_jjas_anomaly_pct', 'total'],
 ];
 
 function SeriesChart({ ind, chunk, geoId, label, refs }: { ind: Indicator; chunk: Chunk; geoId: string; label: string; refs: { id: string; name: string }[] }) {
@@ -111,6 +112,8 @@ function MiniCards({ geoId, crop }: { geoId: string; crop: string }) {
           const ind = release.indicatorById.get(id)!;
           const c = chunks[`${id}/${item}`];
           const o = c ? latestAtOrBefore(c, geoId, c.last_year) : null;
+          // Pilot-only indicators: no card for countries outside the pilot.
+          if (ind.climate && c && !c.series[geoId]) return null;
           return (
             <li key={id}>
               <button

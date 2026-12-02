@@ -32,7 +32,9 @@ export interface Indicator {
   aggregation: string;
   source?: { domain: string; element_code: string; item_code?: string; months_code?: string; source_code?: string; raw_unit: string };
   derived?: { formula: string; numerator: string; denominator: string };
-  baseline?: { id: string; period: string; provider: string; derived_here: boolean };
+  baseline?: { id: string; period: string; provider: string; derived_here: boolean; min_valid_years?: number };
+  /** Present for indicators derived here from gridded climate data (e.g. the CHIRPS pilot). */
+  climate?: { source: string; pilot: string; period: string; method: string };
   gwp_basis?: string;
   scope?: string;
   items: Record<string, ItemMeta>;
@@ -88,6 +90,10 @@ export interface SourceRecord {
   licence: string;
   citation: string;
   synthetic: boolean;
+  source_id?: string;
+  version?: string;
+  licence_status?: string;
+  pilot?: { id: string; title: Localised; countries: string[] };
 }
 
 export interface Manifest {

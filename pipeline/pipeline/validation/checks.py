@@ -12,6 +12,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import random
 import zipfile
 from collections import Counter
@@ -178,6 +179,52 @@ def reconcile(release_dir: Path, report: Report, *, raw_dir: Path = RAW_DIR, sam
     return results
 
 
+CLIMATE_CENTROID_TOL = 0.05     # main vs centroid-in-polygon method, relative
+CLIMATE_ANNUAL_TOL = 0.02       # sum of monthly vs CHC annual product, relative
+
+
+def _climate_checks(climate: dict[str, Any] | None, report: Report) -> None:
+    if not climate:
+        return
+    rep = climate["report"]
+    qa = rep["qa"]
+    report.add("info", "climate_coverage",
+               f"CHIRPS pilot {rep['pilot']['id']}: {qa['country_months']} country-months, "
+               f"{qa['country_months_rejected_low_coverage']} rejected for valid share < "
+               f"{rep['method']['min_valid_area_share']}; minimum valid share {qa['min_valid_area_share']:.3f}",
+               run_id=rep["run_id"])
+    if qa["unexpected_negative_cells"]:
+        report.add("warning", "climate_negative_cells",
+                   f"{qa['unexpected_negative_cells']} negative non-NoData cells treated as invalid")
+    for geo, b in qa["baselines"].items():
+        for key, v in b.items():
+            if not v["usable"]:
+                report.add("warning", "climate_baseline_incomplete",
+                           f"{geo} {key}: {v['valid_years']} valid baseline years (< required); no anomalies")
+    c = qa["centroid_check"]
+    if c["max_rel_diff"] is not None:
+        sev = "info" if c["max_rel_diff"] <= CLIMATE_CENTROID_TOL else "warning"
+        report.add(sev, "climate_centroid_crosscheck",
+                   f"annual totals vs independent centroid-in-polygon unweighted means: max relative difference "
+                   f"{c['max_rel_diff']:.4f}, median {c['median_rel_diff']:.4f} (tolerance {CLIMATE_CENTROID_TOL})",
+                   rows=c["rows"])
+    a = qa["annual_product_check"]
+    if a["max_rel_diff"] is None:
+        report.add("warning", "climate_annual_crosscheck", "CHC annual product cross-check not run")
+    else:
+        sev = "info" if a["max_rel_diff"] <= CLIMATE_ANNUAL_TOL else "warning"
+        report.add(sev, "climate_annual_crosscheck",
+                   f"sum of monthly country means vs CHC annual product: max relative difference "
+                   f"{a['max_rel_diff']:.4f}, median {a['median_rel_diff']:.4f} (tolerance {CLIMATE_ANNUAL_TOL})",
+                   rows=a["rows"])
+    from ..adapters.chirps import chirps_config
+
+    lic = chirps_config()["licence"]
+    if lic["id"] == "unverified":
+        report.add("warning", "climate_licence_unverified",
+                   "CHIRPS licence not verified from reachable sources; confirm before any public deployment")
+
+
 def validate_release(release_dir: Path, *, production: bool = True, raw_dir: Path = RAW_DIR,
                      build_report: dict[str, Any] | None = None) -> dict[str, Any]:
     report = Report()
@@ -199,6 +246,9 @@ def validate_release(release_dir: Path, *, production: bool = True, raw_dir: Pat
     if build_report:
         for c in build_report.get("critical", []):
             report.add("critical", c.get("check", "build"), "build-time failure", detail=c)
+        for w in build_report.get("warnings", []):
+            report.add("warning", w.get("check", "build"), w.get("message", "build-time warning"))
+        _climate_checks(build_report.get("climate"), report)
         geo = build_report.get("geography", {})
         if geo.get("countries_without_boundary"):
             report.add("warning", "geography_unmatched",
@@ -252,6 +302,41 @@ def validate_release(release_dir: Path, *, production: bool = True, raw_dir: Pat
             report.add("info", "default_year_not_latest",
                        f"{ind['id']}/{chunk['item_id']}: default year {chunk['default_year']} (latest "
                        f"{chunk['last_year']} has under 80% of peak country coverage)")
+
+    # Climate pilot: every published value must equal the climate output (end-to-end serialisation check).
+    if build_report and build_report.get("climate"):
+        import pyarrow.parquet as pq
+
+        from ..config import PROCESSED_DIR
+
+        cpath = PROCESSED_DIR / "climate" / build_report["climate"]["run_id"] / "facts.parquet"
+        if not cpath.exists():
+            report.add("critical", "climate_output_missing", f"{cpath} not found for validation")
+        else:
+            mism, compared = [], 0
+            for r in pq.read_table(cpath).to_pylist():
+                ch = chunks.get((r["indicator_id"], "total"))
+                if not ch:
+                    mism.append({**r, "problem": "chunk missing"})
+                    continue
+                s = ch["series"].get(r["geo_id"])
+                i = r["year"] - ch["first_year"]
+                got = s["v"][i] if s and 0 <= i < len(s["v"]) else None
+                exp = r["value"]
+                compared += 1
+                if exp is None or (isinstance(exp, float) and math.isnan(exp)):
+                    ok = got is None
+                else:
+                    prec = indicators[r["indicator_id"]].get("precision", 2)
+                    ok = got is not None and abs(got - exp) <= 10 ** -(prec + 3) + 1e-9
+                if not ok:
+                    mism.append({**r, "published": got})
+            if mism:
+                report.add("critical", "climate_publication_mismatch",
+                           f"{len(mism)} of {compared} climate values differ from the pilot output", examples=mism[:5])
+            else:
+                report.add("info", "climate_publication_match",
+                           f"all {compared} CHIRPS pilot values match the climate output", records=compared)
 
     # Published vs recomputed yield (identity check)
     for (ind_id, item), pub in chunks.items():

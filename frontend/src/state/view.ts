@@ -142,7 +142,7 @@ export function useSideViews(): { a: SideView | null; b: SideView | null } {
       const all = vals(v);
       return {
         breaks,
-        colors: colorsForBreaks(breaks, type, v.side === 'b' && !shareWith ? 'b' : 'a', dark),
+        colors: colorsForBreaks(breaks, type, v.side === 'b' && !shareWith ? 'b' : 'a', dark, method === 'change' ? undefined : v.indicator.scale.palette),
         unit: v.unit,
         type,
         method,

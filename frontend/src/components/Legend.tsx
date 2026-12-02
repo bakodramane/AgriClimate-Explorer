@@ -1,3 +1,4 @@
+import { useData } from '../data/context';
 import { useT } from '../i18n';
 import type { SideView } from '../state/view';
 import { formatNumber } from '../utils/format';
@@ -9,6 +10,7 @@ interface Props {
 
 export function LegendBox({ view, title }: Props) {
   const { t, lang } = useT();
+  const { release } = useData();
   const lg = view.legend;
   if (!lg) return null;
   const prec = view.mode === 'change' ? 1 : view.indicator.precision;
@@ -20,12 +22,14 @@ export function LegendBox({ view, title }: Props) {
   });
   const unitLabel = lg.unit === 'pp' ? (lang === 'fr' ? 'points de pourcentage' : 'percentage points') : lg.unit;
   const baseline = view.indicator.baseline;
+  const pilot = view.indicator.climate ? release.manifest.sources.find((s) => s.pilot?.id === view.indicator.climate?.pilot)?.pilot : undefined;
   return (
     <details className="legend" open={typeof window === 'undefined' || window.innerWidth > 900} data-testid={`legend-${view.side}`}>
       <summary aria-label={`${title} — ${unitLabel}`}>
         <strong>{title}</strong> <span className="legend-unit">({unitLabel})</span>
       </summary>
       <div className="legend-head">
+        {pilot && <span className="legend-note">{t('pilotNote', { p: pilot.title[lang] })}</span>}
         {baseline && view.mode === 'value' && (
           <span className="legend-note">
             {t('baseline')}: {baseline.period} ({baseline.provider})

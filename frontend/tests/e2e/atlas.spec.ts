@@ -107,7 +107,28 @@ test('same indicator in both maps shares one scale; presets explain limits', asy
   await expect(page.getByTestId('scale-note')).toContainText('share one colour scale');
   await expect(page.getByTestId('preset-note')).toContainText('Cannot reveal');
   await expect(page.getByTestId('map-title-b')).toContainText('2000');
-  await expect(page.getByTestId('preset-yield-rainfall')).toBeDisabled();
+  await expect(page.getByTestId('preset-yield-rainfall')).toBeEnabled();
+});
+
+test('Sahel rainfall pilot: preset, pilot legend, published value and no correlation for 8 pairs', async ({ page }) => {
+  const rain = chunk('precip_jjas_anomaly_pct', 'total');
+  const millet = chunk('crop_yield', 'millet');
+  const year = Math.min(rain.default_year, millet.default_year);
+  const v: number = rain.series['854'].v[year - rain.first_year];
+  await ready(page);
+  await page.getByText('Guided comparisons').click();
+  await page.getByTestId('preset-yield-rainfall').click();
+  await expect(page.getByTestId('map-title-b')).toContainText('June–September precipitation anomaly');
+  await expect(page.getByTestId('map-title-b')).toContainText(String(year));
+  await expect(page.getByTestId('legend-b')).toContainText('Pilot coverage');
+  await expect(page.getByTestId('legend-b')).toContainText('1991–2020');
+  await expect(page.getByTestId('preset-note')).toContainText('Cannot reveal');
+  await page.keyboard.press('/');
+  await page.keyboard.type('burkina');
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('country-value-b')).toContainText(Math.abs(v).toFixed(1));
+  await page.getByRole('tab', { name: 'Relationship' }).click();
+  await expect(page.getByTestId('correlation')).toContainText('Fewer than 10 pairs');
 });
 
 test('relationship panel reports pairs and a descriptive correlation', async ({ page }) => {
@@ -171,7 +192,8 @@ test('sources panel shows provenance, module status and unavailable modules', as
   const panel = page.getByTestId('sources-panel');
   await expect(panel).toContainText(releaseId);
   await expect(panel).toContainText('not an FAO product');
-  await expect(panel).toContainText('Unavailable');
+  await expect(panel).toContainText('Planned');
+  await expect(panel).toContainText('Licence to be confirmed before public redistribution');
   await expect(panel).toContainText('Licence: CC-BY-4.0');
 });
 

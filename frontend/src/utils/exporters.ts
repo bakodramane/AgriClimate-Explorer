@@ -9,11 +9,12 @@ const HEADER = [
 ];
 
 function sourceInfo(release: Release, ind: Indicator) {
-  const domain = ind.source?.domain ?? (ind.derived ? release.indicatorById.get(ind.derived.numerator)?.source?.domain : undefined) ?? '';
+  const domain = ind.climate ? 'CHIRPS' : ind.source?.domain ?? (ind.derived ? release.indicatorById.get(ind.derived.numerator)?.source?.domain : undefined) ?? '';
   const src = release.manifest.sources.find((s) => s.domain === domain);
   const codes = ind.source
     ? Object.entries(ind.source).filter(([k]) => k.endsWith('_code')).map(([k, v]) => `${k}=${v}`).join(';')
-    : ind.derived ? `derived=${ind.derived.numerator}/${ind.derived.denominator}` : '';
+    : ind.derived ? `derived=${ind.derived.numerator}/${ind.derived.denominator}`
+      : ind.climate ? `chirps-v${src?.version ?? '?'};${ind.climate.period};${ind.climate.method};baseline=${ind.baseline?.id ?? 'none'}` : '';
   return { domain, src, codes };
 }
 

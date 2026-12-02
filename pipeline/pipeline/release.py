@@ -197,6 +197,20 @@ def make_release(build_dir: Path | None = None, out_root: Path = RELEASES_DIR) -
     for d, meta in sorted(build_report["sources"].items()):
         update = meta.get("catalogue_date_update") or ""
         accessed = (meta.get("retrieved_at_utc") or "")[:10]
+        if meta.get("source_id") == "chirps":
+            from .adapters.chirps import chirps_config
+
+            ccfg = chirps_config()
+            sources_out.append({
+                "source_id": "chirps", "domain": "CHIRPS", "title": ccfg["title"], "url": meta["url"],
+                "catalogue_date_update": None, "retrieved_at_utc": meta.get("retrieved_at_utc"),
+                "sha256": meta["sha256"], "sha256_scope": f"combined manifest of {meta.get('files')} monthly files",
+                "bytes": None, "mode": "bulk", "synthetic": False, "version": meta.get("version"),
+                "licence": ccfg["licence"]["id"], "licence_status": ccfg["licence"]["status"],
+                "pilot": ccfg["pilot"],
+                "citation": " ".join(ccfg["licence"]["citation"].split()).format(accessed=accessed),
+            })
+            continue
         sources_out.append({
             "source_id": "faostat",
             "domain": d,
@@ -234,6 +248,8 @@ def make_release(build_dir: Path | None = None, out_root: Path = RELEASES_DIR) -
             "Rows selected by verified FAOSTAT item/element/months/source codes (config/indicators/registry.yml).",
             "Raw units checked against the registry; values converted with the tested unit dictionary.",
             "FAO projections (flag F) excluded from observation series.",
+            "CHIRPS pilot: country area-weighted means of valid cells (fractional overlap), complete months only; "
+            "anomalies vs 1991-2020 only with >= 27 valid baseline years.",
             "Countries joined to boundaries by UN M49 code; aggregates and historical entities kept separately.",
             "Recomputed yield = production / area harvested for identical keys; zero denominator -> null.",
         ],
