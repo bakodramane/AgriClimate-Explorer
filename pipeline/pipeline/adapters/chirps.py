@@ -12,6 +12,7 @@ import html
 import json
 import logging
 import re
+import time
 from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
@@ -23,6 +24,7 @@ from .faostat import SourceAccessError
 
 log = logging.getLogger(__name__)
 TIFF_MAGIC = (b"II*\x00", b"MM\x00*")
+POLITE_DELAY_S = 1.0  # pause between file downloads to respect the provider's rate limits
 
 
 @lru_cache(maxsize=1)
@@ -69,19 +71,42 @@ def fetch_chirps(*, raw_dir: Path = RAW_DIR, year_from: int | None = None, year_
     dest_dir.mkdir(parents=True, exist_ok=True)
     meta_path = dest_dir / "source.json"
     previous = json.loads(meta_path.read_text())["files"] if meta_path.exists() else {}
-    records: dict[str, Any] = {}
-    downloaded = skipped = 0
+    records: dict[str, Any] = dict(previous)
+    downloaded = skipped = adopted = 0
+    summary = {"source_id": "chirps", "version": cfg["version"], "index_url": cfg["index_url"],
+               "years": [y0, y1], "files_listed": len(files), "dry_run": dry_run}
+
+    def save() -> None:
+        # Written after every file so an interrupted run (e.g. HTTP 429) resumes without re-downloading.
+        kept = {f["file"]: records[f["file"]] for f in files if f["file"] in records}
+        meta_path.write_text(json.dumps({**summary, "complete": len(kept) == len(files),
+                                         "combined_sha256": sha256_of_manifest(kept), "files": kept}, indent=1))
+
     for f in files:
         dest = dest_dir / f["file"]
         prev = previous.get(f["file"])
         if prev and dest.exists() and sha256_file(dest) == prev["sha256"]:
-            records[f["file"]] = prev
             skipped += 1
             continue
         if dry_run:
             continue
+        if dest.exists() and not prev:
+            # Complete file from an interrupted run: downloads land in *.part and are renamed only when
+            # finished, so a file under its final name is whole. Verify it is a readable TIFF and record it.
+            with dest.open("rb") as fh:
+                magic_ok = fh.read(4) in TIFF_MAGIC
+            if magic_ok:
+                records[f["file"]] = {"sha256": sha256_file(dest), "bytes": dest.stat().st_size, "year": f["year"],
+                                      "month": f["month"], "adopted_from_interrupted_run": True,
+                                      "retrieved_at_utc": datetime.fromtimestamp(dest.stat().st_mtime, UTC)
+                                      .strftime("%Y-%m-%dT%H:%M:%SZ")}
+                adopted += 1
+                save()
+                continue
+            dest.unlink()
         url = cfg["index_url"] + f["file"]
-        sha = download_file(url, dest, allowed_hosts=cfg["allowed_download_hosts"], max_bytes=cfg["max_file_bytes"])
+        sha = download_file(url, dest, allowed_hosts=cfg["allowed_download_hosts"], max_bytes=cfg["max_file_bytes"],
+                            retries=6)
         with dest.open("rb") as fh:
             if fh.read(4) not in TIFF_MAGIC:
                 dest.unlink()
@@ -89,15 +114,14 @@ def fetch_chirps(*, raw_dir: Path = RAW_DIR, year_from: int | None = None, year_
         records[f["file"]] = {"sha256": sha, "bytes": dest.stat().st_size, "year": f["year"], "month": f["month"],
                               "retrieved_at_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")}
         downloaded += 1
+        save()
         if downloaded % 60 == 0:
             log.info("CHIRPS: %d files downloaded", downloaded)
-    summary = {"source_id": "chirps", "version": cfg["version"], "index_url": cfg["index_url"],
-               "years": [y0, y1], "files_listed": len(files), "downloaded": downloaded, "skipped": skipped,
-               "dry_run": dry_run}
+        time.sleep(POLITE_DELAY_S)
+    summary.update({"downloaded": downloaded, "skipped": skipped, "adopted": adopted})
     if not dry_run:
-        combined = sha256_of_manifest(records)
-        meta_path.write_text(json.dumps({**summary, "combined_sha256": combined, "files": records}, indent=1))
-        summary["combined_sha256"] = combined
+        save()
+        summary["combined_sha256"] = json.loads(meta_path.read_text())["combined_sha256"]
     return summary
 
 

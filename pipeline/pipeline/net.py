@@ -65,6 +65,20 @@ def fetch_bytes(
     raise DownloadError("unreachable")  # pragma: no cover
 
 
+RATE_LIMIT_BASE_WAIT = 30.0
+MAX_WAIT = 300.0
+
+
+def _retry_wait(exc: Exception, attempt: int, backoff: float) -> float:
+    """Back-off that respects server rate limits: honour Retry-After, otherwise wait longer on 429/503."""
+    if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code in (429, 503):
+        ra = exc.response.headers.get("Retry-After", "")
+        if ra.strip().isdigit():
+            return min(float(ra), MAX_WAIT)
+        return min(RATE_LIMIT_BASE_WAIT * attempt, MAX_WAIT)
+    return backoff ** attempt
+
+
 def download_file(
     url: str,
     dest: Path,
@@ -105,7 +119,7 @@ def download_file(
                 tmp.unlink(missing_ok=True)
                 if attempt == retries:
                     raise DownloadError(f"GET {url} failed after {retries} attempts: {exc}") from exc
-                wait = backoff ** attempt
+                wait = _retry_wait(exc, attempt, backoff)
                 log.warning("download %s failed (%s); retry %d/%d in %.0fs", url, exc, attempt, retries, wait)
                 time.sleep(wait)
             except DownloadError:
