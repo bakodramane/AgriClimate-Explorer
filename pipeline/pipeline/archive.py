@@ -22,7 +22,7 @@ class UnsafeArchiveError(ValueError):
     pass
 
 
-def _validate_member(info: zipfile.ZipInfo) -> PurePosixPath:
+def _validate_member(info: zipfile.ZipInfo, allowed: set[str] = ALLOWED_SUFFIXES) -> PurePosixPath:
     name = info.filename
     if "\\" in name:
         raise UnsafeArchiveError(f"backslash in member name: {name!r}")
@@ -34,7 +34,7 @@ def _validate_member(info: zipfile.ZipInfo) -> PurePosixPath:
         raise UnsafeArchiveError(f"symlink member rejected: {name!r}")
     if info.is_dir():
         return p
-    if p.suffix.lower() not in ALLOWED_SUFFIXES:
+    if p.suffix.lower() not in allowed:
         raise UnsafeArchiveError(f"unexpected file type in archive: {name!r}")
     if info.file_size > MAX_MEMBER_BYTES:
         raise UnsafeArchiveError(f"member too large: {name!r} ({info.file_size} bytes)")
@@ -43,7 +43,7 @@ def _validate_member(info: zipfile.ZipInfo) -> PurePosixPath:
     return p
 
 
-def inspect_zip(path: Path) -> list[zipfile.ZipInfo]:
+def inspect_zip(path: Path, allowed: set[str] = ALLOWED_SUFFIXES) -> list[zipfile.ZipInfo]:
     try:
         with zipfile.ZipFile(path) as zf:
             infos = zf.infolist()
@@ -51,7 +51,7 @@ def inspect_zip(path: Path) -> list[zipfile.ZipInfo]:
                 raise UnsafeArchiveError(f"too many members ({len(infos)})")
             total = 0
             for info in infos:
-                _validate_member(info)
+                _validate_member(info, allowed)
                 total += info.file_size
             if total > MAX_TOTAL_BYTES:
                 raise UnsafeArchiveError(f"archive expands to {total} bytes")
@@ -67,9 +67,10 @@ def inspect_zip(path: Path) -> list[zipfile.ZipInfo]:
         raise UnsafeArchiveError(f"not a valid or readable ZIP archive: {path.name} ({exc})") from exc
 
 
-def safe_extract(path: Path, dest: Path, members: list[str] | None = None) -> list[Path]:
+def safe_extract(path: Path, dest: Path, members: list[str] | None = None,
+                 allowed: set[str] = ALLOWED_SUFFIXES) -> list[Path]:
     """Extract (selected) members of ``path`` into ``dest`` after validating every member."""
-    infos = inspect_zip(path)
+    infos = inspect_zip(path, allowed)
     dest = dest.resolve()
     dest.mkdir(parents=True, exist_ok=True)
     wanted = set(members) if members else None
