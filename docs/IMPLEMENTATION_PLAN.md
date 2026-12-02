@@ -41,6 +41,6 @@ in the browser, no tracking.
 ## Risks
 - Upstream schema or code changes → caught by unit/code checks (critical failures).
 - Web Mercator distorts areas at global scale → documented; globe projection offered.
-- Precipitation (CHIRPS/ERA5) hosts are not allow-listed → P1 precipitation is blocked; documented with
-  recovery steps.
+- Precipitation: `data.chc.ucsb.edu` was allow-listed on 2 December 2026; a CHIRPS v3.0 Sahel pilot is
+  implemented (experimental). ERA5-Land remains unavailable. The CHIRPS licence is unverified.
 - Small territories without 1:50m polygons remain table-only.

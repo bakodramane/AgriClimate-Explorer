@@ -1,6 +1,8 @@
 # Deployment
 
-**No deployment has been made.** The repository was private when inspected; publishing to GitHub Pages
+**No deployment has been made.** Before any public deployment, confirm the CHIRPS licence (see
+`DATA_SOURCES.md`) or remove the precipitation pilot from the release by setting
+`include_in_release: false` in `config/sources/chirps.yml` and rebuilding. The repository was private when inspected; publishing to GitHub Pages
 could make the site public. A public deployment needs the owner's explicit authorisation.
 
 ## Static build

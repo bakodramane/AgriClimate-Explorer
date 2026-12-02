@@ -19,7 +19,7 @@ Status of every source named in the brief, as verified from the build environmen
 | `power.larc.nasa.gov` | proxy 403 | not allow-listed | Optional validation source |
 | `fra-data.fao.org`, `data.apps.fao.org` | proxy 403 | not allow-listed | FRA and AQUASTAT portals; equivalent series obtained from FAOSTAT |
 
-## Sources in the current release (`faostat-20261201-b64a1a09`)
+## Sources in the current release (`faostat-20261202-a516b8b8`)
 
 All files were downloaded by `python -m pipeline fetch --source faostat --mode bulk`, which reads the
 official catalogue `https://bulks-faostat.fao.org/production/datasets_E.json` and refuses to download
@@ -33,6 +33,7 @@ if a file name differs from `config/sources/faostat.yml`.
 | GT | Agrifood systems emissions: Emissions totals | 2026-11-06 | 2026-12-01 23:02 | `b048ba37ed06d5f7` | 20,636,182 | farm-gate and agrifood-system CO2eq (AR5), 1990–2024 |
 | SDGB | SDG Indicators | 2026-09-29 | 2026-12-01 23:02 | `ef0358f2cc8cb786` | 4,721,843 | SDG 6.4.1 and 6.4.2, 2000–2023 |
 | LC | Land Cover | 2026-07-17 | 2026-12-01 23:02 | `c0e248125939841b` | 1,559,466 | MODIS tree-covered and herbaceous-crop area, 2001–2024 |
+| CHIRPS | CHIRPS v3.0 monthly, Africa (540 files, 1981–2025) | — | 2026-12-02 | combined `c077ec5c42504ddb` | ≈ 2.8 GB | Sahel pilot precipitation (see below) |
 
 Full hashes, citations and the code revision are in the release `manifest.json`.
 

@@ -28,7 +28,7 @@
 ## Results (1 December 2026)
 
 - `npm audit --audit-level=high`: 0 vulnerabilities. `pip-audit`: no known vulnerabilities.
-- Secret scan: 0 findings in 237 tracked files.
+- Secret scan: 0 findings across all tracked files.
 - Runtime licences: MIT (React, zustand, DuckDB, PyYAML, jsonschema), BSD-3-Clause (MapLibre, zrender,
   httpx), Apache-2.0 (ECharts, PyArrow), ISC (topojson-client, world-atlas), MPL-2.0 (certifi, pipeline only).
 

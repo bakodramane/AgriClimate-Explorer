@@ -13,6 +13,8 @@ country profiles and auditable exports.
 |---|---|
 | ![Millet yield and temperature change with Burkina Faso profile](docs/screenshots/02-compare-yield-temperature-profile.png) | ![Stacked comparison on a phone](docs/screenshots/06-mobile-compare.png) |
 
+![Sahel pilot: millet yield and June–September rainfall anomaly, 2024, Niger profile](docs/screenshots/08-sahel-millet-rainfall-pilot.png)
+
 Screenshots show the application running locally on the committed release.
 
 ## Feature status
@@ -32,9 +34,10 @@ Full status and phase gates: [`docs/STATUS.md`](docs/STATUS.md).
 
 ## Data
 
-Release `faostat-20261201-b64a1a09`, built on 1 December 2026 from six official FAOSTAT bulk domains
-(QCL, RL, ET, GT, SDGB, LC); 480,695 facts; validation passed with 120 of 120 sampled values reconciled
-against the raw files. See [`docs/VALIDATION_REPORT.md`](docs/VALIDATION_REPORT.md).
+Release `faostat-20261202-a516b8b8`, built on 2 December 2026 from six official FAOSTAT bulk domains
+(QCL, RL, ET, GT, SDGB, LC) and a CHIRPS v3.0 precipitation pilot for eight Sahel countries; 482,495 facts;
+validation passed with 120 of 120 sampled FAOSTAT values reconciled against the raw files and all 1,800 pilot
+values matching the climate output. See [`docs/VALIDATION_REPORT.md`](docs/VALIDATION_REPORT.md).
 
 Citation format (per FAO terms): *FAO. [year of last update]. FAOSTAT: [dataset]. Accessed on [date].
 https://www.fao.org/faostat/en/ Licence: CC-BY-4.0.* Exact citations are in each release manifest and in
@@ -79,7 +82,9 @@ uv run --project pipeline python -m pipeline publish --target local
 
 Without internet access to FAOSTAT, download the ZIPs listed in `config/sources/faostat.yml` elsewhere and
 use `fetch --mode local --input <dir>`. Bounded smoke build: `build --crops maize --year-from 2015`.
-Rollback: `publish --rollback`. No credentials are required; the FAOSTAT API mode is disabled until its
+Rollback: `publish --rollback`. Precipitation pilot (optional, about 2.7 GB of CHIRPS rasters, needs the
+`geo` dependency group): `uv sync --project pipeline --group geo`, then `fetch --source chirps` and
+`climate --source chirps` before `build`. No credentials are required; the FAOSTAT API mode is disabled until its
 authentication scheme is verified (`.env.example` lists the reserved variable names).
 
 ## Tests and checks

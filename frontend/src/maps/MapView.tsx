@@ -143,6 +143,9 @@ export function MapView({ view, label, selected, region, projection, linkCamera,
           'line-width': ['case', ['boolean', ['feature-state', 'selected'], false], 2.4, ['boolean', ['feature-state', 'hover'], false], 1.6, 0],
         },
       });
+      // Start the attribution collapsed behind its (i) button so it never sits under the legend;
+      // sources and licences are also shown in the Sources panel and in every export.
+      container.current?.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
       setReady(true);
     });
     const setHover = (id: string | null) => {
