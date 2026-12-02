@@ -1,0 +1,6 @@
+geo_id,geo_level,boundary_version,parent_geo_id,name,valid_from,valid_to
+XTL,ADM0,xtl-adm1-2020,,Testland,2020-01-01,
+XTL-N,ADM1,xtl-adm1-2020,XTL,North (synthetic),2020-01-01,
+XTL-E,ADM1,xtl-adm1-2020,XTL,East (synthetic),2020-01-01,
+XTL-S,ADM1,xtl-adm1-2020,XTL,South (synthetic),2020-01-01,
+XTL-W,ADM1,xtl-adm1-2020,XTL,West (synthetic),2020-01-01,

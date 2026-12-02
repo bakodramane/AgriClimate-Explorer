@@ -1,0 +1,638 @@
+# AgriClimate Explorer indicator registry.
+# Item/element/source codes and raw units were verified against the FAOSTAT bulk files downloaded
+# on 2026-12-01 (see docs/DATA_SOURCES.md). The pipeline validates that every configured code
+# exists in the source file and that the raw unit matches `raw_unit`; any mismatch is a critical
+# validation failure, so a silent upstream change cannot slip into a release.
+schema_version: 1
+registry_version: "2026.12.1"
+
+themes:
+  - {id: production, title: {en: "Production & productivity", fr: "Production et productivité"}}
+  - {id: climate, title: {en: "Climate & drought", fr: "Climat et sécheresse"}}
+  - {id: water, title: {en: "Water & irrigation", fr: "Eau et irrigation"}}
+  - {id: land, title: {en: "Land & forests", fr: "Terres et forêts"}}
+  - {id: emissions, title: {en: "Agrifood emissions", fr: "Émissions agroalimentaires"}}
+  - {id: country, title: {en: "Country data", fr: "Données pays"}}
+
+# UI crop names are kept distinct from FAOSTAT item names; `source_name` is the official name.
+crops:
+  - {id: maize, faostat_item_code: "56", cpc: "0112", source_name: "Maize (corn)", label: {en: Maize, fr: Maïs}}
+  - {id: rice, faostat_item_code: "27", cpc: "0113", source_name: "Rice", label: {en: "Rice (paddy)", fr: "Riz (paddy)"}}
+  - {id: wheat, faostat_item_code: "15", cpc: "0111", source_name: "Wheat", label: {en: Wheat, fr: Blé}}
+  - {id: sorghum, faostat_item_code: "83", cpc: "0114", source_name: "Sorghum", label: {en: Sorghum, fr: Sorgho}}
+  - {id: millet, faostat_item_code: "79", cpc: "0118", source_name: "Millet", label: {en: Millet, fr: Mil}}
+  - {id: cassava, faostat_item_code: "125", cpc: "01520.01", source_name: "Cassava, fresh", label: {en: "Cassava (fresh)", fr: "Manioc (frais)"}}
+  - {id: potatoes, faostat_item_code: "116", cpc: "01510", source_name: "Potatoes", label: {en: Potatoes, fr: "Pommes de terre"}}
+  - {id: soybeans, faostat_item_code: "236", cpc: "0141", source_name: "Soya beans", label: {en: Soybeans, fr: Soja}}
+
+# Field reference
+#   kind: extensive (additive level), intensive (ratio/rate), share (%), anomaly (signed, baseline-relative)
+#   change: percent | percentage_point | absolute  (rule used for change-over-interval views)
+#   scale: sequential | diverging ; palette names are defined in the frontend
+#   status: verified (codes + units checked against source) | experimental | planned
+indicators:
+  # ------------------------------------------------------------------ production (P0)
+  - id: crop_production
+    theme: production
+    priority: P0
+    status: verified
+    item_dimension: crop
+    title: {en: "Crop production", fr: "Production agricole"}
+    description:
+      en: "Production quantity of the selected primary crop, as published by FAOSTAT."
+      fr: "Quantité produite de la culture primaire sélectionnée, telle que publiée par FAOSTAT."
+    unit: t
+    source: {domain: QCL, element_code: "5510", raw_unit: t}
+    conversion: {factor: 1.0}
+    kind: extensive
+    change: percent
+    scale: {type: sequential, palette: production, log_allowed: true}
+    precision: 0
+    valid_range: [0, 2.0e9]
+    aggregation: "Sum of country values; partial totals must report coverage."
+    caveats:
+      en: "Production refers to the harvested crop quantity, not production value."
+      fr: "La production désigne la quantité récoltée, et non la valeur de la production."
+
+  - id: crop_area_harvested
+    theme: production
+    priority: P0
+    status: verified
+    item_dimension: crop
+    title: {en: "Area harvested", fr: "Superficie récoltée"}
+    description:
+      en: "Area from which the crop was harvested. Harvested area counts multiple harvests on the same land and differs from physical crop area."
+      fr: "Superficie sur laquelle la culture a été récoltée. Elle compte les récoltes multiples sur une même parcelle et diffère de la superficie physique."
+    unit: ha
+    source: {domain: QCL, element_code: "5312", raw_unit: ha}
+    conversion: {factor: 1.0}
+    kind: extensive
+    change: percent
+    scale: {type: sequential, palette: production, log_allowed: true}
+    precision: 0
+    valid_range: [0, 5.0e8]
+    aggregation: "Sum of country values; partial totals must report coverage."
+    caveats:
+      en: "Harvested area is not physical area: double cropping is counted twice."
+      fr: "La superficie récoltée n'est pas la superficie physique : une double culture est comptée deux fois."
+
+  - id: crop_yield
+    theme: production
+    priority: P0
+    status: verified
+    item_dimension: crop
+    title: {en: "Crop yield (published)", fr: "Rendement (publié)"}
+    description:
+      en: "Yield as published by FAOSTAT (element 5412, kg/ha), converted to tonnes per hectare."
+      fr: "Rendement publié par FAOSTAT (élément 5412, kg/ha), converti en tonnes par hectare."
+    unit: t/ha
+    source: {domain: QCL, element_code: "5412", raw_unit: kg/ha}
+    conversion: {factor: 0.001}
+    kind: intensive
+    change: percent
+    scale: {type: sequential, palette: production}
+    precision: 2
+    valid_range: [0, 200]
+    aggregation: "Never average yields. Regional yield = total production / total area harvested over the same countries."
+    caveats:
+      en: "Yields of different crops are not comparable (fresh cassava and potatoes weigh far more per hectare than grains)."
+      fr: "Les rendements de cultures différentes ne sont pas comparables (le manioc et la pomme de terre frais pèsent bien plus que les céréales)."
+
+  - id: crop_yield_recomputed
+    theme: production
+    priority: P0
+    status: verified
+    item_dimension: crop
+    title: {en: "Crop yield (recomputed)", fr: "Rendement (recalculé)"}
+    description:
+      en: "Production divided by area harvested for the same crop, country and year. Shown to check consistency with the published yield."
+      fr: "Production divisée par la superficie récoltée, pour la même culture, le même pays et la même année. Sert à vérifier la cohérence avec le rendement publié."
+    unit: t/ha
+    derived: {formula: ratio, numerator: crop_production, denominator: crop_area_harvested, factor: 1.0}
+    kind: intensive
+    change: percent
+    scale: {type: sequential, palette: production}
+    precision: 2
+    valid_range: [0, 200]
+    aggregation: "Ratio of sums over identical country sets."
+    caveats:
+      en: "Derived by AgriClimate Explorer; a zero or missing area gives no value (never zero or infinity)."
+      fr: "Calculé par AgriClimate Explorer ; une superficie nulle ou manquante ne donne aucune valeur."
+
+  # ------------------------------------------------------------------ land (P0)
+  - id: agricultural_land_area
+    theme: land
+    priority: P0
+    status: verified
+    item_dimension: none
+    title: {en: "Agricultural land", fr: "Terres agricoles"}
+    description:
+      en: "Cropland plus permanent meadows and pastures (FAOSTAT Land Use item 6610)."
+      fr: "Terres cultivées plus prairies et pâturages permanents (FAOSTAT Utilisation des terres, élément 6610)."
+    unit: ha
+    source: {domain: RL, item_code: "6610", element_code: "5110", raw_unit: "1000 ha"}
+    conversion: {factor: 1000.0}
+    kind: extensive
+    change: percent
+    scale: {type: sequential, palette: land, log_allowed: true}
+    precision: 0
+    valid_range: [0, 1.0e9]
+    aggregation: "Sum of country values."
+    caveats:
+      en: "Agricultural land is broader than cropland."
+      fr: "Les terres agricoles sont plus larges que les terres cultivées."
+
+  - id: agricultural_land_share
+    theme: land
+    priority: P0
+    status: verified
+    item_dimension: none
+    title: {en: "Agricultural land, share of land area", fr: "Terres agricoles, part de la superficie terrestre"}
+    description:
+      en: "Published FAOSTAT share of agricultural land in land area."
+      fr: "Part des terres agricoles dans la superficie terrestre, publiée par FAOSTAT."
+    unit: "%"
+    source: {domain: RL, item_code: "6610", element_code: "7209", raw_unit: "%"}
+    conversion: {factor: 1.0}
+    kind: share
+    change: percentage_point
+    scale: {type: sequential, palette: land}
+    precision: 1
+    valid_range: [0, 100.5]
+    aggregation: "Recompute from summed numerators and denominators; never average shares."
+    caveats:
+      en: "Denominator: land area (excludes inland waters)."
+      fr: "Dénominateur : superficie terrestre (hors eaux intérieures)."
+
+  - id: cropland_area
+    theme: land
+    priority: P0
+    status: verified
+    item_dimension: none
+    title: {en: "Cropland", fr: "Terres cultivées"}
+    description:
+      en: "Arable land plus permanent crops (FAOSTAT Land Use item 6620)."
+      fr: "Terres arables plus cultures permanentes (FAOSTAT Utilisation des terres, élément 6620)."
+    unit: ha
+    source: {domain: RL, item_code: "6620", element_code: "5110", raw_unit: "1000 ha"}
+    conversion: {factor: 1000.0}
+    kind: extensive
+    change: percent
+    scale: {type: sequential, palette: land, log_allowed: true}
+    precision: 0
+    valid_range: [0, 5.0e8]
+    aggregation: "Sum of country values."
+    caveats:
+      en: "Cropland change between two years is shown in hectares and per cent of the starting value."
+      fr: "La variation des terres cultivées est présentée en hectares et en pourcentage de la valeur initiale."
+
+  - id: cropland_share
+    theme: land
+    priority: P0
+    status: verified
+    item_dimension: none
+    title: {en: "Cropland, share of land area", fr: "Terres cultivées, part de la superficie terrestre"}
+    description:
+      en: "Published FAOSTAT share of cropland in land area."
+      fr: "Part des terres cultivées dans la superficie terrestre, publiée par FAOSTAT."
+    unit: "%"
+    source: {domain: RL, item_code: "6620", element_code: "7209", raw_unit: "%"}
+    conversion: {factor: 1.0}
+    kind: share
+    change: percentage_point
+    scale: {type: sequential, palette: land}
+    precision: 1
+    valid_range: [0, 100.5]
+    aggregation: "Recompute from summed numerators and denominators."
+    caveats:
+      en: "Changes are expressed in percentage points."
+      fr: "Les variations sont exprimées en points de pourcentage."
+
+  - id: pasture_area
+    theme: land
+    priority: P0
+    status: verified
+    item_dimension: none
+    title: {en: "Permanent meadows and pastures", fr: "Prairies et pâturages permanents"}
+    description:
+      en: "Land used permanently for herbaceous forage crops (FAOSTAT Land Use item 6655)."
+      fr: "Terres utilisées en permanence pour des cultures fourragères herbacées (élément 6655)."
+    unit: ha
+    source: {domain: RL, item_code: "6655", element_code: "5110", raw_unit: "1000 ha"}
+    conversion: {factor: 1000.0}
+    kind: extensive
+    change: percent
+    scale: {type: sequential, palette: land, log_allowed: true}
+    precision: 0
+    valid_range: [0, 1.0e9]
+    aggregation: "Sum of country values."
+    caveats:
+      en: "Definitions of pasture vary between national reporting systems."
+      fr: "Les définitions des pâturages varient selon les systèmes nationaux."
+
+  # ------------------------------------------------------------------ climate (P0)
+  - id: temperature_change
+    theme: climate
+    priority: P0
+    status: verified
+    item_dimension: none
+    title: {en: "Temperature change on land (annual)", fr: "Variation de la température terrestre (annuelle)"}
+    description:
+      en: "Meteorological-year (December–November) mean surface temperature anomaly relative to the 1951–1980 baseline, as published by FAOSTAT from NASA GISS GISTEMP."
+      fr: "Anomalie de la température moyenne de surface pour l'année météorologique (décembre–novembre), par rapport à la période de référence 1951–1980, publiée par FAOSTAT à partir de NASA GISS GISTEMP."
+    unit: "°C"
+    source: {domain: ET, months_code: "7020", element_code: "7271", raw_unit: "°C"}
+    conversion: {factor: 1.0}
+    baseline: {id: gistemp-1951-1980, period: "1951–1980", provider: "FAOSTAT / NASA GISS GISTEMP", derived_here: false}
+    kind: anomaly
+    change: absolute
+    scale: {type: diverging, palette: temperature, centre: 0}
+    precision: 2
+    valid_range: [-10, 10]
+    aggregation: "Not additive. Do not sum or average across countries without area weights."
+    caveats:
+      en: "Baseline 1951–1980 (provider). Do not compare directly with anomalies on another baseline. Meteorological year runs December–November, not the crop season."
+      fr: "Période de référence 1951–1980 (fournisseur). Ne pas comparer directement avec des anomalies sur une autre référence. L'année météorologique va de décembre à novembre, pas de la saison culturale."
+
+  # ------------------------------------------------------------------ emissions (P0)
+  - id: emissions_farm_gate
+    theme: emissions
+    priority: P0
+    status: verified
+    item_dimension: none
+    title: {en: "Farm-gate emissions", fr: "Émissions à la ferme (farm gate)"}
+    description:
+      en: "Greenhouse-gas emissions within the farm gate (crop and livestock production and on-farm energy use), CO2-equivalent using AR5 GWP-100, FAO Tier 1 estimates."
+      fr: "Émissions de gaz à effet de serre à l'intérieur de l'exploitation (production végétale et animale, énergie à la ferme), en équivalent CO2 (PRG-100 AR5), estimations FAO de niveau 1."
+    unit: "kt CO2eq"
+    source: {domain: GT, item_code: "6996", element_code: "723113", source_code: "3050", raw_unit: kt}
+    conversion: {factor: 1.0}
+    gwp_basis: AR5
+    scope: farm_gate
+    kind: extensive
+    change: percent
+    scale: {type: sequential, palette: emissions, log_allowed: true}
+    precision: 0
+    valid_range: [-1.0e7, 1.0e7]
+    aggregation: "Sum of country values within the same scope only."
+    caveats:
+      en: "Scope differs from agrifood-system totals; never add the two. FAO projections (flag F) are excluded. UNFCCC-reported series are not mixed in."
+      fr: "Le périmètre diffère des émissions des systèmes agroalimentaires ; ne jamais les additionner. Les projections FAO (indicateur F) sont exclues. Les séries CCNUCC ne sont pas mélangées."
+
+  - id: emissions_agrifood
+    theme: emissions
+    priority: P0
+    status: verified
+    item_dimension: none
+    title: {en: "Agrifood-system emissions", fr: "Émissions des systèmes agroalimentaires"}
+    description:
+      en: "Total agrifood-system emissions: farm gate, land-use change, and pre- and post-production, CO2-equivalent (AR5), FAO Tier 1."
+      fr: "Émissions totales des systèmes agroalimentaires : à la ferme, changement d'affectation des terres, avant et après production, en équivalent CO2 (AR5), FAO niveau 1."
+    unit: "kt CO2eq"
+    source: {domain: GT, item_code: "6518", element_code: "723113", source_code: "3050", raw_unit: kt}
+    conversion: {factor: 1.0}
+    gwp_basis: AR5
+    scope: agrifood_systems
+    kind: extensive
+    change: percent
+    scale: {type: sequential, palette: emissions, log_allowed: true}
+    precision: 0
+    valid_range: [-1.0e7, 1.0e7]
+    aggregation: "Sum of country values within the same scope only."
+    caveats:
+      en: "Includes land-use change, which can be negative or volatile. Do not divide by a single crop's output."
+      fr: "Inclut le changement d'affectation des terres, qui peut être négatif ou volatil. Ne pas diviser par la production d'une seule culture."
+
+  # ------------------------------------------------------------------ water (P1)
+  - id: irrigation_equipped_area
+    theme: water
+    priority: P1
+    status: verified
+    item_dimension: none
+    title: {en: "Land area equipped for irrigation", fr: "Superficie équipée pour l'irrigation"}
+    description:
+      en: "Area equipped to provide water to crops (FAOSTAT Land Use item 6690). Equipped area is not the area actually irrigated."
+      fr: "Superficie équipée pour fournir de l'eau aux cultures (élément 6690). La superficie équipée n'est pas la superficie effectivement irriguée."
+    unit: ha
+    source: {domain: RL, item_code: "6690", element_code: "5110", raw_unit: "1000 ha"}
+    conversion: {factor: 1000.0}
+    kind: extensive
+    change: percent
+    scale: {type: sequential, palette: water, log_allowed: true}
+    precision: 0
+    valid_range: [0, 2.0e8]
+    aggregation: "Sum of country values."
+    caveats:
+      en: "Originates largely from AQUASTAT; many countries report infrequently, values between reports may be estimated."
+      fr: "Provient largement d'AQUASTAT ; de nombreux pays déclarent rarement et les valeurs intermédiaires peuvent être estimées."
+
+  - id: irrigation_equipped_share_cropland
+    theme: water
+    priority: P1
+    status: verified
+    item_dimension: none
+    title: {en: "Equipped for irrigation, share of cropland", fr: "Équipée pour l'irrigation, part des terres cultivées"}
+    description:
+      en: "Published FAOSTAT share of land equipped for irrigation in cropland."
+      fr: "Part de la superficie équipée pour l'irrigation dans les terres cultivées, publiée par FAOSTAT."
+    unit: "%"
+    source: {domain: RL, item_code: "6690", element_code: "7252", raw_unit: "%"}
+    conversion: {factor: 1.0}
+    kind: share
+    change: percentage_point
+    scale: {type: sequential, palette: water}
+    precision: 1
+    # Values above 100 can occur where equipped area includes land outside cropland.
+    valid_range: [0, 1000]
+    aggregation: "Recompute from summed numerators and denominators."
+    caveats:
+      en: "Denominator is cropland. Values may exceed 100% where equipped land includes non-cropland."
+      fr: "Le dénominateur est la superficie cultivée. Les valeurs peuvent dépasser 100 %."
+
+  - id: irrigation_actual_share_agland
+    theme: water
+    priority: P1
+    status: verified
+    item_dimension: none
+    title: {en: "Area actually irrigated, share of agricultural land", fr: "Superficie effectivement irriguée, part des terres agricoles"}
+    description:
+      en: "Published FAOSTAT share of agricultural area actually irrigated in agricultural land."
+      fr: "Part de la superficie agricole effectivement irriguée dans les terres agricoles, publiée par FAOSTAT."
+    unit: "%"
+    source: {domain: RL, item_code: "6611", element_code: "7208", raw_unit: "%"}
+    conversion: {factor: 1.0}
+    kind: share
+    change: percentage_point
+    scale: {type: sequential, palette: water}
+    precision: 1
+    valid_range: [0, 100.5]
+    aggregation: "Recompute from summed numerators and denominators."
+    caveats:
+      en: "Sparse coverage (from 1990). Denominator is agricultural land, not cropland."
+      fr: "Couverture limitée (depuis 1990). Le dénominateur est la superficie agricole, et non la superficie cultivée."
+
+  - id: water_stress
+    theme: water
+    priority: P1
+    status: verified
+    item_dimension: none
+    title: {en: "Level of water stress (SDG 6.4.2)", fr: "Niveau de stress hydrique (ODD 6.4.2)"}
+    description:
+      en: "Freshwater withdrawal as a proportion of available freshwater resources, all sectors, as published for SDG indicator 6.4.2."
+      fr: "Prélèvements d'eau douce en proportion des ressources disponibles, tous secteurs, publiés pour l'indicateur ODD 6.4.2."
+    unit: "%"
+    source: {domain: SDGB, item_code: "24027-_T", element_code: "6121", raw_unit: "%"}
+    conversion: {factor: 1.0}
+    kind: share
+    change: percentage_point
+    scale: {type: sequential, palette: water_stress, log_allowed: true}
+    precision: 1
+    # Not capped: published values can exceed 100% (withdrawals above renewable resources).
+    valid_range: [0, 100000]
+    aggregation: "Official SDG series only; not recomputed."
+    caveats:
+      en: "Values above 100% are valid (e.g. fossil groundwater or desalination). Published official series; not a simple ratio computed here."
+      fr: "Les valeurs supérieures à 100 % sont valides. Série officielle publiée ; aucun ratio n'est recalculé ici."
+
+  - id: water_use_efficiency
+    theme: water
+    priority: P1
+    status: verified
+    item_dimension: none
+    title: {en: "Water-use efficiency (SDG 6.4.1)", fr: "Efficacité de l'utilisation de l'eau (ODD 6.4.1)"}
+    description:
+      en: "Value added per volume of water withdrawn, all sectors, USD per m³ as published for SDG 6.4.1 (constant-price basis as defined in the SDG metadata)."
+      fr: "Valeur ajoutée par volume d'eau prélevé, tous secteurs, USD par m³, publiée pour l'ODD 6.4.1 (prix constants selon les métadonnées ODD)."
+    unit: "USD/m³"
+    source: {domain: SDGB, item_code: "24028-_T", element_code: "6178", raw_unit: "USD/m3"}
+    conversion: {factor: 1.0}
+    kind: intensive
+    change: percent
+    scale: {type: sequential, palette: water, log_allowed: true}
+    precision: 2
+    valid_range: [0, 100000]
+    aggregation: "Official SDG series only."
+    caveats:
+      en: "An economic efficiency measure; not crop water productivity (kg/m³)."
+      fr: "Mesure d'efficacité économique ; ce n'est pas la productivité de l'eau des cultures (kg/m³)."
+
+  - id: water_use_efficiency_agriculture
+    theme: water
+    priority: P1
+    status: verified
+    item_dimension: none
+    title: {en: "Water-use efficiency, agriculture (SDG 6.4.1)", fr: "Efficacité de l'utilisation de l'eau, agriculture (ODD 6.4.1)"}
+    description:
+      en: "Agricultural gross value added per volume of agricultural water withdrawn (ISIC A01, A0210, A0322), USD per m³."
+      fr: "Valeur ajoutée brute agricole par volume d'eau prélevé par l'agriculture (CITI A01, A0210, A0322), USD par m³."
+    unit: "USD/m³"
+    source: {domain: SDGB, item_code: "24028-A", element_code: "6178", raw_unit: "USD/m3"}
+    conversion: {factor: 1.0}
+    kind: intensive
+    change: percent
+    scale: {type: sequential, palette: water, log_allowed: true}
+    precision: 2
+    valid_range: [0, 100000]
+    aggregation: "Official SDG series only."
+    caveats:
+      en: "Economic measure; depends on price basis and on irrigation share of agricultural output."
+      fr: "Mesure économique ; dépend de la base de prix et de la part irriguée de la production agricole."
+
+  # ------------------------------------------------------------------ land & forests (P2)
+  - id: forest_area
+    theme: land
+    priority: P2
+    status: verified
+    item_dimension: none
+    title: {en: "Forest land", fr: "Terres forestières"}
+    description:
+      en: "Forest land area (FAOSTAT Land Use item 6646, sourced from the Global Forest Resources Assessment)."
+      fr: "Superficie forestière (FAOSTAT Utilisation des terres, élément 6646, issue de l'Évaluation des ressources forestières mondiales)."
+    unit: ha
+    source: {domain: RL, item_code: "6646", element_code: "5110", raw_unit: "1000 ha"}
+    conversion: {factor: 1000.0}
+    kind: extensive
+    change: percent
+    scale: {type: sequential, palette: forest, log_allowed: true}
+    precision: 0
+    valid_range: [0, 1.0e9]
+    aggregation: "Sum of country values."
+    caveats:
+      en: "FRA reporting is periodic; annual values between assessment years may be interpolated by the source. Forest is a land-use definition, not tree cover."
+      fr: "Les rapports FRA sont périodiques ; les valeurs annuelles intermédiaires peuvent être interpolées par la source. La forêt est une définition d'usage, pas un couvert arboré."
+
+  - id: forest_share
+    theme: land
+    priority: P2
+    status: verified
+    item_dimension: none
+    title: {en: "Forest land, share of land area", fr: "Terres forestières, part de la superficie terrestre"}
+    description:
+      en: "Published FAOSTAT share of forest land in land area."
+      fr: "Part des terres forestières dans la superficie terrestre, publiée par FAOSTAT."
+    unit: "%"
+    source: {domain: RL, item_code: "6646", element_code: "7209", raw_unit: "%"}
+    conversion: {factor: 1.0}
+    kind: share
+    change: percentage_point
+    scale: {type: sequential, palette: forest}
+    precision: 1
+    valid_range: [0, 100.5]
+    aggregation: "Recompute from summed numerators and denominators."
+    caveats:
+      en: "Changes are in percentage points."
+      fr: "Variations en points de pourcentage."
+
+  - id: landcover_tree_modis
+    theme: land
+    priority: P2
+    status: experimental
+    item_dimension: none
+    title: {en: "Tree-covered areas (EO, MODIS)", fr: "Zones arborées (OT, MODIS)"}
+    description:
+      en: "Area classified as tree-covered from MODIS land-cover maps, aggregated nationally by FAOSTAT (Land Cover domain, SEEA classes)."
+      fr: "Superficie classée comme arborée d'après les cartes MODIS, agrégée au niveau national par FAOSTAT (domaine Couverture terrestre, classes SCEE)."
+    unit: ha
+    source: {domain: LC, item_code: "6974", element_code: "5007", raw_unit: "1000 ha"}
+    conversion: {factor: 1000.0}
+    kind: extensive
+    change: percent
+    scale: {type: sequential, palette: forest, log_allowed: true}
+    precision: 0
+    valid_range: [0, 1.0e9]
+    aggregation: "Sum of country values; do not mix land-cover products."
+    caveats:
+      en: "Earth-observation classification, not an official land-use statistic. Tree cover is not forest, and loss of tree cover is not deforestation."
+      fr: "Classification d'observation de la Terre, pas une statistique officielle. Couvert arboré n'est pas forêt."
+
+  - id: landcover_cropland_modis
+    theme: land
+    priority: P2
+    status: experimental
+    item_dimension: none
+    title: {en: "Herbaceous crops (EO, MODIS)", fr: "Cultures herbacées (OT, MODIS)"}
+    description:
+      en: "Area classified as herbaceous crops from MODIS land-cover maps, aggregated nationally by FAOSTAT."
+      fr: "Superficie classée en cultures herbacées d'après MODIS, agrégée au niveau national par FAOSTAT."
+    unit: ha
+    source: {domain: LC, item_code: "6971", element_code: "5007", raw_unit: "1000 ha"}
+    conversion: {factor: 1000.0}
+    kind: extensive
+    change: percent
+    scale: {type: sequential, palette: land, log_allowed: true}
+    precision: 0
+    valid_range: [0, 1.0e9]
+    aggregation: "Sum of country values; do not mix land-cover products."
+    caveats:
+      en: "EO-derived class; differs conceptually and numerically from FAOSTAT cropland statistics."
+      fr: "Classe dérivée d'OT ; diffère conceptuellement et numériquement des statistiques de terres cultivées."
+
+  # ------------------------------------------------------------------ precipitation pilot (P1, CHIRPS)
+  # Derived here from CHIRPS v3.0 final monthly rasters (config/sources/chirps.yml); pilot countries only.
+  - id: precip_annual_total
+    theme: climate
+    priority: P1
+    status: experimental
+    item_dimension: none
+    title: {en: "Annual precipitation (CHIRPS, Sahel pilot)", fr: "Précipitations annuelles (CHIRPS, pilote Sahel)"}
+    description:
+      en: "Calendar-year precipitation total: country area-weighted mean of CHIRPS v3.0 monthly totals, summed over 12 complete months. Pilot: 8 Sahelian CILSS countries."
+      fr: "Cumul annuel des précipitations : moyenne nationale pondérée par la surface des totaux mensuels CHIRPS v3.0, sommée sur 12 mois complets. Pilote : 8 pays sahéliens du CILSS."
+    unit: mm
+    climate: {source: chirps, pilot: sahel-cilss8, period: "January–December", method: "whole-land area-weighted mean"}
+    kind: intensive
+    change: percent
+    scale: {type: sequential, palette: precipitation}
+    precision: 0
+    valid_range: [0, 10000]
+    aggregation: "Depth (mm), not additive across countries; regional means need area weights."
+    caveats:
+      en: "Satellite–station blended estimate, not station observations. Whole-country mean, not cropland-weighted. A year is shown only if all 12 months have valid data for at least 80 % of the country's area."
+      fr: "Estimation combinant satellite et stations, pas des observations de stations. Moyenne sur tout le pays, non pondérée par les cultures."
+
+  - id: precip_annual_anomaly_pct
+    theme: climate
+    priority: P1
+    status: experimental
+    item_dimension: none
+    title: {en: "Annual precipitation anomaly (CHIRPS, Sahel pilot)", fr: "Anomalie de précipitations annuelles (CHIRPS, pilote Sahel)"}
+    description:
+      en: "Departure of the calendar-year total from its 1991–2020 mean, in per cent of that mean."
+      fr: "Écart du cumul annuel à sa moyenne 1991–2020, en pourcentage de cette moyenne."
+    unit: "%"
+    climate: {source: chirps, pilot: sahel-cilss8, period: "January–December", method: "relative anomaly"}
+    baseline: {id: chirps3-1991-2020, period: "1991–2020", provider: "AgriClimate Explorer from CHIRPS v3.0", derived_here: true, min_valid_years: 27}
+    kind: anomaly
+    change: percentage_point
+    scale: {type: diverging, palette: precipitation, centre: 0}
+    precision: 1
+    valid_range: [-100, 1000]
+    aggregation: "Not additive. Computed per country against that country's own baseline."
+    caveats:
+      en: "Baseline 1991–2020, computed here; requires at least 27 valid baseline years. Not comparable with anomalies on other baselines. Calendar year, not the crop season."
+      fr: "Référence 1991–2020 calculée ici ; au moins 27 années valides requises. Année civile, pas la saison culturale."
+
+  - id: precip_jjas_total
+    theme: climate
+    priority: P1
+    status: experimental
+    item_dimension: none
+    title: {en: "June–September precipitation (CHIRPS, Sahel pilot)", fr: "Précipitations juin–septembre (CHIRPS, pilote Sahel)"}
+    description:
+      en: "Total of June, July, August and September — the main Sahelian rainy season — from CHIRPS v3.0 country means."
+      fr: "Cumul de juin, juillet, août et septembre — principale saison des pluies au Sahel — à partir des moyennes nationales CHIRPS v3.0."
+    unit: mm
+    climate: {source: chirps, pilot: sahel-cilss8, period: "June–September", method: "whole-land area-weighted mean"}
+    kind: intensive
+    change: percent
+    scale: {type: sequential, palette: precipitation}
+    precision: 0
+    valid_range: [0, 10000]
+    aggregation: "Depth (mm), not additive across countries."
+    caveats:
+      en: "A fixed June–September window is used for all pilot countries; actual crop calendars vary by zone and year. No crop calendar has been validated yet."
+      fr: "Une fenêtre fixe juin–septembre est utilisée pour tous les pays pilotes ; les calendriers culturaux réels varient."
+
+  - id: precip_jjas_anomaly_pct
+    theme: climate
+    priority: P1
+    status: experimental
+    item_dimension: none
+    title: {en: "June–September precipitation anomaly (CHIRPS, Sahel pilot)", fr: "Anomalie de précipitations juin–septembre (CHIRPS, pilote Sahel)"}
+    description:
+      en: "Departure of the June–September total from its 1991–2020 mean, in per cent of that mean."
+      fr: "Écart du cumul juin–septembre à sa moyenne 1991–2020, en pourcentage de cette moyenne."
+    unit: "%"
+    climate: {source: chirps, pilot: sahel-cilss8, period: "June–September", method: "relative anomaly"}
+    baseline: {id: chirps3-1991-2020, period: "1991–2020", provider: "AgriClimate Explorer from CHIRPS v3.0", derived_here: true, min_valid_years: 27}
+    kind: anomaly
+    change: percentage_point
+    scale: {type: diverging, palette: precipitation, centre: 0}
+    precision: 1
+    valid_range: [-100, 1000]
+    aggregation: "Not additive. Computed per country against its own baseline."
+    caveats:
+      en: "Baseline 1991–2020 computed here (at least 27 valid years). Rainfall timing within the season, dry spells and evaporation demand are not captured."
+      fr: "Référence 1991–2020 calculée ici. La répartition des pluies, les séquences sèches et la demande évaporative ne sont pas prises en compte."
+
+  - id: precip_jjas_zscore
+    theme: climate
+    priority: P1
+    status: experimental
+    item_dimension: none
+    title: {en: "Standardised June–September rainfall anomaly (not SPI)", fr: "Anomalie standardisée des pluies juin–septembre (pas l'IPS)"}
+    description:
+      en: "(June–September total − 1991–2020 mean) ÷ 1991–2020 standard deviation. A simple standardised anomaly; it is not the Standardized Precipitation Index (no distribution fitting)."
+      fr: "(Cumul juin–septembre − moyenne 1991–2020) ÷ écart type 1991–2020. Simple anomalie standardisée ; ce n'est pas l'indice de précipitations normalisé (IPS)."
+    unit: z
+    climate: {source: chirps, pilot: sahel-cilss8, period: "June–September", method: "standardised anomaly"}
+    baseline: {id: chirps3-1991-2020, period: "1991–2020", provider: "AgriClimate Explorer from CHIRPS v3.0", derived_here: true, min_valid_years: 27}
+    kind: anomaly
+    change: absolute
+    scale: {type: diverging, palette: precipitation, centre: 0}
+    precision: 2
+    valid_range: [-10, 10]
+    aggregation: "Not additive."
+    caveats:
+      en: "Assumes nothing about the distribution; skewed rainfall makes z-scores asymmetric. A precipitation-only measure, not an agricultural drought index."
+      fr: "Mesure fondée sur les seules précipitations, pas un indice de sécheresse agricole."

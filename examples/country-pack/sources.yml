@@ -1,0 +1,11 @@
+sources:
+  - id: xtl-census-2020
+    title: "Testland agricultural census 2020 (SYNTHETIC)"
+    publisher: "Testland NSO (fictional)"
+    licence: CC0-1.0
+    url: null
+  - id: xtl-survey-2022
+    title: "Testland annual crop survey 2022 (SYNTHETIC)"
+    publisher: "Testland NSO (fictional)"
+    licence: CC0-1.0
+    url: null

@@ -1,0 +1,63 @@
+# Manual (optionally scheduled) FAOSTAT refresh into a STAGING artefact for human review.
+# It never commits, never publishes and never replaces released data. To promote a reviewed
+# release, a maintainer runs `python -m pipeline publish` locally and opens a pull request.
+name: Data refresh (staging)
+
+on:
+  workflow_dispatch:
+    inputs:
+      domains:
+        description: "Comma-separated FAOSTAT domains (empty = all configured)"
+        required: false
+        default: ""
+      include_chirps:
+        description: "Also refresh the CHIRPS Sahel precipitation pilot (about 2.7 GB download)"
+        type: boolean
+        required: false
+        default: false
+  # Optional monthly source check — uncomment after the maintainer approves recurring runs.
+  # schedule:
+  #   - cron: "17 3 2 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - run: uv sync --locked --group geo
+      - name: Fetch official bulk files (no credentials needed)
+        env:
+          DOMAINS: ${{ inputs.domains }}
+        run: |
+          if [ -n "$DOMAINS" ]; then uv run python -m pipeline fetch --source faostat --mode bulk --domains "$DOMAINS";
+          else uv run python -m pipeline fetch --source faostat --mode bulk; fi
+      - name: CHIRPS precipitation pilot (optional)
+        if: ${{ inputs.include_chirps }}
+        run: |
+          uv run python -m pipeline fetch --source chirps
+          uv run --group geo python -m pipeline climate --source chirps
+      - run: uv run python -m pipeline build --profile global-mvp
+      - run: uv run python -m pipeline validate --release staging
+      - name: Compare with the committed release
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          cur = json.loads(pathlib.Path("../frontend/public/data/current.json").read_text())["release_id"]
+          new = sorted(pathlib.Path("../data/releases").iterdir())[-1].name
+          print(f"committed release: {cur}\nstaged release:    {new}")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: staged-release
+          path: data/releases/
+          retention-days: 14
