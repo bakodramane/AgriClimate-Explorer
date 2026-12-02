@@ -1,8 +1,14 @@
 # Known limitations
 
 ## Data
-- Only FAOSTAT is used. Precipitation (CHIRPS, ERA5-Land), SPI, raster layers (CROPGRIDS, WaPOR) and
-  AQUASTAT-only variables are not available because their hosts were not reachable.
+- Statistics come from FAOSTAT, plus a CHIRPS precipitation pilot for eight Sahel countries. SPI, ERA5-Land,
+  raster layers (CROPGRIDS, WaPOR) and AQUASTAT-only variables are not available.
+- The CHIRPS pilot uses whole-country means (not cropland-weighted), a fixed June–September season (not a
+  validated crop calendar) and Natural Earth 1:50 m polygons whose areas differ from FAOSTAT country areas by
+  more than 5 % for Gambia, Guinea-Bissau and Niger (see the validation report). Its licence could not be
+  verified from reachable sources.
+- Precipitation anomalies use a 1991–2020 baseline computed here; temperature anomalies use FAOSTAT's
+  1951–1980 baseline. The two are never compared as if they shared a baseline.
 - Temperature anomalies use the provider's 1951–1980 baseline and the meteorological year; they are not
   growing-season indicators.
 - Reconciliation reads the same official bulk files as the pipeline (through an independent code path).

@@ -23,7 +23,8 @@ Screenshots show the application running locally on the committed release.
 | Water: irrigation (equipped, actually irrigated), SDG 6.4.2 water stress, SDG 6.4.1 water-use efficiency | **Verified** |
 | Forest land; EO land cover (MODIS via FAOSTAT) | Verified / **experimental** |
 | Synchronised comparison, presets, change maps, country profile, ranking, scatter, table, CSV/JSON export, EN/FR | **Working** |
-| Precipitation anomalies, SPI, yield–rainfall preset | **Unavailable** — source hosts blocked (see `docs/DATA_SOURCES.md`) |
+| Precipitation totals and anomalies vs 1991–2020 — **Sahel pilot** (8 CILSS countries, CHIRPS v3.0, 1981–2025) and the millet yield–rainfall comparison | **Experimental** — CHIRPS licence to be confirmed before public deployment |
+| SPI, precipitation beyond the pilot, ERA5-Land | Planned |
 | Country packs (ADM1/ADM2) | Validator **experimental**; synthetic example only; not rendered yet |
 | Raster layers, map image export | Planned |
 

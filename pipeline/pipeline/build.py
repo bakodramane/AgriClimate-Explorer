@@ -358,7 +358,24 @@ def build(raw_dir: Path = RAW_DIR, *, profile: str = "global-mvp", domains: list
         n_ok = con.execute("SELECT count(*) FROM facts WHERE source_id = 'chirps'").fetchone()[0]
         if n_in != n_ok:
             report["critical"].append({"check": "climate_geography_join", "input": n_in, "joined": n_ok})
-        report["climate"] = {"run_id": rep["run_id"], "rows": n_ok, "report": rep}
+        # Boundary-quality check: analysis polygon area vs FAOSTAT "Country area" (RL item 6600), latest year.
+        area_check = []
+        if "RL" in domains:
+            pilot = list(rep["countries"])
+            rows = con.execute(
+                """SELECT g.geo_id, max_by(TRY_CAST(r."Value" AS DOUBLE), CAST(r."Year" AS INTEGER)),
+                          max(CAST(r."Year" AS INTEGER))
+                   FROM raw_RL r JOIN geo g ON g.faostat_area_code = r."Area Code"
+                   WHERE r."Item Code" = '6600' AND r."Element Code" = '5110' AND r."Value" <> ''
+                   GROUP BY g.geo_id"""
+            ).fetchall()
+            fao = {g: (v * 10.0, y) for g, v, y in rows if g in pilot}  # 1000 ha -> km2
+            for g in pilot:
+                poly = rep["countries"][g]["area_km2_weighted"]
+                ref, year = fao.get(g, (None, None))
+                area_check.append({"geo_id": g, "polygon_km2": poly, "faostat_country_area_km2": ref,
+                                   "faostat_year": year, "rel_diff": (poly - ref) / ref if ref else None})
+        report["climate"] = {"run_id": rep["run_id"], "rows": n_ok, "report": rep, "area_check": area_check}
         sources["CHIRPS"] = {"source_id": "chirps", "dataset_name": climate["cfg"]["title"],
                              "url": rep["source"]["index_url"], "catalogue_date_update": None,
                              "retrieved_at_utc": rep["source"]["retrieved_last_utc"],

@@ -181,6 +181,7 @@ def reconcile(release_dir: Path, report: Report, *, raw_dir: Path = RAW_DIR, sam
 
 CLIMATE_CENTROID_TOL = 0.05     # main vs centroid-in-polygon method, relative
 CLIMATE_ANNUAL_TOL = 0.02       # sum of monthly vs CHC annual product, relative
+CLIMATE_AREA_TOL = 0.05         # analysis polygon area vs FAOSTAT country area, relative
 
 
 def _climate_checks(climate: dict[str, Any] | None, report: Report) -> None:
@@ -217,6 +218,17 @@ def _climate_checks(climate: dict[str, Any] | None, report: Report) -> None:
                    f"sum of monthly country means vs CHC annual product: max relative difference "
                    f"{a['max_rel_diff']:.4f}, median {a['median_rel_diff']:.4f} (tolerance {CLIMATE_ANNUAL_TOL})",
                    rows=a["rows"])
+    for r in climate.get("area_check", []):
+        if r["rel_diff"] is None:
+            report.add("warning", "climate_area_check", f"{r['geo_id']}: no FAOSTAT country area to compare")
+        elif abs(r["rel_diff"]) > CLIMATE_AREA_TOL:
+            report.add("warning", "climate_area_check",
+                       f"{r['geo_id']}: analysis polygon {r['polygon_km2']:,.0f} km2 vs FAOSTAT country area "
+                       f"{r['faostat_country_area_km2']:,.0f} km2 ({r['faostat_year']}); difference "
+                       f"{100 * r['rel_diff']:+.1f} % (tolerance {100 * CLIMATE_AREA_TOL:.0f} %)", detail=r)
+    if climate.get("area_check"):
+        report.add("info", "climate_area_check_summary", "polygon vs FAOSTAT country area",
+                   rows=climate["area_check"])
     from ..adapters.chirps import chirps_config
 
     lic = chirps_config()["licence"]

@@ -13,7 +13,8 @@ Status of every source named in the brief, as verified from the build environmen
 | `karpathy.ai` | proxy 403 | **200** | Reference experience inspected for interaction style only |
 | `raw.githubusercontent.com` | 200 | 200 | Natural Earth 4.1.0 GeoJSON (region attributes) |
 | `registry.npmjs.org`, `pypi.org` | 200 | 200 | Dependencies |
-| `data.chc.ucsb.edu` (CHIRPS) | proxy 403 | refused | **Blocker for precipitation (P1)** |
+| `data.chc.ucsb.edu` (CHIRPS) | proxy 403 | **200** after the maintainer approved adding it on 2 December 2026 | CHIRPS v3.0 monthly/annual GeoTIFFs; HTTP range requests supported |
+| `www.chc.ucsb.edu` | — | proxy 403 | CHC data pages (licence statement) not reachable |
 | `cds.climate.copernicus.eu` (ERA5-Land) | proxy 403 | not allow-listed | Also needs a CDS account/API key |
 | `power.larc.nasa.gov` | proxy 403 | not allow-listed | Optional validation source |
 | `fra-data.fao.org`, `data.apps.fao.org` | proxy 403 | not allow-listed | FRA and AQUASTAT portals; equivalent series obtained from FAOSTAT |
@@ -67,13 +68,36 @@ Raw flags are preserved per value; the app groups them only for labels.
 - **Natural Earth 1:50m v4.1.0**: public domain. Packaging `world-atlas@2.0.2`: ISC.
 - **Code**: MIT (repository `LICENSE`). Data terms are separate from the code licence.
 
+## CHIRPS precipitation (Sahel pilot)
+
+| Item | Value (verified 2 December 2026) |
+|---|---|
+| Product | CHIRPS v3.0 (released 1 January 2025), final monthly fields, Africa subset |
+| Location | `https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/africa/tifs/chirps-v3.0.YYYY.MM.tif` |
+| Files used | 540 (January 1981 – December 2025); the index also lists 2026 months, excluded as an incomplete year |
+| Format | GeoTIFF, 1500 × 1600 cells, 0.05°, EPSG:4326, origin (−20°E, 40°N), float32, LZW; no declared NoData, ocean = −9999; ≈ 5 MB per file |
+| Units | monthly precipitation total (mm) |
+| Cross-check files | CHC annual Africa totals `v3.0/annual/africa/tifs/chirps-v3.0.YYYY.tif` for 1985, 1995, 2005, 2015, 2025 |
+| Checksums | SHA-256 per file in `data/raw/chirps/v3.0/monthly/africa/source.json`; combined hash in the release manifest |
+| Analysis boundaries | Natural Earth 1:50 m v4.1.0 GeoJSON, SHA-256 `ea0854513dbfa00b7dd1bceb6227037b292a881d10b364bd1947c6283630f815` |
+| Licence | **Unverified.** The READMEs on `data.chc.ucsb.edu` contain citations but no licence; the CHC web pages on `www.chc.ucsb.edu` were not reachable. Only derived country aggregates are committed; raw rasters stay in the git-ignored `data/`. Confirm the licence before any public deployment. |
+| Citation | Climate Hazards Center (2025), CHIRPS v3.0, UCSB, product URL above; method: Funk et al. (2015), *Scientific Data* 2, 150066. |
+
+Reproduce:
+
+```bash
+uv sync --project pipeline --locked --group geo
+uv run --project pipeline python -m pipeline fetch --source chirps
+uv run --project pipeline --group geo python -m pipeline climate --source chirps
+```
+
 ## Sources not used, with reasons
 
 | Source | Status | Reason / next step |
 |---|---|---|
 | FAOSTAT API | Implemented as a refusing adapter | HTTP 401; authentication scheme not verified. The maintainer chose bulk-only. |
 | AQUASTAT portal | Not needed for current indicators | Irrigation and SDG 6.4.x series are disseminated in FAOSTAT RL/SDGB. AQUASTAT-only variables (e.g. agricultural withdrawal in km³) would need `data.apps.fao.org` or a manual export. |
-| CHIRPS | **Blocked** | Host refused by the network policy. Recovery: allow `data.chc.ucsb.edu`, then implement a scoped pilot (see METHODOLOGY §Precipitation). |
+| CHIRPS beyond the Sahel pilot | Not yet | The same pipeline can cover other countries by extending `pilot.countries`; validation would need repeating. |
 | ERA5-Land | **Blocked** | Host not allowed and CDS credentials required. |
 | NASA POWER | Not attempted | Optional validation only; host not allowed. |
 | FRA platform | Not needed | Forest land from FRA is disseminated in FAOSTAT RL (item 6646). |
