@@ -15,11 +15,13 @@ Status of every source named in the brief, as verified from the build environmen
 | `registry.npmjs.org`, `pypi.org` | 200 | 200 | Dependencies |
 | `data.chc.ucsb.edu` (CHIRPS) | proxy 403 | **200** after the maintainer approved adding it on 2 December 2026 | CHIRPS v3.0 monthly/annual GeoTIFFs; HTTP range requests supported |
 | `www.chc.ucsb.edu` | — | proxy 403 | CHC data pages (licence statement) not reachable |
+| `api-cropcalendar.apps.fao.org`, `cropcalendar.apps.fao.org` | — | **200** after approval on 2 December 2026 | FAO Crop Calendar API (Lesotho returns HTTP 503) |
+| `api.figshare.com`, `ndownloader.figshare.com`, `s3-eu-west-1.amazonaws.com` | — | **200** after approval on 2 December 2026 | CROPGRIDS v1.08 (figshare downloads redirect to S3) |
 | `cds.climate.copernicus.eu` (ERA5-Land) | proxy 403 | not allow-listed | Also needs a CDS account/API key |
 | `power.larc.nasa.gov` | proxy 403 | not allow-listed | Optional validation source |
 | `fra-data.fao.org`, `data.apps.fao.org` | proxy 403 | not allow-listed | FRA and AQUASTAT portals; equivalent series obtained from FAOSTAT |
 
-## Sources in the current release (`faostat-20261202-a516b8b8`)
+## Sources in the current release (`faostat-20261202-4394e266`)
 
 All files were downloaded by `python -m pipeline fetch --source faostat --mode bulk`, which reads the
 official catalogue `https://bulks-faostat.fao.org/production/datasets_E.json` and refuses to download
@@ -33,7 +35,9 @@ if a file name differs from `config/sources/faostat.yml`.
 | GT | Agrifood systems emissions: Emissions totals | 2026-11-06 | 2026-12-01 23:02 | `b048ba37ed06d5f7` | 20,636,182 | farm-gate and agrifood-system CO2eq (AR5), 1990–2024 |
 | SDGB | SDG Indicators | 2026-09-29 | 2026-12-01 23:02 | `ef0358f2cc8cb786` | 4,721,843 | SDG 6.4.1 and 6.4.2, 2000–2023 |
 | LC | Land Cover | 2026-07-17 | 2026-12-01 23:02 | `c0e248125939841b` | 1,559,466 | MODIS tree-covered and herbaceous-crop area, 2001–2024 |
-| CHIRPS | CHIRPS v3.0 monthly, Africa (540 files, 1981–2025) | — | 2026-12-02 | combined `c077ec5c42504ddb` | ≈ 2.8 GB | Sahel pilot precipitation (see below) |
+| CHIRPS | CHIRPS v3.0 monthly, Africa (540 files, 1981–2025) | — | 2026-12-02 | combined `c077ec5c42504ddb` | ≈ 2.8 GB | Precipitation for 53 African countries (see below) |
+| CROPGRIDS | CROPGRIDS v1.08 NetCDF maps (maize, millet, sorghum used) | figshare v9 (2024-04-24) | 2026-12-02 | MD5 `2773d0b1f83518cf7a4e271a73e62a57` | 806,855,203 | Crop harvested-area weights (circa 2020) |
+| CROP_CALENDAR | FAO Crop Calendar, 57 of 58 countries | per record (e.g. 2021-02-26) | 2026-12-02 | combined `7c54bf6aaa1fc7c3` | — | Main crop seasons (derived months only) |
 
 Full hashes, citations and the code revision are in the release `manifest.json`.
 
@@ -69,7 +73,7 @@ Raw flags are preserved per value; the app groups them only for labels.
 - **Natural Earth 1:50m v4.1.0**: public domain. Packaging `world-atlas@2.0.2`: ISC.
 - **Code**: MIT (repository `LICENSE`). Data terms are separate from the code licence.
 
-## CHIRPS precipitation (Sahel pilot)
+## CHIRPS precipitation (Africa)
 
 | Item | Value (verified 2 December 2026) |
 |---|---|
@@ -92,13 +96,42 @@ uv run --project pipeline python -m pipeline fetch --source chirps
 uv run --project pipeline --group geo python -m pipeline climate --source chirps
 ```
 
+## CROPGRIDS v1.08 (crop area weights)
+
+| Item | Value (verified 2 December 2026) |
+|---|---|
+| Record | figshare article 22491997, version 9, DOI 10.6084/m9.figshare.22491997.v9, published 2024-04-24 |
+| Licence | **CC BY 4.0** (from the figshare record) |
+| File | `CROPGRIDSv1.08_NC_maps.zip`, 806,855,203 bytes, MD5 `2773d0b1f83518cf7a4e271a73e62a57` (matches figshare metadata) |
+| Content used | `CROPGRIDSv1.08_{maize,millet,sorghum}.nc`, layer `harvarea` (ha per cell), 3600 × 7200, 0.05°, origin (−180°, 90°), north-up; −1 = no crop |
+| Plausibility | Global millet harvested area 31.3 Mha; inside-polygon areas match FAOSTAT 2020 for major producers (e.g. Niger millet 1.002, Mali 0.98) |
+| Caveat | Modelled/fused single reference year calibrated to FAOSTAT 2020; used only as relative weights |
+
+## FAO Crop Calendar (crop seasons)
+
+| Item | Value (verified 2 December 2026) |
+|---|---|
+| API | `GET https://api-cropcalendar.apps.fao.org/api/v1/countries` (58 countries) and `/countries/{ISO2}/cropCalendar?language=en` |
+| Retrieved | 57 countries (39 African); Lesotho returned HTTP 503 repeatedly and is recorded as a failure |
+| Content | sowing and harvest windows (month, day) per crop, agro-ecological zone and session |
+| Licence | **Unverified**: no statement in the application or API. Only derived season months enter the release. |
+| Data-quality notes | id 0009 "Anis" carries the scientific name *Pennisetum glaucum* (treated as pearl millet); grain maize ("Corn", 0338) is rare, while "Corn, sweet" (0113) has 201 records and is not used for grain maize |
+
+Reproduce:
+
+```bash
+uv run --project pipeline python -m pipeline fetch --source cropgrids
+uv run --project pipeline python -m pipeline fetch --source crop_calendar
+uv run --project pipeline --group geo python -m pipeline climate --source chirps
+```
+
 ## Sources not used, with reasons
 
 | Source | Status | Reason / next step |
 |---|---|---|
 | FAOSTAT API | Implemented as a refusing adapter | HTTP 401; authentication scheme not verified. The maintainer chose bulk-only. |
 | AQUASTAT portal | Not needed for current indicators | Irrigation and SDG 6.4.x series are disseminated in FAOSTAT RL/SDGB. AQUASTAT-only variables (e.g. agricultural withdrawal in km³) would need `data.apps.fao.org` or a manual export. |
-| CHIRPS beyond the Sahel pilot | Not yet | The same pipeline can cover other countries by extending `pilot.countries`; validation would need repeating. |
+| CHIRPS outside Africa | Not yet | Needs the global monthly files (≈ 22 MB each, about 12 GB for 1981–2025) and a re-run of the validation. |
 | ERA5-Land | **Blocked** | Host not allowed and CDS credentials required. |
 | NASA POWER | Not attempted | Optional validation only; host not allowed. |
 | FRA platform | Not needed | Forest land from FRA is disseminated in FAOSTAT RL (item 6646). |

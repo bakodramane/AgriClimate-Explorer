@@ -1,13 +1,13 @@
 # Handover report
 
-Date: 1 December 2026; updated 2 December 2026 (precipitation pilot). Prepared for the repository maintainer.
+Date: 1 December 2026; updated 2 December 2026 (precipitation pilot, then Africa-wide precipitation, SPI and crop seasons). Prepared for the repository maintainer.
 
 ## 1. Overall status
 
 | Scope | Readiness |
 |---|---|
 | **P0 global statistical MVP** | **READY_FOR_REVIEW** — real FAOSTAT data, working map and synchronised comparison, provenance, licences, reproducible pipeline, validation passed, static build and tests passing. Not deployed. |
-| P1 water & climate | Irrigation and SDG 6.4.1/6.4.2: **verified**. CHIRPS precipitation pilot (8 Sahel countries, 1981–2025): **experimental**, gates passed, licence unverified. SPI/ERA5-Land: not started. |
+| P1 water & climate | Irrigation and SDG 6.4.1/6.4.2: **verified**. CHIRPS precipitation for 53 African countries (1981–2025) with SPI and crop-season rainfall (FAO Crop Calendar, CROPGRIDS): **experimental**, gates passed, CHIRPS and crop-calendar licences unverified. Outside Africa / ERA5-Land: not started. |
 | P2 EO / land | Forest land (FRA via FAOSTAT) verified; MODIS land-cover statistics **experimental**; raster/tile pipeline **not started**. |
 | P3 country toolkit | Pack schema, validator, disclosure safeguards: **experimental**; synthetic example only; no subnational rendering; **NOT_READY** for publication. |
 | P4 research modules | Not started (by design). |
@@ -38,13 +38,15 @@ crops 1961–2024, temperature 1961–2025, emissions 1990–2024, SDG water 200
 farm-gate emissions 2024 230; water stress 2023 183. Details: `DATA_SOURCES.md`. Boundaries: Natural Earth
 1:50 m v4.1.0. Access failures: ERA5-Land, NASA POWER, FRA/AQUASTAT portals and `www.chc.ucsb.edu` (network policy);
 FAOSTAT API (HTTP 401).
-Precipitation pilot: CHIRPS v3.0 final monthly Africa rasters (540 files, 1981–2025, combined SHA-256
-`c077ec5c…`), eight Sahelian CILSS countries, annual and June–September totals, anomalies vs 1991–2020 and a
-standardised anomaly (not SPI); 1,800 values. Licence unverified (CHC licence page unreachable).
+Precipitation: CHIRPS v3.0 final monthly Africa rasters (540 files, 1981–2025, combined SHA-256 `c077ec5c…`)
+for 53 African countries; annual and June–September (where dominant) totals, anomalies vs 1991–2020, SPI;
+crop-season rainfall for maize, millet and sorghum using FAO Crop Calendar seasons (57 countries retrieved;
+Lesotho HTTP 503) and CROPGRIDS v1.08 weights (CC BY 4.0, MD5-verified); 15,030 values. CHIRPS and crop-calendar
+licences unverified.
 
 ## 4. Evidence
 
-- Commands and results: `VALIDATION_REPORT.md` (pipeline 58 tests, frontend 20 unit + 17 E2E, axe 0
+- Commands and results: `VALIDATION_REPORT.md` (pipeline 76 tests, frontend 20 unit + 18 E2E, axe 0
   violations, audits 0 vulnerabilities, secret scan 0 findings).
 - Reconciliation: 120/120 sampled values match an independent standard-library read of the raw ZIPs
   (76 P0 values with data, 89 countries). Limitation: no external API/portal cross-check possible.
@@ -79,7 +81,7 @@ standardised anomaly (not SPI); 1,800 values. Licence unverified (CHC licence pa
 
 ## 7. Deferred items and blockers
 
-- SPI, crop-calendar seasons, cropland-weighted rainfall, precipitation beyond the Sahel pilot; CHIRPS licence confirmation.
+- Precipitation outside Africa; grain-maize crop calendars; external SPI cross-check (NOAA `climate-indices`, installation not permitted in this session); licence confirmations.
 - Raster layers (CROPGRIDS, WaPOR) and tile hosting.
 - Subnational rendering of country packs; a real, authorised country pilot.
 - Map image export; RTL support; native-speaker review of French; manual accessibility audit.
@@ -87,6 +89,6 @@ standardised anomaly (not SPI); 1,800 values. Licence unverified (CHC licence pa
 
 ## 8. Next three actions
 
-1. Confirm the CHIRPS licence and replace the pilot's Natural Earth analysis polygons with authoritative boundaries.
+1. Confirm the CHIRPS and FAO Crop Calendar licences and replace Natural Earth analysis polygons with authoritative boundaries.
 2. Choose an authorised country pilot and add ADM1 rendering of validated packs.
 3. Run the CI workflows on the pull request and review the first results; decide on Pages deployment.

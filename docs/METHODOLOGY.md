@@ -92,43 +92,71 @@ the number of pairs and the number missing, and shows Pearson r and Spearman ρ 
 p-values, regression lines or causal language. The panel states that associations are descriptive,
 confounded and spatially dependent.
 
-## 10. Precipitation pilot (CHIRPS v3.0, Sahel) — experimental
+## 10. Precipitation (CHIRPS v3.0, Africa) — experimental
 
-Implemented in `pipeline/pipeline/climate.py` and `pipeline/pipeline/transforms/zonal.py`; parameters in
-`config/sources/chirps.yml`.
+Implemented in `pipeline/pipeline/climate.py`, `transforms/zonal.py`, `transforms/spi.py` and
+`transforms/seasons.py`; parameters in `config/sources/chirps.yml`, `crop_calendar.yml` and `cropgrids.yml`.
 
-- **Source**: CHIRPS v3.0 final monthly Africa GeoTIFFs (0.05°, EPSG:4326, monthly totals in mm),
-  1981–2025 (complete calendar years only; 2026 is partial and recent months can be revised). Each file is
-  checked for grid shape, origin, resolution, CRS, data type and SHA-256 before use. Cells equal to −9999,
-  non-finite or negative are invalid; they are never set to zero.
-- **Pilot geography**: the eight Sahelian mainland CILSS member states — Burkina Faso, Chad, Gambia,
-  Guinea-Bissau, Mali, Mauritania, Niger and Senegal — joined to FAOSTAT by M49. Analysis polygons:
-  Natural Earth 1:50 m v4.1.0 GeoJSON (full precision, pinned SHA-256), never the simplified display layer.
-- **Zonal mean**: weight(cell) = fraction of the cell inside the country × spherical cell area
-  (R² · Δλ · |sin φ₁ − sin φ₂|, R = 6,371.0088 km). The fraction is estimated by rasterising the polygon on a
-  10 × 10 finer grid. Country value = Σ(value × weight) / Σ(weight) over valid cells. A country-month is
-  rejected if valid cells cover less than 80 % of the country's weighted area. This is a whole-land mean;
-  crop-weighted means need a crop mask (CROPGRIDS) and are not computed.
-- **Totals**: annual (January–December) and seasonal (June–September, the main Sahelian rainy season) totals
-  are sums of country monthly means and exist only when every month of the period is valid. A fixed season is
-  used for all pilot countries; it is not a validated crop calendar.
-- **Baseline**: fixed 1991–2020 per country and period; computed only with ≥ 27 valid years of 30;
-  otherwise no anomaly is published and validation reports it.
-- **Relative anomaly** = 100 × (P − mean) / mean, only for mean > 0, in %. Changes of anomalies over time
-  are shown in percentage points.
-- **Standardised anomaly** = (P − mean) / sd (sample standard deviation, ddof = 1), only when the
-  standard deviation exceeds 10⁻⁹ × max(1, |mean|), which excludes spreads that are zero apart from
-  floating-point rounding. It is a simple z-score, **not the SPI** (no gamma fit and no handling of
-  zero-rainfall probability).
-- **Cross-checks** (in each run's `report.json` and the release validation report):
-  1. an independent estimator — the unweighted mean of valid cells whose centres fall inside the polygon
-     (no fractional overlap, no area weights; different code) — for the annual totals of 1985, 1995, 2005,
-     2015 and 2025 (tolerance 5 %);
-  2. CHC's own annual Africa product for the same years, aggregated with the same zonal weights, against
-     the sum of monthly country means (tolerance 2 %);
-  3. every published value compared with the pilot output (exact within storage rounding).
-- **Analysis guards**: with eight countries the relationship panel shows no correlation (minimum 10 pairs).
-  Rainfall–yield comparisons are descriptive; rainfall is not a measure of agricultural drought.
+- **Source**: CHIRPS v3.0 final monthly Africa GeoTIFFs (0.05°, EPSG:4326, monthly totals in mm), 1981–2025
+  (complete calendar years only). Each file is checked for grid shape, origin, resolution, CRS, data type
+  and SHA-256. Cells equal to −9999, non-finite or negative are invalid and never set to zero.
+- **Coverage**: every country whose Natural Earth `REGION_UN` is Africa, joined to FAOSTAT by M49. 53 are
+  processed; Cabo Verde, Mauritius and Seychelles lie outside the CHIRPS Africa domain and are excluded. The
+  original eight-country Sahel pilot is a subset with unchanged values.
+- **Whole-land mean**: weight(cell) = fraction of the cell inside the country (10 × 10 sub-sampling) ×
+  spherical cell area. Country value = Σ(value × weight) / Σ(weight) over valid cells; a country-month is
+  rejected when valid cells hold < 80 % of the weight.
+- **Totals**: calendar-year and June–September totals are sums of monthly means over complete months only.
+  **June–September indicators are published only where that window holds ≥ 60 % of mean 1991–2020
+  annual rainfall** (16 countries: Benin, Burkina Faso, Chad, Eritrea, Gambia, Guinea, Guinea-Bissau, Mali,
+  Mauritania, Niger, Nigeria, Senegal, Sierra Leone, South Sudan, Sudan, Togo); elsewhere the window does not
+  represent the main rainy season.
+- **Baseline and anomalies**: fixed 1991–2020, ≥ 27 valid years; relative anomaly = 100 × (P − mean)/mean
+  for mean > 0; z-score = (P − mean)/sd with a guard against near-zero sd.
+- **Cross-checks**: independent centroid-in-polygon unweighted estimator (tolerance 5 %), CHC's own annual
+  product vs summed monthly means (tolerance 2 %), and every published value vs the climate output.
 
-Not implemented: SPI, crop-calendar seasons, crop-area weighting, other regions, ERA5-Land and NASA POWER
-comparisons, and raster display layers.
+## 11. Standardized Precipitation Index (SPI)
+
+Following McKee, Doesken & Kleist (1993), Edwards & McKee (1997) and the WMO SPI user guide (WMO-No. 1090):
+
+1. One accumulated total per year for a fixed window (calendar year = SPI-12 ending December;
+   June–September = SPI-4 ending September; crop season = SPI-n over the crop's main season).
+2. Calibration on the 1991–2020 totals: q = share of zero totals; a two-parameter gamma (location 0) is fitted
+   to the positive totals by maximum likelihood using Thom's approximation
+   (A = ln mean − mean ln x; shape = (1 + √(1 + 4A/3)) / 4A; scale = mean / shape).
+3. H(x) = q + (1 − q)·G(x); SPI = Φ⁻¹(H(x)), with H bounded to [0.001, 0.999] (|SPI| ≤ 3.09, flagged).
+4. **Rejection rules** (no SPI is published; reasons are in the validation report): fewer than 27 baseline
+   years; zero share > 20 %; zero dispersion; Anderson–Darling goodness of fit with a parametric-bootstrap
+   p-value (499 replicates, fixed seed) below 0.05.
+5. Validation: analytic tests (median → 0, Φ⁻¹ mapping, zero handling, bounds, rejection), Thom vs SciPy exact
+   MLE on synthetic samples (≤ 2 % parameter difference), and on the real series the largest |SPI| difference
+   between Thom and exact-MLE fits (0.00022 over 95 accepted series). 11 of 106 fits were rejected.
+6. Legend categories are fixed (McKee): ≤ −2 extremely dry, −2 to −1.5 severely dry, −1.5 to −1 moderately
+   dry, −1 to 1 near normal, and the wet equivalents. SPI is a precipitation index, not an agricultural
+   drought index.
+
+## 12. Crop seasons and cropland-weighted rainfall
+
+- **Crop calendar**: FAO Crop Calendar records per agro-ecological zone (AEZ). Calendar crops are pinned by id
+  and scientific name: maize = 0338 "Corn"; sorghum = 0325; millet = 0265, 0009, 0141, 0224. Id 0009 is
+  displayed as "Anis" but carries the scientific name *Pennisetum glaucum* and lists pearl-millet varieties;
+  it is treated as pearl millet. Id 0113 "Corn, sweet" (201 records) is **not** used for grain maize, so only
+  one country (Zimbabwe) has a maize season.
+- **Main season**: a month is in season when ≥ 50 % of the AEZs listing the crop have it between their
+  earliest sowing and latest harvest month; the contiguous run (circular) with the largest summed count is the
+  main season; secondary runs are reported, not used.
+- **Rainfed-plausibility gate**: a season is used only if it lasts ≤ 8 months and holds ≥ 50 % of the mean
+  annual rainfall over the crop's area. This rejects flood-recession (e.g. Mali sorghum Jan–May, 10 %),
+  irrigated (Egypt sorghum, 6 %) and merged multi-season windows (Ethiopia, Rwanda, Somalia, Uganda) without
+  interpreting free-text comments. Result: 37 country–crop seasons (sorghum 19, millet 17, maize 1).
+- **Year assignment**: a season total belongs to the year in which its last month falls; each value records
+  its actual period start and end.
+- **Crop weights**: CROPGRIDS v1.08 harvested area (ha, circa 2020, 0.05°, aligned to CHIRPS through the
+  geotransforms) × overlap fraction. Weighted means need ≥ 1,000 ha of the crop and ≥ 80 % valid weight.
+  The single 2020 map is applied to all years; CROPGRIDS is calibrated to FAOSTAT 2020 and is not independent
+  of it. Inside-polygon CROPGRIDS areas are compared with FAOSTAT 2020 in validation (warnings outside
+  0.67–1.5 for producers ≥ 10,000 ha).
+
+Not implemented: precipitation outside Africa, ERA5-Land, crop-stage-specific windows (e.g. flowering),
+soil-moisture or evaporation-based drought indices, and raster display layers.

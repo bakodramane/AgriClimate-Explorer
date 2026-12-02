@@ -1,12 +1,19 @@
 # Known limitations
 
 ## Data
-- Statistics come from FAOSTAT, plus a CHIRPS precipitation pilot for eight Sahel countries. SPI, ERA5-Land,
-  raster layers (CROPGRIDS, WaPOR) and AQUASTAT-only variables are not available.
-- The CHIRPS pilot uses whole-country means (not cropland-weighted), a fixed June–September season (not a
-  validated crop calendar) and Natural Earth 1:50 m polygons whose areas differ from FAOSTAT country areas by
-  more than 5 % for Gambia, Guinea-Bissau and Niger (see the validation report). Its licence could not be
-  verified from reachable sources.
+- Statistics come from FAOSTAT plus CHIRPS precipitation for 53 African countries. Precipitation outside
+  Africa, ERA5-Land, raster layers (CROPGRIDS display, WaPOR) and AQUASTAT-only variables are not available.
+- Precipitation means use Natural Earth 1:50 m polygons. Several differ from FAOSTAT's country areas:
+  Natural Earth draws much of Western Sahara inside Morocco and separates Somaliland from Somalia, so those
+  countries' rainfall means cover a different territory from FAOSTAT's statistics; small islands (Saint
+  Helena, Comoros) are poorly resolved. The licences of CHIRPS and the FAO Crop Calendar could not be
+  verified from reachable pages.
+- SPI is a precipitation-only index (no evaporation, soil moisture or crop stage); it is withheld where the
+  gamma fit fails its goodness-of-fit test (11 of 106 series).
+- Crop seasons come from AEZ-level calendars aggregated by a majority rule; seasons are rejected when longer
+  than 8 months or holding under half of annual rainfall. Grain-maize calendars are rare in the FAO Crop
+  Calendar (only Zimbabwe passes), so maize crop-season rainfall is almost absent. Crop weights are a single
+  2020 CROPGRIDS map applied to all years.
 - Precipitation anomalies use a 1991–2020 baseline computed here; temperature anomalies use FAOSTAT's
   1951–1980 baseline. The two are never compared as if they shared a baseline.
 - Temperature anomalies use the provider's 1951–1980 baseline and the meteorological year; they are not

@@ -41,6 +41,7 @@ in the browser, no tracking.
 ## Risks
 - Upstream schema or code changes → caught by unit/code checks (critical failures).
 - Web Mercator distorts areas at global scale → documented; globe projection offered.
-- Precipitation: `data.chc.ucsb.edu` was allow-listed on 2 December 2026; a CHIRPS v3.0 Sahel pilot is
-  implemented (experimental). ERA5-Land remains unavailable. The CHIRPS licence is unverified.
+- Precipitation: CHIRPS v3.0 for 53 African countries with SPI and crop-season rainfall (FAO Crop Calendar,
+  CROPGRIDS) is implemented (experimental). ERA5-Land and other continents remain unavailable. The CHIRPS
+  and FAO Crop Calendar licences are unverified.
 - Small territories without 1:50m polygons remain table-only.
