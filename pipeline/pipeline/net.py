@@ -56,7 +56,7 @@ def fetch_bytes(
             except (httpx.TransportError, httpx.HTTPStatusError) as exc:
                 if attempt == retries:
                     raise DownloadError(f"GET {url} failed after {retries} attempts: {exc}") from exc
-                wait = backoff ** attempt
+                wait = _retry_wait(exc, attempt, backoff)
                 log.warning("GET %s failed (%s); retry %d/%d in %.0fs", url, exc, attempt, retries, wait)
                 time.sleep(wait)
     finally:
