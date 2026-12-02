@@ -36,13 +36,14 @@ licence:
     monitoring extremes. Scientific Data 2, 150066.
   redistribution: "Derived country aggregates only; raw rasters are never committed or served."
 
-# Pilot geography: the eight Sahelian mainland CILSS member states (CILSS = Permanent Interstate Committee
-# for Drought Control in the Sahel). Chosen for the Sahel rainfall–cereal-yield exploration in the brief.
-# Codes are UN M49 (FAOSTAT "Area Code (M49)"); boundaries join on ISO_N3 = M49.
+# Coverage: every country whose Natural Earth REGION_UN is "Africa" (M49 = ISO_N3), limited by the CHIRPS
+# Africa domain (-20 to 55 E, -40 to 40 N). Countries outside the domain or failing the valid-area rule are
+# excluded automatically and reported (e.g. Cabo Verde, Mauritius, Seychelles).
+# Extended on 2026-12-02 from the original Sahel pilot (8 CILSS countries), whose values are unchanged.
 pilot:
-  id: sahel-cilss8
-  title: {en: "Sahel pilot (8 CILSS countries)", fr: "Pilote Sahel (8 pays du CILSS)"}
-  countries: ["854", "148", "270", "624", "466", "478", "562", "686"]
+  id: chirps-africa
+  title: {en: "Africa (CHIRPS v3.0 Africa domain)", fr: "Afrique (domaine Afrique de CHIRPS v3.0)"}
+  region_un: Africa
 analysis_boundaries:
   name: "Natural Earth 1:50m Admin 0 – Countries v4.1.0 (GeoJSON)"
   url: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v4.1.0/geojson/ne_50m_admin_0_countries.geojson
@@ -54,4 +55,12 @@ method:
   min_valid_area_share: 0.8
   baseline: {id: chirps3-1991-2020, start: 1991, end: 2020, min_valid_years: 27}
   season: {id: jjas, months: [6, 7, 8, 9]}
+  # June–September indicators only where June–September holds at least this share of mean annual rainfall.
+  jjas_min_share: 0.6
+  # SPI (transforms/spi.py): gamma fit on the baseline; rejected above this zero share or when the
+  # Anderson–Darling bootstrap p-value is below alpha.
+  spi: {max_zero_share: 0.2, alpha: 0.05, n_boot: 499}
+  # Crop-weighted means need at least this CROPGRIDS harvested area (ha) of the crop in the country.
+  min_crop_area_ha: 1000
 include_in_release: true
+domain: Africa

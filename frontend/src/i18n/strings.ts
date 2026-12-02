@@ -129,7 +129,8 @@ const en = {
   value_for: '{ind} in {y}',
   openProfile: 'Open country profile',
   dataAge: '{n} years old',
-  pilotNote: 'Pilot coverage: {p}. Other countries show no data.',
+  pilotNote: 'Coverage: {p}. Other countries show no data.',
+  cropSeason: 'Crop season: {s} (FAO Crop Calendar, {n} zones)',
   licenceUnverified: 'Licence to be confirmed before public redistribution.',
 } as const;
 
@@ -263,7 +264,8 @@ const fr: Record<StringKey, string> = {
   value_for: '{ind} en {y}',
   openProfile: 'Ouvrir le profil du pays',
   dataAge: 'il y a {n} ans',
-  pilotNote: 'Couverture pilote : {p}. Les autres pays n’ont pas de données.',
+  pilotNote: 'Couverture : {p}. Les autres pays n’ont pas de données.',
+  cropSeason: 'Saison culturale : {s} (calendrier cultural FAO, {n} zones)',
   licenceUnverified: 'Licence à confirmer avant toute rediffusion publique.',
 };
 

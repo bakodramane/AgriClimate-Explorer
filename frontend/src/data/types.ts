@@ -142,8 +142,26 @@ export interface Observation {
   year: number;
 }
 
+export interface CropSeason {
+  label: string;
+  months: number[];
+  crosses_year: boolean;
+  aez_count: number;
+  plausibility: string;
+  crop_area_ha_cropgrids: number | null;
+}
+
+export interface ClimateSeasonsFile {
+  schema_version: number;
+  description: string;
+  jjas_published: string[];
+  seasons: Record<string, Record<string, CropSeason>>;
+}
+
 export interface Release {
   base: string;
+  /** Crop seasons used for crop-season rainfall indicators (absent when the release has no climate data). */
+  seasons: ClimateSeasonsFile | null;
   manifest: Manifest;
   indicators: IndicatorsFile;
   geographies: GeographiesFile;

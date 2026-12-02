@@ -41,6 +41,11 @@ export function Tooltip({ hover, views }: Props) {
               <div className="tooltip-value">
                 {cv && cv.value !== null ? formatValue(cv.value, v.unit, lang, v.mode === 'change' ? 1 : v.indicator.precision, { signed: v.mode === 'change' || v.indicator.kind === 'anomaly' }) : t('noData')}
               </div>
+              {v.indicator.climate && v.indicator.item_dimension === 'crop' && release.seasons?.seasons[geo.geo_id]?.[v.item] && (
+                <div className="muted small">
+                  {t('cropSeason', { s: release.seasons.seasons[geo.geo_id][v.item].label, n: release.seasons.seasons[geo.geo_id][v.item].aez_count })}
+                </div>
+              )}
               {cv && (
                 <div className="muted small">
                   {statusLabel(cv.status, t)}

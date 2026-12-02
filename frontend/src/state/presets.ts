@@ -33,21 +33,36 @@ export const PRESETS: Preset[] = [
     b: { indicator: 'temperature_change', item: 'total' },
     region: 'Africa',
     can: { en: 'Spatial patterns of millet yields across Africa beside warming relative to 1951–1980; use the country profile to follow one country over time.', fr: 'Les répartitions des rendements du mil en Afrique à côté du réchauffement par rapport à 1951–1980.' },
-    cannot: { en: 'A causal effect of temperature on yields. For rainfall, use the "Crop yield vs rainfall anomaly" comparison.', fr: 'Un effet causal de la température sur les rendements. Pour les pluies, utilisez la comparaison « Rendement vs anomalie de précipitations ».' },
+    cannot: { en: 'A causal effect of temperature on yields. For rainfall, use the "Millet yield vs crop-season rainfall anomaly" comparison.', fr: 'Un effet causal de la température sur les rendements. Pour les pluies, utilisez la comparaison « Rendement du mil vs anomalie des pluies de la saison culturale ».' },
   },
   {
     id: 'yield-rainfall',
-    title: { en: 'Sahel: millet yield vs rainfall anomaly (pilot)', fr: 'Sahel : rendement du mil vs anomalie de pluies (pilote)' },
+    title: { en: 'Millet yield vs crop-season rainfall anomaly (Africa)', fr: 'Rendement du mil vs anomalie des pluies de la saison culturale (Afrique)' },
     a: { indicator: 'crop_yield', item: 'millet' },
-    b: { indicator: 'precip_jjas_anomaly_pct', item: 'total' },
+    b: { indicator: 'precip_crop_season_anomaly_pct', item: 'millet' },
     region: 'Africa',
     can: {
-      en: 'Whether low or high millet yields in the eight Sahel pilot countries coincide with drier or wetter June–September seasons than 1991–2020. Open a country profile to follow both series over time.',
-      fr: 'Si des rendements faibles ou élevés du mil dans les huit pays pilotes du Sahel coïncident avec des saisons juin–septembre plus sèches ou plus humides que 1991–2020.',
+      en: 'Whether low or high millet yields coincide with drier or wetter millet seasons than 1991–2020, with rainfall weighted by where millet is grown and timed by the FAO Crop Calendar.',
+      fr: 'Si des rendements faibles ou élevés du mil coïncident avec des saisons du mil plus sèches ou plus humides que 1991–2020, pluies pondérées par les zones de mil et calées sur le calendrier cultural de la FAO.',
     },
     cannot: {
-      en: 'Whether rainfall caused yield changes. The rainfall value is a whole-country mean over a fixed season, not crop-area or crop-calendar specific; with eight countries no cross-country correlation is shown.',
-      fr: 'Si les pluies ont causé les variations de rendement. La valeur est une moyenne nationale sur une saison fixe, sans calendrier cultural ; avec huit pays, aucune corrélation n’est affichée.',
+      en: 'Whether rainfall caused yield changes. Rainfall distribution within the season, dry spells, pests and management are not captured; crop weights are a single 2020 map; countries without a plausible millet calendar show no data.',
+      fr: 'Si les pluies ont causé les variations de rendement. La répartition des pluies, les séquences sèches, les ravageurs et les pratiques ne sont pas pris en compte ; pondération fondée sur une seule carte de 2020.',
+    },
+  },
+  {
+    id: 'sorghum-spi',
+    title: { en: 'Sorghum yield vs crop-season SPI (Africa)', fr: 'Rendement du sorgho vs IPS de la saison culturale (Afrique)' },
+    a: { indicator: 'crop_yield', item: 'sorghum' },
+    b: { indicator: 'precip_crop_season_spi', item: 'sorghum' },
+    region: 'Africa',
+    can: {
+      en: 'Where sorghum yields sit beside dry (SPI ≤ −1) or wet (SPI ≥ 1) sorghum seasons, on the standard SPI scale fitted to each country’s 1991–2020 record.',
+      fr: 'Où les rendements du sorgho se situent à côté de saisons sèches (IPS ≤ −1) ou humides (IPS ≥ 1), sur l’échelle standard de l’IPS ajustée à 1991–2020 pour chaque pays.',
+    },
+    cannot: {
+      en: 'Agricultural drought itself: SPI uses precipitation only (no evaporation, soil moisture or crop stage). SPI is withheld where the gamma fit failed its goodness-of-fit test.',
+      fr: 'La sécheresse agricole elle-même : l’IPS n’utilise que les précipitations. L’IPS n’est pas publié lorsque l’ajustement gamma échoue au test.',
     },
   },
   {

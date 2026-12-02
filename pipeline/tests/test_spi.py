@@ -74,3 +74,11 @@ def test_fit_is_deterministic():
     x = list(np.random.default_rng(7).gamma(3.0, 20.0, size=30))
     assert spi.fit(x).ad_pvalue == spi.fit(x).ad_pvalue
     assert not math.isnan(spi.fit(x).ad_statistic)
+
+
+def test_mle_crosscheck_small_for_gamma_data():
+    rng = np.random.default_rng(8)
+    base = list(rng.gamma(5.0, 60.0, size=30))
+    f = spi.fit(base)
+    d = spi.mle_crosscheck(base + list(rng.gamma(5.0, 60.0, size=15)), base, f)
+    assert d is not None and d < 0.05

@@ -13,6 +13,7 @@ export function fakeRelease(): Release {
   ];
   return {
     base: '/data/releases/fixture-20260101-00000000/',
+    seasons: null,
     manifest: { schema_version: 1, release_id: 'fixture-20260101-00000000' } as Release['manifest'],
     indicators: { schema_version: 1, registry_version: 't', themes: [{ id: 'production', title: { en: 'P', fr: 'P' } }, { id: 'climate', title: { en: 'C', fr: 'C' } }], crops: [], indicators } as unknown as Release['indicators'],
     geographies: { geographies: geos } as unknown as Release['geographies'],

@@ -107,3 +107,17 @@ def spi(value: float | None, f: GammaFit) -> tuple[float | None, bool]:
     bounded = h < P_MIN or h > P_MAX
     h = min(max(h, P_MIN), P_MAX)
     return float(stats.norm.ppf(h)), bounded
+
+
+def mle_crosscheck(totals: list[float | None], baseline: list[float | None], f: GammaFit) -> float | None:
+    """Largest |SPI difference| when the gamma is fitted by SciPy's exact maximum likelihood instead of
+    Thom's approximation (independent estimator; same mixed-distribution transform)."""
+    from scipy import stats
+
+    if not f.accepted:
+        return None
+    pos = np.array([v for v in baseline if v is not None and not math.isnan(v) and v > 0], dtype="float64")
+    shape, _, scale = stats.gamma.fit(pos, floc=0)
+    alt = GammaFit(f.n, f.zero_share, float(shape), float(scale), None, None, True, "mle")
+    diffs = [abs(spi(v, f)[0] - spi(v, alt)[0]) for v in totals if v is not None and spi(v, f)[0] is not None]
+    return max(diffs) if diffs else None

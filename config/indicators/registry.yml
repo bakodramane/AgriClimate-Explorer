@@ -534,12 +534,12 @@ indicators:
     priority: P1
     status: experimental
     item_dimension: none
-    title: {en: "Annual precipitation (CHIRPS, Sahel pilot)", fr: "Précipitations annuelles (CHIRPS, pilote Sahel)"}
+    title: {en: "Annual precipitation (CHIRPS, Africa)", fr: "Précipitations annuelles (CHIRPS, Afrique)"}
     description:
-      en: "Calendar-year precipitation total: country area-weighted mean of CHIRPS v3.0 monthly totals, summed over 12 complete months. Pilot: 8 Sahelian CILSS countries."
-      fr: "Cumul annuel des précipitations : moyenne nationale pondérée par la surface des totaux mensuels CHIRPS v3.0, sommée sur 12 mois complets. Pilote : 8 pays sahéliens du CILSS."
+      en: "Calendar-year precipitation total: country area-weighted mean of CHIRPS v3.0 monthly totals, summed over 12 complete months. Coverage: African countries within the CHIRPS Africa domain."
+      fr: "Cumul annuel des précipitations : moyenne nationale pondérée par la surface des totaux mensuels CHIRPS v3.0, sommée sur 12 mois complets. Couverture : pays africains du domaine Afrique de CHIRPS."
     unit: mm
-    climate: {source: chirps, pilot: sahel-cilss8, period: "January–December", method: "whole-land area-weighted mean"}
+    climate: {source: chirps, pilot: chirps-africa, period: "January–December", method: "whole-land area-weighted mean"}
     kind: intensive
     change: percent
     scale: {type: sequential, palette: precipitation}
@@ -555,12 +555,12 @@ indicators:
     priority: P1
     status: experimental
     item_dimension: none
-    title: {en: "Annual precipitation anomaly (CHIRPS, Sahel pilot)", fr: "Anomalie de précipitations annuelles (CHIRPS, pilote Sahel)"}
+    title: {en: "Annual precipitation anomaly (CHIRPS, Africa)", fr: "Anomalie de précipitations annuelles (CHIRPS, Afrique)"}
     description:
       en: "Departure of the calendar-year total from its 1991–2020 mean, in per cent of that mean."
       fr: "Écart du cumul annuel à sa moyenne 1991–2020, en pourcentage de cette moyenne."
     unit: "%"
-    climate: {source: chirps, pilot: sahel-cilss8, period: "January–December", method: "relative anomaly"}
+    climate: {source: chirps, pilot: chirps-africa, period: "January–December", method: "relative anomaly"}
     baseline: {id: chirps3-1991-2020, period: "1991–2020", provider: "AgriClimate Explorer from CHIRPS v3.0", derived_here: true, min_valid_years: 27}
     kind: anomaly
     change: percentage_point
@@ -577,12 +577,12 @@ indicators:
     priority: P1
     status: experimental
     item_dimension: none
-    title: {en: "June–September precipitation (CHIRPS, Sahel pilot)", fr: "Précipitations juin–septembre (CHIRPS, pilote Sahel)"}
+    title: {en: "June–September precipitation (CHIRPS, Africa)", fr: "Précipitations juin–septembre (CHIRPS, Afrique)"}
     description:
       en: "Total of June, July, August and September — the main Sahelian rainy season — from CHIRPS v3.0 country means."
       fr: "Cumul de juin, juillet, août et septembre — principale saison des pluies au Sahel — à partir des moyennes nationales CHIRPS v3.0."
     unit: mm
-    climate: {source: chirps, pilot: sahel-cilss8, period: "June–September", method: "whole-land area-weighted mean"}
+    climate: {source: chirps, pilot: chirps-africa, period: "June–September", method: "whole-land area-weighted mean"}
     kind: intensive
     change: percent
     scale: {type: sequential, palette: precipitation}
@@ -590,20 +590,20 @@ indicators:
     valid_range: [0, 10000]
     aggregation: "Depth (mm), not additive across countries."
     caveats:
-      en: "A fixed June–September window is used for all pilot countries; actual crop calendars vary by zone and year. No crop calendar has been validated yet."
-      fr: "Une fenêtre fixe juin–septembre est utilisée pour tous les pays pilotes ; les calendriers culturaux réels varient."
+      en: "Published only where June–September holds at least 60 % of mean annual rainfall (mainly the Sahel and West Africa). A fixed window, not a crop calendar: see the crop-season indicators."
+      fr: "Publié seulement là où juin–septembre représente au moins 60 % des pluies annuelles moyennes (surtout Sahel et Afrique de l'Ouest). Fenêtre fixe, pas un calendrier cultural."
 
   - id: precip_jjas_anomaly_pct
     theme: climate
     priority: P1
     status: experimental
     item_dimension: none
-    title: {en: "June–September precipitation anomaly (CHIRPS, Sahel pilot)", fr: "Anomalie de précipitations juin–septembre (CHIRPS, pilote Sahel)"}
+    title: {en: "June–September precipitation anomaly (CHIRPS, Africa)", fr: "Anomalie de précipitations juin–septembre (CHIRPS, Afrique)"}
     description:
       en: "Departure of the June–September total from its 1991–2020 mean, in per cent of that mean."
       fr: "Écart du cumul juin–septembre à sa moyenne 1991–2020, en pourcentage de cette moyenne."
     unit: "%"
-    climate: {source: chirps, pilot: sahel-cilss8, period: "June–September", method: "relative anomaly"}
+    climate: {source: chirps, pilot: chirps-africa, period: "June–September", method: "relative anomaly"}
     baseline: {id: chirps3-1991-2020, period: "1991–2020", provider: "AgriClimate Explorer from CHIRPS v3.0", derived_here: true, min_valid_years: 27}
     kind: anomaly
     change: percentage_point
@@ -625,7 +625,7 @@ indicators:
       en: "(June–September total − 1991–2020 mean) ÷ 1991–2020 standard deviation. A simple standardised anomaly; it is not the Standardized Precipitation Index (no distribution fitting)."
       fr: "(Cumul juin–septembre − moyenne 1991–2020) ÷ écart type 1991–2020. Simple anomalie standardisée ; ce n'est pas l'indice de précipitations normalisé (IPS)."
     unit: z
-    climate: {source: chirps, pilot: sahel-cilss8, period: "June–September", method: "standardised anomaly"}
+    climate: {source: chirps, pilot: chirps-africa, period: "June–September", method: "standardised anomaly"}
     baseline: {id: chirps3-1991-2020, period: "1991–2020", provider: "AgriClimate Explorer from CHIRPS v3.0", derived_here: true, min_valid_years: 27}
     kind: anomaly
     change: absolute
@@ -636,3 +636,112 @@ indicators:
     caveats:
       en: "Assumes nothing about the distribution; skewed rainfall makes z-scores asymmetric. A precipitation-only measure, not an agricultural drought index."
       fr: "Mesure fondée sur les seules précipitations, pas un indice de sécheresse agricole."
+
+  - id: precip_annual_spi
+    theme: climate
+    priority: P1
+    status: experimental
+    item_dimension: none
+    title: {en: "SPI-12, calendar year (CHIRPS, Africa)", fr: "IPS-12, année civile (CHIRPS, Afrique)"}
+    description:
+      en: "Standardized Precipitation Index of the January–December total: gamma distribution fitted to 1991–2020 by maximum likelihood (Thom), zero totals handled as a mixed distribution, transformed to a standard normal value."
+      fr: "Indice de précipitations normalisé du cumul janvier–décembre : loi gamma ajustée sur 1991–2020 (maximum de vraisemblance, Thom), totaux nuls traités par une loi mixte, transformés en valeur normale standard."
+    unit: SPI
+    climate: {source: chirps, pilot: chirps-africa, period: "January–December", method: "SPI (gamma, Thom MLE)"}
+    baseline: {id: chirps3-1991-2020, period: "1991–2020", provider: "AgriClimate Explorer from CHIRPS v3.0", derived_here: true, min_valid_years: 27}
+    kind: anomaly
+    change: absolute
+    scale: {type: diverging, palette: precipitation, centre: 0, breaks: [-2, -1.5, -1, 1, 1.5, 2], breaks_method: "standard SPI categories (McKee et al. 1993): <= -2 extremely dry, -2 to -1.5 severely dry, -1.5 to -1 moderately dry, -1 to 1 near normal, and the wet equivalents"}
+    precision: 2
+    valid_range: [-3.1, 3.1]
+    aggregation: "Not additive."
+    caveats:
+      en: "Published only when the gamma fit passes an Anderson–Darling goodness-of-fit test (p >= 0.05) with at least 27 baseline years; values are bounded at ±3.09. Precipitation only: not an agricultural drought index."
+      fr: "Publié seulement si l'ajustement gamma passe un test d'Anderson–Darling (p >= 0,05) avec au moins 27 années de référence ; borné à ±3,09. Précipitations seules : pas un indice de sécheresse agricole."
+
+  - id: precip_jjas_spi
+    theme: climate
+    priority: P1
+    status: experimental
+    item_dimension: none
+    title: {en: "SPI, June–September (CHIRPS, Africa)", fr: "IPS, juin–septembre (CHIRPS, Afrique)"}
+    description:
+      en: "Standardized Precipitation Index of the June–September total (an SPI-4 ending in September), baseline 1991–2020."
+      fr: "Indice de précipitations normalisé du cumul juin–septembre (IPS-4 se terminant en septembre), référence 1991–2020."
+    unit: SPI
+    climate: {source: chirps, pilot: chirps-africa, period: "June–September", method: "SPI (gamma, Thom MLE)"}
+    baseline: {id: chirps3-1991-2020, period: "1991–2020", provider: "AgriClimate Explorer from CHIRPS v3.0", derived_here: true, min_valid_years: 27}
+    kind: anomaly
+    change: absolute
+    scale: {type: diverging, palette: precipitation, centre: 0, breaks: [-2, -1.5, -1, 1, 1.5, 2], breaks_method: "standard SPI categories (McKee et al. 1993)"}
+    precision: 2
+    valid_range: [-3.1, 3.1]
+    aggregation: "Not additive."
+    caveats:
+      en: "Only where June–September holds at least 60 % of mean annual rainfall, and only after a passed goodness-of-fit test."
+      fr: "Seulement là où juin–septembre représente au moins 60 % des pluies annuelles, après un test d'ajustement réussi."
+
+  - id: precip_crop_season_total
+    theme: climate
+    priority: P1
+    status: experimental
+    item_dimension: crop
+    title: {en: "Crop-season precipitation, cropland-weighted (CHIRPS)", fr: "Précipitations de la saison culturale, pondérées par les cultures (CHIRPS)"}
+    description:
+      en: "Rainfall over the crop's main season (FAO Crop Calendar), averaged over the country with weights equal to the crop's harvested area (CROPGRIDS, circa 2020). Assigned to the year in which the season ends."
+      fr: "Pluies de la saison principale de la culture (calendrier cultural de la FAO), moyenne nationale pondérée par la superficie récoltée de la culture (CROPGRIDS, vers 2020). Affectées à l'année de fin de saison."
+    unit: mm
+    climate: {source: chirps, pilot: chirps-africa, period: "crop main season (FAO Crop Calendar)", method: "crop-area-weighted mean"}
+    kind: intensive
+    change: percent
+    scale: {type: sequential, palette: precipitation}
+    precision: 0
+    valid_range: [0, 10000]
+    aggregation: "Depth (mm), not additive."
+    caveats:
+      en: "Seasons come from AEZ-level calendars aggregated by a majority rule and are rejected when longer than 8 months or holding under half of annual rainfall (e.g. irrigated, flood-recession or merged seasons). Crop weights are a single 2020 map. Grain-maize calendars are rare in the FAO Crop Calendar."
+      fr: "Saisons issues des calendriers par zone agro-écologique, agrégées par règle de majorité ; rejetées si plus de 8 mois ou moins de la moitié des pluies annuelles. Pondération : carte unique de 2020."
+
+  - id: precip_crop_season_anomaly_pct
+    theme: climate
+    priority: P1
+    status: experimental
+    item_dimension: crop
+    title: {en: "Crop-season precipitation anomaly, cropland-weighted (CHIRPS)", fr: "Anomalie de précipitations de la saison culturale, pondérée (CHIRPS)"}
+    description:
+      en: "Departure of the crop-season, crop-area-weighted rainfall from its 1991–2020 mean, in per cent of that mean."
+      fr: "Écart des pluies de la saison culturale (pondérées par la culture) à leur moyenne 1991–2020, en pourcentage."
+    unit: "%"
+    climate: {source: chirps, pilot: chirps-africa, period: "crop main season (FAO Crop Calendar)", method: "relative anomaly"}
+    baseline: {id: chirps3-1991-2020, period: "1991–2020", provider: "AgriClimate Explorer from CHIRPS v3.0", derived_here: true, min_valid_years: 27}
+    kind: anomaly
+    change: percentage_point
+    scale: {type: diverging, palette: precipitation, centre: 0}
+    precision: 1
+    valid_range: [-100, 1000]
+    aggregation: "Not additive."
+    caveats:
+      en: "Descriptive only. Rainfall timing within the season, dry spells, temperature and management are not captured."
+      fr: "Descriptif uniquement. La répartition des pluies, les séquences sèches, la température et les pratiques ne sont pas prises en compte."
+
+  - id: precip_crop_season_spi
+    theme: climate
+    priority: P1
+    status: experimental
+    item_dimension: crop
+    title: {en: "Crop-season SPI, cropland-weighted (CHIRPS)", fr: "IPS de la saison culturale, pondéré (CHIRPS)"}
+    description:
+      en: "Standardized Precipitation Index of the crop-season, crop-area-weighted rainfall, baseline 1991–2020."
+      fr: "Indice de précipitations normalisé des pluies de la saison culturale pondérées par la culture, référence 1991–2020."
+    unit: SPI
+    climate: {source: chirps, pilot: chirps-africa, period: "crop main season (FAO Crop Calendar)", method: "SPI (gamma, Thom MLE)"}
+    baseline: {id: chirps3-1991-2020, period: "1991–2020", provider: "AgriClimate Explorer from CHIRPS v3.0", derived_here: true, min_valid_years: 27}
+    kind: anomaly
+    change: absolute
+    scale: {type: diverging, palette: precipitation, centre: 0, breaks: [-2, -1.5, -1, 1, 1.5, 2], breaks_method: "standard SPI categories (McKee et al. 1993)"}
+    precision: 2
+    valid_range: [-3.1, 3.1]
+    aggregation: "Not additive."
+    caveats:
+      en: "Only after a passed gamma goodness-of-fit test. Precipitation only: not an agricultural drought index."
+      fr: "Seulement après un test d'ajustement gamma réussi. Précipitations seules : pas un indice de sécheresse agricole."

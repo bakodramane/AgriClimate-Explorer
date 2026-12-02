@@ -1,4 +1,4 @@
-import type { Chunk, GeographiesFile, IndicatorsFile, Manifest, Observation, Release, Series, StatusCode } from './types';
+import type { Chunk, ClimateSeasonsFile, GeographiesFile, IndicatorsFile, Manifest, Observation, Release, Series, StatusCode } from './types';
 
 const BASE = `${import.meta.env.BASE_URL}data/`;
 const SAFE_ID = /^[a-z0-9_-]{1,64}$/;
@@ -25,6 +25,7 @@ export async function loadRelease(): Promise<Release> {
     manifest,
     indicators,
     geographies,
+    seasons: manifest.files['climate_seasons.json'] ? await getJson<ClimateSeasonsFile>(`${base}climate_seasons.json`) : null,
     geoById: new Map(geographies.geographies.map((g) => [g.geo_id, g])),
     indicatorById: new Map(indicators.indicators.map((i) => [i.id, i])),
   };
