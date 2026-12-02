@@ -13,7 +13,7 @@ country profiles and auditable exports.
 |---|---|
 | ![Millet yield and temperature change with Burkina Faso profile](docs/screenshots/02-compare-yield-temperature-profile.png) | ![Stacked comparison on a phone](docs/screenshots/06-mobile-compare.png) |
 
-![Sahel pilot: millet yield and June–September rainfall anomaly, 2024, Niger profile](docs/screenshots/08-sahel-millet-rainfall-pilot.png)
+![SPI-12 for African countries, 2024](docs/screenshots/09-africa-spi-2024.png)
 
 Screenshots show the application running locally on the committed release.
 
@@ -25,8 +25,8 @@ Screenshots show the application running locally on the committed release.
 | Water: irrigation (equipped, actually irrigated), SDG 6.4.2 water stress, SDG 6.4.1 water-use efficiency | **Verified** |
 | Forest land; EO land cover (MODIS via FAOSTAT) | Verified / **experimental** |
 | Synchronised comparison, presets, change maps, country profile, ranking, scatter, table, CSV/JSON export, EN/FR | **Working** |
-| Precipitation totals and anomalies vs 1991–2020 — **Sahel pilot** (8 CILSS countries, CHIRPS v3.0, 1981–2025) and the millet yield–rainfall comparison | **Experimental** — CHIRPS licence to be confirmed before public deployment |
-| SPI, precipitation beyond the pilot, ERA5-Land | Planned |
+| Precipitation for 53 African countries (CHIRPS v3.0, 1981–2025): totals, anomalies vs 1991–2020 and SPI; crop-season rainfall for maize, millet and sorghum (FAO Crop Calendar seasons, CROPGRIDS crop weights) | **Experimental** — CHIRPS and crop-calendar licences to be confirmed before public deployment |
+| Precipitation outside Africa, ERA5-Land | Planned |
 | Country packs (ADM1/ADM2) | Validator **experimental**; synthetic example only; not rendered yet |
 | Raster layers, map image export | Planned |
 
@@ -34,10 +34,10 @@ Full status and phase gates: [`docs/STATUS.md`](docs/STATUS.md).
 
 ## Data
 
-Release `faostat-20261202-a516b8b8`, built on 2 December 2026 from six official FAOSTAT bulk domains
-(QCL, RL, ET, GT, SDGB, LC) and a CHIRPS v3.0 precipitation pilot for eight Sahel countries; 482,495 facts;
-validation passed with 120 of 120 sampled FAOSTAT values reconciled against the raw files and all 1,800 pilot
-values matching the climate output. See [`docs/VALIDATION_REPORT.md`](docs/VALIDATION_REPORT.md).
+Release `faostat-20261202-4394e266`, built on 2 December 2026 from six official FAOSTAT bulk domains
+(QCL, RL, ET, GT, SDGB, LC) and CHIRPS v3.0 precipitation for 53 African countries (with CROPGRIDS crop weights
+and FAO Crop Calendar seasons); 495,725 facts; validation passed with 120 of 120 sampled FAOSTAT values
+reconciled against the raw files and all 15,030 climate values matching the climate output. See [`docs/VALIDATION_REPORT.md`](docs/VALIDATION_REPORT.md).
 
 Citation format (per FAO terms): *FAO. [year of last update]. FAOSTAT: [dataset]. Accessed on [date].
 https://www.fao.org/faostat/en/ Licence: CC-BY-4.0.* Exact citations are in each release manifest and in
@@ -82,9 +82,9 @@ uv run --project pipeline python -m pipeline publish --target local
 
 Without internet access to FAOSTAT, download the ZIPs listed in `config/sources/faostat.yml` elsewhere and
 use `fetch --mode local --input <dir>`. Bounded smoke build: `build --crops maize --year-from 2015`.
-Rollback: `publish --rollback`. Precipitation pilot (optional, about 2.7 GB of CHIRPS rasters, needs the
-`geo` dependency group): `uv sync --project pipeline --group geo`, then `fetch --source chirps` and
-`climate --source chirps` before `build`. No credentials are required; the FAOSTAT API mode is disabled until its
+Rollback: `publish --rollback`. Precipitation (optional, about 2.7 GB of CHIRPS rasters and 0.8 GB of CROPGRIDS, needs the
+`geo` dependency group): `uv sync --project pipeline --group geo`, then `fetch --source chirps`,
+`fetch --source cropgrids`, `fetch --source crop_calendar` and `climate --source chirps` before `build`. No credentials are required; the FAOSTAT API mode is disabled until its
 authentication scheme is verified (`.env.example` lists the reserved variable names).
 
 ## Tests and checks

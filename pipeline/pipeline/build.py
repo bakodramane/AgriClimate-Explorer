@@ -336,32 +336,39 @@ def build(raw_dir: Path = RAW_DIR, *, profile: str = "global-mvp", domains: list
         cpath = (climate["dir"] / "facts.parquet").as_posix().replace("'", "''")
         version = f"chirps-v{rep['source']['version']}@{rep['source']['combined_sha256'][:12]}"
         method = rep["method"]
-        agg = (f"zonal area-weighted mean (fractional overlap {method['subsample']}x{method['subsample']}, "
-               f"valid share >= {method['min_valid_area_share']}); complete months only")
+        agg_land = (f"zonal area-weighted mean (fractional overlap {method['subsample']}x{method['subsample']}, "
+                    f"valid share >= {method['min_valid_area_share']}); complete months only")
+        agg_crop = ("zonal mean weighted by CROPGRIDS v1.08 harvested area of the crop (circa 2020) x overlap "
+                    f"fraction (valid share >= {method['min_valid_area_share']}); FAO Crop Calendar main season")
         con.execute(
             f"""
             INSERT INTO facts
-            SELECT g.geo_id, '{geo_version}', g.faostat_area_code, c.indicator_id, 'total', c.year,
-                   CAST(c.year || CASE WHEN c.indicator_id LIKE 'precip_jjas%' THEN '-06-01' ELSE '-01-01' END AS DATE),
-                   CAST(c.year || CASE WHEN c.indicator_id LIKE 'precip_jjas%' THEN '-09-30' ELSE '-12-31' END AS DATE),
-                   CASE WHEN c.indicator_id LIKE 'precip_jjas%' THEN 'seasonal (Jun-Sep)' ELSE 'annual' END,
+            SELECT g.geo_id, '{geo_version}', g.faostat_area_code, c.indicator_id, c.item_id, c.year,
+                   CAST(c.period_start AS DATE), CAST(c.period_end AS DATE), c.frequency,
                    'chirps', 'CHIRPS v3.0 monthly Africa -> ' || c.indicator_id, '{version}',
                    c.value, c.unit, NULL, 'mm per month', '',
                    'Derived by AgriClimate Explorer from CHIRPS v3.0 final monthly fields',
                    CASE WHEN c.value IS NULL OR isnan(c.value) THEN 'missing' ELSE 'derived' END,
-                   c.baseline_id, '{agg}', NULL, NULL, NULL, NULL, '{rep['run_id']}', FALSE
+                   c.baseline_id,
+                   CASE WHEN c.item_id = 'total' THEN '{agg_land}' ELSE '{agg_crop}' END,
+                   NULL, NULL, NULL, NULL, '{rep['run_id']}', FALSE
             FROM read_parquet('{cpath}') c
             JOIN geo g ON g.geo_id = c.geo_id AND g.kind = 'country'
             """
         )
-        n_in = con.execute(f"SELECT count(*) FROM read_parquet('{cpath}')").fetchone()[0]
+        unjoined = [r[0] for r in con.execute(
+            f"""SELECT DISTINCT c.geo_id FROM read_parquet('{cpath}') c
+                LEFT JOIN geo g ON g.geo_id = c.geo_id AND g.kind = 'country' WHERE g.geo_id IS NULL"""
+        ).fetchall()]
+        if unjoined:
+            report["warnings"].append({"check": "climate_geography_unjoined",
+                                       "message": f"climate values for {len(unjoined)} boundary codes without a "
+                                                  f"FAOSTAT country were not published: {sorted(unjoined)}"})
         n_ok = con.execute("SELECT count(*) FROM facts WHERE source_id = 'chirps'").fetchone()[0]
-        if n_in != n_ok:
-            report["critical"].append({"check": "climate_geography_join", "input": n_in, "joined": n_ok})
+        countries = list(rep["countries"])
         # Boundary-quality check: analysis polygon area vs FAOSTAT "Country area" (RL item 6600), latest year.
         area_check = []
         if "RL" in domains:
-            pilot = list(rep["countries"])
             rows = con.execute(
                 """SELECT g.geo_id, max_by(TRY_CAST(r."Value" AS DOUBLE), CAST(r."Year" AS INTEGER)),
                           max(CAST(r."Year" AS INTEGER))
@@ -369,18 +376,53 @@ def build(raw_dir: Path = RAW_DIR, *, profile: str = "global-mvp", domains: list
                    WHERE r."Item Code" = '6600' AND r."Element Code" = '5110' AND r."Value" <> ''
                    GROUP BY g.geo_id"""
             ).fetchall()
-            fao = {g: (v * 10.0, y) for g, v, y in rows if g in pilot}  # 1000 ha -> km2
-            for g in pilot:
+            fao = {g: (v * 10.0, y) for g, v, y in rows if g in countries}  # 1000 ha -> km2
+            for g in countries:
                 poly = rep["countries"][g]["area_km2_weighted"]
                 ref, year = fao.get(g, (None, None))
                 area_check.append({"geo_id": g, "polygon_km2": poly, "faostat_country_area_km2": ref,
                                    "faostat_year": year, "rel_diff": (poly - ref) / ref if ref else None})
-        report["climate"] = {"run_id": rep["run_id"], "rows": n_ok, "report": rep, "area_check": area_check}
+        # CROPGRIDS (circa 2020) harvested area inside each polygon vs FAOSTAT 2020 area harvested (not independent:
+        # CROPGRIDS is calibrated to FAOSTAT 2020); differences mainly reflect boundary cells.
+        crop_area_check = []
+        if "QCL" in domains and rep["qa"].get("crop_area_ha"):
+            codes = {c["id"]: c["faostat_item_code"] for c in crops()}
+            rows = con.execute(
+                """SELECT g.geo_id, r."Item Code", TRY_CAST(r."Value" AS DOUBLE)
+                   FROM raw_QCL r JOIN geo g ON g.faostat_area_code = r."Area Code"
+                   WHERE r."Element Code" = '5312' AND r."Year" = '2020' AND r."Value" <> ''"""
+            ).fetchall()
+            fao2020 = {(g, i): v for g, i, v in rows}
+            for key, ha in rep["qa"]["crop_area_ha"].items():
+                g, crop = key.split("/")
+                ref = fao2020.get((g, codes.get(crop)))
+                crop_area_check.append({"geo_id": g, "crop": crop, "cropgrids_ha": ha, "faostat_2020_ha": ref,
+                                        "ratio": ha / ref if ref else None})
+        report["climate"] = {"run_id": rep["run_id"], "rows": n_ok, "report": rep, "area_check": area_check,
+                             "crop_area_check": crop_area_check, "unjoined": unjoined}
         sources["CHIRPS"] = {"source_id": "chirps", "dataset_name": climate["cfg"]["title"],
                              "url": rep["source"]["index_url"], "catalogue_date_update": None,
                              "retrieved_at_utc": rep["source"]["retrieved_last_utc"],
                              "sha256": rep["source"]["combined_sha256"], "bytes": None, "mode": "bulk",
                              "files": rep["source"]["files"], "version": rep["source"]["version"]}
+        if rep["inputs"].get("crop_grids"):
+            from .adapters.cropgrids import cropgrids_config
+
+            cg = cropgrids_config()
+            sources["CROPGRIDS"] = {"source_id": "cropgrids", "dataset_name": cg["title"],
+                                    "url": "https://doi.org/10.6084/m9.figshare.22491997.v9",
+                                    "catalogue_date_update": None, "retrieved_at_utc": None,
+                                    "sha256": f"md5:{cg['archive']['md5']}", "bytes": cg["archive"]["bytes"],
+                                    "mode": "bulk", "version": "1.08"}
+        cal_meta = raw_dir / "crop_calendar" / "source.json"
+        if any(v.get("status") in ("used", "rejected") for v in rep["qa"].get("crop_seasons", {}).values()) \
+                and cal_meta.exists():
+            cm = json.loads(cal_meta.read_text())
+            sources["CROP_CALENDAR"] = {"source_id": "fao_crop_calendar", "dataset_name": "FAO Crop Calendar",
+                                        "url": "https://cropcalendar.apps.fao.org/", "catalogue_date_update": None,
+                                        "retrieved_at_utc": max(v["retrieved_at_utc"] for v in cm["files"].values()),
+                                        "sha256": cm["combined_sha256"], "bytes": None, "mode": "api",
+                                        "files": len(cm["files"]), "failures": cm.get("failures", {})}
     else:
         report["warnings"].append({"check": "climate_pilot_absent",
                                    "message": "No CHIRPS pilot output found; precipitation indicators omitted"})

@@ -110,25 +110,35 @@ test('same indicator in both maps shares one scale; presets explain limits', asy
   await expect(page.getByTestId('preset-yield-rainfall')).toBeEnabled();
 });
 
-test('Sahel rainfall pilot: preset, pilot legend, published value and no correlation for 8 pairs', async ({ page }) => {
-  const rain = chunk('precip_jjas_anomaly_pct', 'total');
+test('crop-season rainfall: preset, coverage legend, season label, published value and pairs rule', async ({ page }) => {
+  const rain = chunk('precip_crop_season_anomaly_pct', 'millet');
   const millet = chunk('crop_yield', 'millet');
   const year = Math.min(rain.default_year, millet.default_year);
-  const v: number = rain.series['854'].v[year - rain.first_year];
+  const at = (c: { first_year: number; series: Record<string, { v: (number | null)[] }> }, g: string) => c.series[g]?.v[year - c.first_year] ?? null;
+  const v = at(rain, '562');
+  const pairs = Object.keys(rain.series).filter((g) => at(rain, g) !== null && at(millet, g) !== null).length;
   await ready(page);
   await page.getByText('Guided comparisons').click();
   await page.getByTestId('preset-yield-rainfall').click();
-  await expect(page.getByTestId('map-title-b')).toContainText('June–September precipitation anomaly');
+  await expect(page.getByTestId('map-title-b')).toContainText('Crop-season precipitation anomaly');
   await expect(page.getByTestId('map-title-b')).toContainText(String(year));
-  await expect(page.getByTestId('legend-b')).toContainText('Pilot coverage');
+  await expect(page.getByTestId('legend-b')).toContainText('Coverage');
   await expect(page.getByTestId('legend-b')).toContainText('1991–2020');
   await expect(page.getByTestId('preset-note')).toContainText('Cannot reveal');
   await page.keyboard.press('/');
-  await page.keyboard.type('burkina');
-  await page.keyboard.press('Enter');
-  await expect(page.getByTestId('country-value-b')).toContainText(Math.abs(v).toFixed(1));
+  await page.keyboard.type('niger');
+  await page.getByRole('option', { name: /Niger/ }).filter({ hasNotText: 'Nigeria' }).first().click();
+  if (v !== null) await expect(page.getByTestId('country-value-b')).toContainText(Math.abs(v).toFixed(1));
+  await expect(page.getByTestId('crop-season-b')).toContainText('Crop season: Jun–Sep');
   await page.getByRole('tab', { name: 'Relationship' }).click();
-  await expect(page.getByTestId('correlation')).toContainText('Fewer than 10 pairs');
+  if (pairs >= 10) await expect(page.getByTestId('correlation')).toContainText('Pearson r');
+  else await expect(page.getByTestId('correlation')).toContainText('Fewer than 10 pairs');
+});
+
+test('SPI uses the standard category legend', async ({ page }) => {
+  await ready(page, '/#i=precip_annual_spi&c=total&t=climate');
+  await expect(page.getByTestId('legend-a')).toContainText('-1.5 – -1');
+  await expect(page.getByTestId('legend-a')).toContainText('≥ +2');
 });
 
 test('relationship panel reports pairs and a descriptive correlation', async ({ page }) => {

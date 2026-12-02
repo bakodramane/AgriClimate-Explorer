@@ -134,10 +134,15 @@ def make_release(build_dir: Path | None = None, out_root: Path = RELEASES_DIR) -
                 if not any(s["f"]):
                     del s["f"]
             scale = ind["scale"]
-            if scale["type"] == "diverging":
+            if scale.get("breaks"):
+                breaks = [float(b) for b in scale["breaks"]]  # fixed, documented categories (e.g. SPI)
+                legend_method = scale.get("breaks_method", "fixed categories from the indicator registry")
+            elif scale["type"] == "diverging":
                 breaks = diverging_breaks(country_values)
+                legend_method = "symmetric around 0 with a neutral class (+-m/5); m = 98th percentile of |value|"
             else:
                 breaks = sequential_breaks(country_values)
+                legend_method = "dataset-wide quantiles (all countries, all years)"
             max_valid = max(per_year_valid.values()) if per_year_valid else 0
             recent = [y for y in range(y1, y0 - 1, -1) if per_year_valid.get(y, 0) >= 0.8 * max_valid]
             default_year = recent[0] if recent else y1
@@ -151,8 +156,7 @@ def make_release(build_dir: Path | None = None, out_root: Path = RELEASES_DIR) -
                 "last_year": y1,
                 "default_year": default_year,
                 "legend": {
-                    "method": "dataset-wide quantiles (all countries, all years)" if scale["type"] != "diverging"
-                    else "symmetric around 0 with a neutral class (+-m/5); m = 98th percentile of |value|",
+                    "method": legend_method,
                     "breaks": breaks,
                     "min": min(country_values) if country_values else None,
                     "max": max(country_values) if country_values else None,
@@ -186,6 +190,25 @@ def make_release(build_dir: Path | None = None, out_root: Path = RELEASES_DIR) -
         "crops": crops(),
         "indicators": indicators_out,
     })
+    climate = build_report.get("climate")
+    if climate:
+        seasons = {}
+        for key, row in climate["report"]["qa"].get("crop_seasons", {}).items():
+            g, crop = key.split("/")
+            if row.get("status") == "used":
+                s = row["season"]
+                seasons.setdefault(g, {})[crop] = {
+                    "label": s["label"], "months": s["months"], "crosses_year": s["crosses_year"],
+                    "aez_count": s["aez_count"], "plausibility": row["plausibility"],
+                    "crop_area_ha_cropgrids": row.get("crop_area_ha")}
+        files["climate_seasons.json"] = _write_json(out / "climate_seasons.json", {
+            "schema_version": SCHEMA_VERSION,
+            "description": "Main crop seasons (FAO Crop Calendar, majority rule across agro-ecological zones, "
+                           "rainfed-plausibility gate) used for crop-season rainfall indicators.",
+            "jjas_published": sorted(g for g, v in climate["report"]["qa"].get("jjas_regimes", {}).items()
+                                     if v.get("jjas_published")),
+            "seasons": seasons,
+        })
     files["geographies.json"] = _write_json(out / "geographies.json", {
         "schema_version": SCHEMA_VERSION,
         "geography_version": special_areas()["geography_version"],
@@ -197,6 +220,33 @@ def make_release(build_dir: Path | None = None, out_root: Path = RELEASES_DIR) -
     for d, meta in sorted(build_report["sources"].items()):
         update = meta.get("catalogue_date_update") or ""
         accessed = (meta.get("retrieved_at_utc") or "")[:10]
+        if meta.get("source_id") == "cropgrids":
+            from .adapters.cropgrids import cropgrids_config
+
+            cg = cropgrids_config()
+            sources_out.append({
+                "source_id": "cropgrids", "domain": "CROPGRIDS", "title": cg["title"], "url": meta["url"],
+                "catalogue_date_update": None, "retrieved_at_utc": meta.get("retrieved_at_utc"),
+                "sha256": meta["sha256"], "bytes": meta.get("bytes"), "mode": "bulk", "synthetic": False,
+                "version": meta.get("version"), "licence": cg["licence"]["id"],
+                "caveats": " ".join(cg["caveats"].split()),
+                "citation": " ".join(cg["licence"]["citation"].split()).format(
+                    accessed=build_report.get("started_at_utc", "")[:10]),
+            })
+            continue
+        if meta.get("source_id") == "fao_crop_calendar":
+            from .adapters.crop_calendar import calendar_config
+
+            cc = calendar_config()
+            sources_out.append({
+                "source_id": "fao_crop_calendar", "domain": "CROP_CALENDAR", "title": cc["title"], "url": meta["url"],
+                "catalogue_date_update": None, "retrieved_at_utc": meta.get("retrieved_at_utc"),
+                "sha256": meta["sha256"], "bytes": None, "mode": "api", "synthetic": False,
+                "licence": cc["licence"]["id"], "licence_status": " ".join(cc["licence"]["status"].split()),
+                "failures": meta.get("failures", {}),
+                "citation": cc["licence"]["citation"].format(accessed=accessed),
+            })
+            continue
         if meta.get("source_id") == "chirps":
             from .adapters.chirps import chirps_config
 
@@ -248,8 +298,10 @@ def make_release(build_dir: Path | None = None, out_root: Path = RELEASES_DIR) -
             "Rows selected by verified FAOSTAT item/element/months/source codes (config/indicators/registry.yml).",
             "Raw units checked against the registry; values converted with the tested unit dictionary.",
             "FAO projections (flag F) excluded from observation series.",
-            "CHIRPS pilot: country area-weighted means of valid cells (fractional overlap), complete months only; "
-            "anomalies vs 1991-2020 only with >= 27 valid baseline years.",
+            "CHIRPS (Africa): country area-weighted means of valid cells (fractional overlap), complete months only; "
+            "anomalies and SPI vs 1991-2020 only with >= 27 valid baseline years; SPI only after a passed gamma fit.",
+            "Crop-season rainfall: CROPGRIDS harvested-area weights; FAO Crop Calendar main seasons after a "
+            "rainfed-plausibility gate; values assigned to the year in which the season ends.",
             "Countries joined to boundaries by UN M49 code; aggregates and historical entities kept separately.",
             "Recomputed yield = production / area harvested for identical keys; zero denominator -> null.",
         ],

@@ -1,0 +1,22 @@
+# CROPGRIDS v1.08 (Tang et al., Scientific Data, 2024) — crop harvested and physical area circa 2020,
+# 0.05 degree global grid. Verified on 2026-12-02 from figshare article 22491997 (version 9):
+#   CROPGRIDSv1.08_NC_maps.zip, 806,855,203 bytes, MD5 2773d0b1f83518cf7a4e271a73e62a57; one NetCDF per
+#   crop with layers harvarea (ha), croparea (ha), qual, set; 3600 x 7200 cells, origin (-180 E, 90 N),
+#   north-up; -1 = no crop / no data. Licence CC BY 4.0.
+source_id: cropgrids
+title: "CROPGRIDS v1.08: global geo-referenced crop area dataset (circa 2020)"
+publisher: "Tang, Nguyen, Conchedda, Casse, Tubiello & Maggi"
+article_api: https://api.figshare.com/v2/articles/22491997
+allowed_download_hosts: [api.figshare.com, ndownloader.figshare.com, s3-eu-west-1.amazonaws.com]
+archive: {name: CROPGRIDSv1.08_NC_maps.zip, md5: 2773d0b1f83518cf7a4e271a73e62a57, bytes: 806855203}
+layer: harvarea
+crops: {maize: maize, millet: millet, sorghum: sorghum}
+licence:
+  id: CC-BY-4.0
+  citation: >-
+    Tang, F.H.M., Nguyen, T.H., Conchedda, G., Casse, L., Tubiello, F.N. & Maggi, F. (2024). CROPGRIDS: a
+    global geo-referenced dataset of 173 crops. Scientific Data. Data: figshare,
+    doi:10.6084/m9.figshare.22491997.v9 (CC BY 4.0). Accessed {accessed}.
+caveats: >-
+  Modelled/fused distribution for a single reference year (circa 2020), calibrated to FAOSTAT 2020; it is
+  not an annual observation and is not independent of FAOSTAT. Used only as relative weights.

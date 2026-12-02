@@ -1,0 +1,33 @@
+# FAO Crop Calendar (https://cropcalendar.apps.fao.org/) — sowing and harvest windows by crop and
+# agro-ecological zone (AEZ). API verified on 2026-12-02: GET /api/v1/countries (58 countries, ISO 3166-1
+# alpha-2 ids), GET /api/v1/countries/{ISO2}/cropCalendar?language=en returns records
+# {crop{id,name}, aez{id,name}, lastUpdated, sessions[{early_sowing, later_sowing, early_harvest,
+# late_harvest (month, day), all_year, growing_period}]}.
+source_id: fao_crop_calendar
+title: "FAO Crop Calendar (crop and agro-ecological zone calendars)"
+publisher: "Food and Agriculture Organization of the United Nations (FAO)"
+api_base: https://api-cropcalendar.apps.fao.org/api/v1
+portal_url: https://cropcalendar.apps.fao.org/
+allowed_download_hosts: [api-cropcalendar.apps.fao.org]
+licence:
+  id: unverified
+  status: >-
+    No licence statement was found in the application or API (checked 2026-12-02). FAO web-content terms
+    may apply. Only derived season months per country and crop are published.
+  citation: "FAO. Crop Calendar. https://cropcalendar.apps.fao.org/ Accessed {accessed}."
+# Calendar crop ids per AgriClimate crop. Matched by id and scientific name, never by display name.
+crops:
+  maize: {ids: ["0338"], scientific: "Zea mays"}
+  sorghum: {ids: ["0325"], scientific: "Sorghum bicolor"}
+  millet:
+    ids: ["0265", "0009", "0141", "0224"]
+    scientific: "Pennisetum glaucum / P. americanum; Eleusine coracana"
+    note: >-
+      Calendar id 0009 is displayed as "Anis" (anise) but carries the scientific name Pennisetum glaucum
+      (pearl millet), and Niger's 0009 records list pearl-millet varieties (HKP, ITMV 8304, P3 Kollo).
+      It is treated as pearl millet; the inconsistency is reported in the climate QA report.
+# Main season = months in which at least `min_aez_share` of the AEZs that list the crop are between their
+# earliest sowing month and latest harvest month; the longest-weighted contiguous run is kept.
+season_rule:
+  min_aez_share: 0.5
+  harvest_year_assignment: "year in which the season's last month falls"

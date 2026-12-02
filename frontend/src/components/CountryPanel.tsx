@@ -32,6 +32,7 @@ const CARD_INDICATORS: [string, string | null][] = [
   ['irrigation_equipped_share_cropland', 'total'],
   ['water_stress', 'total'],
   ['forest_share', 'total'],
+  ['precip_annual_spi', 'total'],
   ['precip_jjas_anomaly_pct', 'total'],
 ];
 
@@ -194,6 +195,11 @@ export function CountryPanel({ geoId, views }: { geoId: string; views: SideView[
               {cv ? ` · ${statusLabel(cv.status, t)}` : ''}
               {cv?.flag ? ` · ${t('flag')} ${cv.flag}` : ''}
             </p>
+            {v.indicator.climate && v.indicator.item_dimension === 'crop' && release.seasons?.seasons[geoId]?.[v.item] && (
+              <p className="muted small" data-testid={`crop-season-${v.side}`}>
+                {t('cropSeason', { s: release.seasons.seasons[geoId][v.item].label, n: release.seasons.seasons[geoId][v.item].aez_count })}
+              </p>
+            )}
           </section>
         );
       })}

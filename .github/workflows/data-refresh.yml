@@ -11,7 +11,7 @@ on:
         required: false
         default: ""
       include_chirps:
-        description: "Also refresh the CHIRPS Sahel precipitation pilot (about 2.7 GB download)"
+        description: "Also refresh CHIRPS precipitation for Africa (about 2.7 GB) with CROPGRIDS and the FAO Crop Calendar"
         type: boolean
         required: false
         default: false
@@ -45,6 +45,8 @@ jobs:
         if: ${{ inputs.include_chirps }}
         run: |
           uv run python -m pipeline fetch --source chirps
+          uv run python -m pipeline fetch --source cropgrids
+          uv run python -m pipeline fetch --source crop_calendar
           uv run --group geo python -m pipeline climate --source chirps
       - run: uv run python -m pipeline build --profile global-mvp
       - run: uv run python -m pipeline validate --release staging

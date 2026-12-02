@@ -16,7 +16,7 @@ dependencies = [
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6", "pip-audit>=2.7"]
 # Optional geospatial extras for raster climate pilots (CHIRPS). Not needed for the FAOSTAT build.
-geo = ["rasterio>=1.4", "numpy>=2.0", "shapely>=2.0"]
+geo = ["rasterio>=1.4", "numpy>=2.0", "shapely>=2.0", "scipy>=1.13", "openpyxl>=3.1"]
 
 [project.scripts]
 agriclimate-pipeline = "pipeline.cli:main"

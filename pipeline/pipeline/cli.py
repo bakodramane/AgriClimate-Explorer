@@ -33,6 +33,21 @@ def cmd_fetch(args: argparse.Namespace) -> int:
             return 3
         print(json.dumps(res, indent=2))
         return 0
+    if args.source in ("crop_calendar", "cropgrids"):
+        try:
+            if args.source == "crop_calendar":
+                from .adapters.crop_calendar import fetch_calendars
+
+                res = fetch_calendars()
+            else:
+                from .adapters.cropgrids import fetch_cropgrids
+
+                res = fetch_cropgrids()
+        except faostat.SourceAccessError as exc:
+            print(f"BLOCKED: {exc}", file=sys.stderr)
+            return 3
+        print(json.dumps(res, indent=2))
+        return 0
     if args.source != "faostat":
         print(f"source {args.source!r} has no adapter yet (see docs/DATA_SOURCES.md)", file=sys.stderr)
         return 2

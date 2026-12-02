@@ -182,6 +182,7 @@ def reconcile(release_dir: Path, report: Report, *, raw_dir: Path = RAW_DIR, sam
 CLIMATE_CENTROID_TOL = 0.05     # main vs centroid-in-polygon method, relative
 CLIMATE_ANNUAL_TOL = 0.02       # sum of monthly vs CHC annual product, relative
 CLIMATE_AREA_TOL = 0.05         # analysis polygon area vs FAOSTAT country area, relative
+CLIMATE_SPI_MLE_TOL = 0.05      # SPI with Thom approximation vs exact MLE, absolute
 
 
 def _climate_checks(climate: dict[str, Any] | None, report: Report) -> None:
@@ -189,26 +190,61 @@ def _climate_checks(climate: dict[str, Any] | None, report: Report) -> None:
         return
     rep = climate["report"]
     qa = rep["qa"]
+    names = {g: v.get("ne_name", g) for g, v in rep["countries"].items()}
+
+    def lbl(g: str) -> str:
+        return f"{names.get(g, g)} ({g})"
+
     report.add("info", "climate_coverage",
-               f"CHIRPS pilot {rep['pilot']['id']}: {qa['country_months']} country-months, "
+               f"CHIRPS {rep['pilot']['id']}: {len(rep['countries'])} countries processed, "
+               f"{len(rep.get('excluded', {}))} excluded {sorted(rep.get('excluded', {}).values())}; "
+               f"{qa['country_months']} country-months, "
                f"{qa['country_months_rejected_low_coverage']} rejected for valid share < "
-               f"{rep['method']['min_valid_area_share']}; minimum valid share {qa['min_valid_area_share']:.3f}",
-               run_id=rep["run_id"])
+               f"{rep['method']['min_valid_area_share']}", run_id=rep["run_id"], excluded=rep.get("excluded"))
+    if qa.get("countries_without_any_value"):
+        report.add("warning", "climate_no_values",
+                   f"countries processed but without any value: {[lbl(g) for g in qa['countries_without_any_value']]}")
     if qa["unexpected_negative_cells"]:
         report.add("warning", "climate_negative_cells",
                    f"{qa['unexpected_negative_cells']} negative non-NoData cells treated as invalid")
-    for geo, b in qa["baselines"].items():
-        for key, v in b.items():
-            if not v["usable"]:
-                report.add("warning", "climate_baseline_incomplete",
-                           f"{geo} {key}: {v['valid_years']} valid baseline years (< required); no anomalies")
+    incomplete = [f"{lbl(g)} {k} ({v['valid_years']} yrs)" for g, b in qa["baselines"].items() for k, v in b.items()
+                  if not v["usable"]]
+    if incomplete:
+        report.add("warning", "climate_baseline_incomplete", f"baselines with < required years: {incomplete}")
+    regimes = qa.get("jjas_regimes", {})
+    if regimes:
+        report.add("info", "climate_jjas_regime",
+                   f"June–September indicators published for {sum(v['jjas_published'] for v in regimes.values())} "
+                   f"of {len(regimes)} countries (June–September >= "
+                   f"{100 * rep['method'].get('jjas_min_share', 0.6):.0f} % of mean annual rainfall)")
+    fits = qa.get("spi_fits", {})
+    if fits:
+        rejected = qa.get("spi_fits_rejected", {})
+        report.add("info", "climate_spi_fits",
+                   f"SPI gamma fits: {len(fits) - len(rejected)} accepted, {len(rejected)} rejected (no SPI "
+                   "published for rejected series)", rejected=rejected)
+        mle = qa.get("spi_mle_crosscheck_max_abs_diff")
+        if mle is not None:
+            sev = "info" if mle <= CLIMATE_SPI_MLE_TOL else "warning"
+            report.add(sev, "climate_spi_mle_crosscheck",
+                       f"SPI with Thom's approximation vs exact maximum likelihood: max |difference| {mle:.5f} "
+                       f"(tolerance {CLIMATE_SPI_MLE_TOL})")
+    seasons = qa.get("crop_seasons", {})
+    if seasons:
+        from collections import Counter
+
+        counts = Counter(v["status"] for v in seasons.values())
+        report.add("info", "climate_crop_seasons",
+                   f"crop seasons (country x crop): {dict(counts)}; rejected reasons are listed in detail",
+                   rejected={k: v["reason"] for k, v in seasons.items() if v["status"] == "rejected"})
     c = qa["centroid_check"]
     if c["max_rel_diff"] is not None:
-        sev = "info" if c["max_rel_diff"] <= CLIMATE_CENTROID_TOL else "warning"
+        bad = [r for r in c["rows"] if r["rel_diff"] is not None and r["rel_diff"] > CLIMATE_CENTROID_TOL]
+        sev = "warning" if bad else "info"
         report.add(sev, "climate_centroid_crosscheck",
-                   f"annual totals vs independent centroid-in-polygon unweighted means: max relative difference "
-                   f"{c['max_rel_diff']:.4f}, median {c['median_rel_diff']:.4f} (tolerance {CLIMATE_CENTROID_TOL})",
-                   rows=c["rows"])
+                   f"annual totals vs independent centroid-in-polygon unweighted means: median relative difference "
+                   f"{c['median_rel_diff']:.4f}, max {c['max_rel_diff']:.4f}; above {CLIMATE_CENTROID_TOL}: "
+                   f"{sorted({lbl(r['geo_id']) for r in bad})}", rows=c["rows"])
     a = qa["annual_product_check"]
     if a["max_rel_diff"] is None:
         report.add("warning", "climate_annual_crosscheck", "CHC annual product cross-check not run")
@@ -216,25 +252,45 @@ def _climate_checks(climate: dict[str, Any] | None, report: Report) -> None:
         sev = "info" if a["max_rel_diff"] <= CLIMATE_ANNUAL_TOL else "warning"
         report.add(sev, "climate_annual_crosscheck",
                    f"sum of monthly country means vs CHC annual product: max relative difference "
-                   f"{a['max_rel_diff']:.4f}, median {a['median_rel_diff']:.4f} (tolerance {CLIMATE_ANNUAL_TOL})",
+                   f"{a['max_rel_diff']:.2e}, median {a['median_rel_diff']:.2e} (tolerance {CLIMATE_ANNUAL_TOL})",
                    rows=a["rows"])
-    for r in climate.get("area_check", []):
-        if r["rel_diff"] is None:
-            report.add("warning", "climate_area_check", f"{r['geo_id']}: no FAOSTAT country area to compare")
-        elif abs(r["rel_diff"]) > CLIMATE_AREA_TOL:
-            report.add("warning", "climate_area_check",
-                       f"{r['geo_id']}: analysis polygon {r['polygon_km2']:,.0f} km2 vs FAOSTAT country area "
-                       f"{r['faostat_country_area_km2']:,.0f} km2 ({r['faostat_year']}); difference "
-                       f"{100 * r['rel_diff']:+.1f} % (tolerance {100 * CLIMATE_AREA_TOL:.0f} %)", detail=r)
-    if climate.get("area_check"):
-        report.add("info", "climate_area_check_summary", "polygon vs FAOSTAT country area",
-                   rows=climate["area_check"])
+    area = climate.get("area_check", [])
+    off = [r for r in area if r["rel_diff"] is not None and abs(r["rel_diff"]) > CLIMATE_AREA_TOL]
+    missing = [r for r in area if r["rel_diff"] is None]
+    if off:
+        report.add("warning", "climate_area_check",
+                   f"{len(off)} of {len(area)} analysis polygons differ from FAOSTAT country area by more than "
+                   f"{100 * CLIMATE_AREA_TOL:.0f} %: " + ", ".join(
+                       f"{lbl(r['geo_id'])} {100 * r['rel_diff']:+.1f} %"
+                       for r in sorted(off, key=lambda r: r["rel_diff"])),
+                   rows=off)
+    if missing:
+        report.add("warning", "climate_area_check_missing",
+                   f"no FAOSTAT country area for {[lbl(r['geo_id']) for r in missing]}")
+    crop_area = climate.get("crop_area_check", [])
+    if crop_area:
+        flagged = [r for r in crop_area if r["ratio"] is not None and r["faostat_2020_ha"] >= 10_000
+                   and not (1 / 1.5 <= r["ratio"] <= 1.5)]
+        sev = "warning" if flagged else "info"
+        report.add(sev, "climate_cropgrids_vs_faostat",
+                   f"CROPGRIDS harvested area inside analysis polygons vs FAOSTAT 2020 (producers >= 10,000 ha): "
+                   f"{len(flagged)} outside 0.67–1.5 " + ", ".join(
+                       f"{lbl(r['geo_id'])} {r['crop']} {r['ratio']:.2f}" for r in flagged)
+                   + ". Not independent (CROPGRIDS is calibrated to FAOSTAT 2020); weights are relative.",
+                   rows=crop_area)
+    if climate.get("unjoined"):
+        report.add("warning", "climate_geography_unjoined",
+                   f"climate values for boundary codes without a FAOSTAT country: {climate['unjoined']}")
     from ..adapters.chirps import chirps_config
+    from ..adapters.crop_calendar import calendar_config
 
-    lic = chirps_config()["licence"]
-    if lic["id"] == "unverified":
+    if chirps_config()["licence"]["id"] == "unverified":
         report.add("warning", "climate_licence_unverified",
                    "CHIRPS licence not verified from reachable sources; confirm before any public deployment")
+    if seasons and calendar_config()["licence"]["id"] == "unverified":
+        report.add("warning", "crop_calendar_licence_unverified",
+                   "FAO Crop Calendar licence not stated in the application or API; only derived season months are "
+                   "published; confirm before any public deployment")
 
 
 def validate_release(release_dir: Path, *, production: bool = True, raw_dir: Path = RAW_DIR,
@@ -327,7 +383,7 @@ def validate_release(release_dir: Path, *, production: bool = True, raw_dir: Pat
         else:
             mism, compared = [], 0
             for r in pq.read_table(cpath).to_pylist():
-                ch = chunks.get((r["indicator_id"], "total"))
+                ch = chunks.get((r["indicator_id"], r.get("item_id") or "total"))
                 if not ch:
                     mism.append({**r, "problem": "chunk missing"})
                     continue
