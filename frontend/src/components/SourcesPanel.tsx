@@ -45,6 +45,13 @@ export function SourcesPanel({ views }: { views: SideView[] }) {
       <h2>{t('sources')}</h2>
       <p className="note">{m.disclaimer}</p>
       <section>
+        <h3>{lang === 'fr' ? 'À propos du projet' : 'About the project'}</h3>
+        <p>{lang === 'fr'
+          ? 'Développé par Dramane Bako, AgriClimate Explorer est un atlas indépendant et open source qui rapproche les statistiques agricoles et les indicateurs environnementaux. Il facilite les comparaisons de la production, de l’utilisation des terres, de l’eau, du climat et des émissions, avec des métadonnées et des sources traçables. Les associations observées ne démontrent pas de liens de causalité ; les modules expérimentaux sont signalés et ne remplacent pas les sources officielles.'
+          : 'Developed by Dramane Bako, AgriClimate Explorer is an independent open-source atlas bringing agricultural statistics and environmental indicators together. It supports comparisons of production, land use, water, climate and emissions with traceable sources and metadata. Observed associations do not establish causality; experimental modules are labelled and do not replace authoritative sources.'}</p>
+        <p><a href="https://github.com/bakodramane/AgriClimate-Explorer" target="_blank" rel="noopener noreferrer">{lang === 'fr' ? 'Code source et documentation' : 'Source code and documentation'}</a> · <a href="https://bakodramane.github.io/" target="_blank" rel="noopener noreferrer">{lang === 'fr' ? 'Profil du développeur' : 'Developer portfolio'}</a></p>
+      </section>
+      <section>
         <h3>{t('dataRelease')}</h3>
         <dl className="kv">
           <dt>ID</dt>

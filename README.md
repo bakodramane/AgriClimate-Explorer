@@ -7,6 +7,10 @@ country profiles and auditable exports.
 > **Independent prototype.** AgriClimate Explorer is not an FAO product. FAO has not participated in,
 > sponsored, approved or endorsed it. Data are FAOSTAT data re-disseminated under CC BY 4.0 with citation.
 
+**[Explore the live atlas](https://bakodramane.github.io/AgriClimate-Explorer/)** · [Developer portfolio](https://bakodramane.github.io/) · [Methodology](docs/METHODOLOGY.md)
+
+Developed by Dramane Bako as an independent open-source statistical dissemination project, AgriClimate Explorer brings agricultural production and environmental indicators together for descriptive exploration, comparison and reproducible analysis. It is designed for statisticians, researchers, educators and policy analysts; associations shown do not establish causal climate impacts.
+
 ![Global maize yield, 2024](docs/screenshots/01-global-maize-yield.png)
 
 | Comparison with country profile | Phone layout |
@@ -119,8 +123,7 @@ uv run --project pipeline python -m pipeline validate-country --path examples/co
 
 ## Deployment
 
-No public deployment exists. A manual, owner-authorised GitHub Pages workflow is prepared; see
-[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). For local preview: `npm --prefix frontend run build` then
+The atlas has been deployed via the manual GitHub Pages workflow. See [the live atlas](https://bakodramane.github.io/AgriClimate-Explorer/) and [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for owner-authorised publication and data-licensing checks. A successful deployment is not evidence that experimental source redistribution rights have been cleared. For local preview: `npm --prefix frontend run build` then
 `npm --prefix frontend run preview`.
 
 ## Licences
