@@ -1,9 +1,8 @@
 # Deployment
 
-**No deployment has been made.** Before any public deployment, confirm the CHIRPS and FAO Crop Calendar
+**Deployment:** the manual GitHub Pages workflow has completed successfully. Before any further public deployment or redistribution, confirm the CHIRPS and FAO Crop Calendar
 licences (see `DATA_SOURCES.md`) or remove the precipitation indicators from the release by setting
-`include_in_release: false` in `config/sources/chirps.yml` and rebuilding. The repository was private when inspected; publishing to GitHub Pages
-could make the site public. A public deployment needs the owner's explicit authorisation.
+`include_in_release: false` in `config/sources/chirps.yml` and rebuilding. A successful deployment does not confirm these licences have been cleared. Review the current public release and remove any indicators whose redistribution rights cannot be established. Public deployments require the owner's explicit authorisation.
 
 ## Static build
 
